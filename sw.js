@@ -1,5 +1,7 @@
-/* VUKA app-shell cache only. All operational records remain in Supabase. */
-const CACHE_NAME = 'vuka-modern-ui-v6';
+/* VUKA app-shell only. Operational data is never cached by this service worker.
+   External Leaflet/CARTO resources are not cached; CARTO tile caching is left to
+   the provider/browser policy and is not retained in Cache Storage. */
+const CACHE_NAME = 'vuka-passenger-map-v8';
 const APP_SHELL = [
   './',
   './index.html',

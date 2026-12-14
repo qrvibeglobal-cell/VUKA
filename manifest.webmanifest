@@ -1,0 +1,42 @@
+{
+  "id": "./",
+  "name": "VUKA — Mobility. Money. Safety.",
+  "short_name": "VUKA",
+  "description": "Cloud-powered mobility, safety and business tools for Nairobi boda boda drivers and passengers.",
+  "lang": "en-KE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0A192F",
+  "categories": [
+    "finance",
+    "travel",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0A192F">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="color-scheme" content="light">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -51,15 +51,235 @@
     @media(max-width:760px){.home-shell{padding:27px 0 18px}.role-grid{grid-template-columns:1fr;gap:10px}.role-card{min-height:0;padding:19px}.role-index{margin-bottom:12px}.role-card-description{margin-bottom:15px}.home-intro{margin-bottom:21px}.entry-shell{margin:12px auto}.entry-card{padding:19px}.home-title{font-size:38px}}
     body.eco-mode .role-card{box-shadow:none;transition:none}
     body.eco-mode .role-card:hover{transform:none;box-shadow:none}
+
+
+    /* =====================================================================
+       VUKA MODERN MOBILE SYSTEM — UI-only redesign
+       Apple / Uber / Stripe / Linear inspired. Data, RPCs and state are intact.
+       ===================================================================== */
+    :root{
+      --navy:#0A192F;--ink:#111827;--muted:#71717A;--line:#E4E4E7;
+      --bg:#FFFFFF;--surface:#F4F4F5;--green:#059669;--red:#DC2626;
+      --radius:12px;--shadow:none;
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+      font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;
+    }
+    html,body{background:#fff;color:#111827;min-height:100%;}
+    body{padding-bottom:env(safe-area-inset-bottom);}
+    button,input,select,textarea{font-family:inherit;}
+    button{-webkit-tap-highlight-color:transparent;}
+    .topbar{
+      height:48px;min-height:48px;padding:0 max(16px,calc((100% - 900px)/2));
+      background:rgba(255,255,255,.96);border-bottom:1px solid #E4E4E7;
+      backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);
+      gap:12px;
+    }
+    .brand-side{display:flex;align-items:center;gap:11px;min-width:0;height:48px;}
+    .header-back{display:grid;place-items:center;width:28px;height:32px;padding:0;border:0;background:transparent;color:#0A192F;font-size:25px;font-weight:400;line-height:1;border-radius:8px;}
+    .header-back[hidden]{display:none!important;}
+    .brand{gap:7px;min-width:0;height:48px;}
+    .brand img{height:25px;max-width:42px;width:auto;object-fit:contain;}
+    .brand strong{font-size:15px;letter-spacing:.1em;font-weight:850;color:#0A192F;}
+    .header-actions{height:48px;gap:0;}
+    .lang-switch{height:30px;padding:0 11px;border:0;border-radius:999px;background:#F4F4F5;color:#71717A;font-size:11px;font-weight:750;letter-spacing:.02em;display:flex;align-items:center;gap:8px;}
+    .lang-switch .on{color:#0A192F;}
+    .lang-divider{color:#D4D4D8;font-weight:400;}
+    .main{width:min(100%,900px);max-width:900px;margin:0 auto;padding:25px 24px 48px;}
+    .nav-wrap{display:none!important;}
+    .page-head{margin:0 0 24px;}
+    .page-head .eyebrow,.page-desc,.card-subtitle,.home-description,.role-card-description,.guest-note,.entry-description,.metric-note{display:none!important;}
+    .page-title{font-size:25px;line-height:1.12;letter-spacing:-.045em;font-weight:760;color:#0A192F;margin:0;}
+    .grid{gap:30px;}
+    .grid.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .grid.three{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .grid.four{grid-template-columns:repeat(4,minmax(0,1fr));}
+    .card,.card[style]{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;min-width:0;}
+    .card-head{align-items:center;margin:0 0 14px;gap:10px;}
+    .card-title{font-size:16px;font-weight:720;letter-spacing:-.025em;color:#18181B;margin:0;}
+    .metric-label{font-size:10px;letter-spacing:.065em;color:#71717A;font-weight:700;}
+    .metric-value{font-size:clamp(25px,4vw,32px);font-weight:760;line-height:1.05;letter-spacing:-.055em;color:#0A192F;margin-top:8px;font-variant-numeric:tabular-nums;}
+    .metric-value.green{color:#059669;}.metric-value.red{color:#DC2626;}
+    .grid.four>.card,.grid.three>.card{padding:0 0 16px!important;border-bottom:1px solid #E4E4E7!important;}
+    .grid.two>section.card{padding:0 0 25px!important;border-bottom:1px solid #E4E4E7!important;}
+    .btn{min-height:46px;padding:0 17px;border-radius:12px;border:1px solid #0A192F;background:#0A192F;color:#fff;font-size:13px;font-weight:700;letter-spacing:-.01em;box-shadow:none;transition:background .15s ease,transform .15s ease;}
+    .btn:hover{background:#142943;transform:translateY(-1px);}
+    .btn:active{transform:scale(.985);}
+    .btn.secondary{background:#F4F4F5;color:#18181B;border-color:transparent;}
+    .btn.secondary:hover{background:#EDEDF0;}
+    .btn.green{background:#059669;border-color:#059669;color:#fff;}
+    .btn.red{background:#DC2626;border-color:#DC2626;}
+    .btn.ghost{background:transparent;border-color:transparent;color:#71717A;}
+    .btn.small{min-height:36px;padding:0 12px;font-size:12px;border-radius:9px;}
+    .btn.full{width:100%;}
+    .btn-row{gap:9px;align-items:center;}
+    .field-group{gap:7px;margin-bottom:15px;}
+    .label{font-size:11px;font-weight:650;letter-spacing:0;text-transform:none;color:#71717A;}
+    .field,select.field,textarea.field{min-height:48px;border:1px solid transparent;border-radius:11px;padding:0 14px;background:#F4F4F5;color:#18181B;font-size:15px;outline:0;box-shadow:none;}
+    textarea.field{padding:12px 14px;min-height:90px;}
+    .field:focus{background:#fff;border-color:#A1A1AA;box-shadow:0 0 0 3px rgba(10,25,47,.06);}
+    .field-grid{gap:12px;}
+    .helper{color:#71717A;font-size:11px;line-height:1.5;}
+    .pill{border-radius:999px;padding:5px 9px;font-size:9px;letter-spacing:.055em;font-weight:750;}
+    .pill.green{background:#ECFDF5;color:#047857;}.pill.red{background:#FEF2F2;color:#B91C1C;}.pill.amber{background:#FFFBEB;color:#92400E;}.pill.navy{background:#F4F4F5;color:#52525B;}
+    .subtabs{display:flex;gap:3px;padding:3px;margin:0 0 27px;border:0;border-radius:11px;background:#F4F4F5;width:max-content;max-width:100%;}
+    .subtab{min-height:34px;border:0;border-radius:8px;padding:0 14px;color:#71717A;font-size:12px;font-weight:650;}
+    .subtab.active{background:#fff;color:#18181B;box-shadow:0 1px 2px rgba(0,0,0,.08);}
+    .driver-profile{border:0!important;border-radius:0!important;background:transparent!important;padding:12px 0!important;border-bottom:1px solid #E4E4E7!important;}
+    .avatar{width:42px;height:42px;border-radius:50%;background:#F4F4F5;color:#0A192F;font-size:13px;}
+    .driver-name{font-size:14px;font-weight:720;color:#18181B;}
+    .driver-meta{font-size:11px;color:#71717A;}
+    .qr-layout{grid-template-columns:170px minmax(0,1fr);gap:22px;}
+    .qr-box{width:166px;height:166px;background:#fff;border:0;border-radius:0;padding:5px;}
+    .qr-grid{width:154px;height:154px;}
+    .driver-code{font-size:15px;letter-spacing:.07em;font-weight:750;color:#0A192F;}
+    .quick-amounts{gap:7px;margin:9px 0 16px;}
+    .quick-amounts .btn{min-width:52px;}
+    .category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 17px;}
+    .category-btn{border:1px solid transparent;border-radius:10px;background:#F4F4F5;color:#52525B;min-height:49px;padding:9px 8px;font-size:11px;font-weight:650;}
+    .category-btn.active{background:#E8EBF0;border-color:transparent;color:#0A192F;box-shadow:none;}
+    .savings-bar{height:7px;background:#E4E4E7;border-radius:999px;margin:14px 0 8px;}
+    .savings-bar span{border-radius:999px;}
+    .split-stats{font-size:11px;color:#71717A;}
+    .chart{height:185px;border-bottom:1px solid #E4E4E7;padding:14px 2px 0;gap:7px;}
+    .bar-pair{height:140px;gap:3px;}.bar{width:min(18px,34%);border-radius:3px 3px 0 0;}
+    .day-label{font-size:10px;color:#71717A;font-weight:600;}
+    .legend{font-size:10px;color:#71717A;}
+    .table-wrap{overflow:auto;border-top:1px solid #E4E4E7;}
+    table{min-width:620px;border-collapse:collapse;}
+    th{background:#fff;border-bottom:1px solid #E4E4E7;padding:12px 10px;color:#71717A;font-size:10px;letter-spacing:.035em;}
+    td{padding:14px 10px;border-bottom:1px solid #F0F0F2;color:#52525B;font-size:12px;}
+    td strong{color:#18181B;font-weight:650;}
+    .stage-code{border:0;border-radius:10px;background:#F4F4F5;padding:13px 14px;}
+    .stage-code strong{font-size:15px;font-weight:750;letter-spacing:.07em;}
+    .notice,.notice.success,.notice.warn{border:0;border-radius:10px;background:#F4F4F5;color:#52525B;padding:12px 14px;font-size:12px;line-height:1.5;}
+    .notice.success{background:#ECFDF5;color:#047857;}.notice.warn{background:#FFFBEB;color:#92400E;}
+    .form-error{font-size:12px;min-height:16px;}
+    .home-shell{max-width:700px;margin:0 auto;padding:26px 0 24px;}
+    .home-intro{margin:0 0 15px;text-align:left;}
+    .home-kicker{font-size:10px;letter-spacing:.13em;color:#71717A;margin-bottom:8px;font-weight:650;}
+    .home-title{font-size:30px;letter-spacing:-.05em;font-weight:760;line-height:1.08;color:#0A192F;margin:0;}
+    .role-grid{display:flex;flex-direction:column;gap:0;border-top:1px solid #E4E4E7;}
+    .role-card,.role-card.primary{position:relative;min-height:0;width:100%;display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;padding:22px 5px;border:0!important;border-bottom:1px solid #E4E4E7!important;border-radius:0!important;background:#fff!important;color:#18181B!important;box-shadow:none!important;transform:none!important;}
+    .role-card:hover{background:#FAFAFA!important;}
+    .role-index{font-size:10px;letter-spacing:.08em;color:#A1A1AA;margin:0;}
+    .role-card-title{font-size:17px;line-height:1.2;font-weight:720;letter-spacing:-.025em;margin:0;color:#18181B;}
+    .role-card-action{font-size:12px;color:#71717A;font-weight:650;margin:0;white-space:nowrap;}
+    .entry-shell{max-width:520px;margin:22px auto;padding:0 0 20px;}
+    .entry-card{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;}
+    .entry-title{font-size:28px;line-height:1.1;font-weight:760;letter-spacing:-.05em;margin:0 0 22px;color:#0A192F;}
+    .entry-back{font-size:12px;color:#71717A;padding:8px 0;margin:0 0 12px;}
+    .entry-divider{margin:20px 0;color:#A1A1AA;font-size:10px;}
+    .entry-divider:before,.entry-divider:after{background:#E4E4E7;}
+    .entry-footer{margin-top:18px;}
+    .verification-note{margin:0 0 18px;}
+    .passenger-screen{width:min(100%,560px);margin:0 auto;padding:24px 0 30px;}
+    .route-block{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) 34px;align-items:stretch;gap:8px;padding:13px 12px;background:#F4F4F5;border:0;border-radius:14px;}
+    .route-track{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:12px 0;}
+    .route-origin-dot{width:9px;height:9px;border:2px solid #0A192F;background:#fff;border-radius:50%;z-index:1;}
+    .route-connector{position:absolute;top:23px;bottom:23px;width:1px;background:#A1A1AA;}
+    .route-destination-dot{width:9px;height:9px;background:#0A192F;border:1px solid #0A192F;z-index:1;}
+    .route-fields{min-width:0;display:flex;flex-direction:column;justify-content:space-between;}
+    .route-field{display:grid;gap:3px;min-height:53px;align-content:center;}
+    .route-field label{font-size:10px;font-weight:650;color:#71717A;}
+    .route-select{width:100%;min-height:27px;padding:0 20px 0 0;border:0;outline:0;appearance:none;-webkit-appearance:none;background:transparent;color:#18181B;font-size:15px;font-weight:650;}
+    .route-separator{height:1px;background:#E4E4E7;}
+    .route-swap{align-self:center;width:32px;height:32px;border:0;border-radius:50%;background:#fff;color:#52525B;font-size:17px;display:grid;place-items:center;}
+    .fare-summary{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:28px 1px 25px;border-bottom:1px solid #E4E4E7;}
+    .fare-amount{font-size:clamp(35px,9vw,47px);line-height:1;font-weight:780;letter-spacing:-.065em;color:#0A192F;font-variant-numeric:tabular-nums;white-space:nowrap;}
+    .fare-detail{font-size:13px;color:#71717A;font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap;}
+    .fare-detail span{padding:0 3px;color:#A1A1AA;}
+    .passenger-driver-row{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #E4E4E7;}
+    .passenger-driver-copy{min-width:0;display:flex;flex:1;flex-direction:column;gap:4px;}
+    .passenger-driver-copy strong{font-size:14px;font-weight:700;color:#18181B;}
+    .passenger-driver-copy span{font-size:11px;color:#71717A;}
+    .passenger-trip-state{display:flex;flex-direction:column;gap:5px;padding:14px 0;border-bottom:1px solid #E4E4E7;color:#52525B;font-size:12px;}
+    .passenger-trip-state strong{font-size:14px;color:#18181B;font-weight:650;}
+    .passenger-trip-state>span{font-variant-numeric:tabular-nums;}
+    .passenger-action-area{padding-top:23px;}
+    .passenger-primary{width:100%;height:54px;min-height:54px;border-radius:12px;background:#0A192F;border-color:#0A192F;font-size:14px;font-weight:720;}
+    .passenger-primary:hover{background:#142943;}
+    .passenger-links{display:flex;align-items:center;justify-content:center;gap:22px;padding-top:14px;}
+    .quiet-link{border:0;background:transparent;padding:5px 2px;color:#71717A;font-size:12px;font-weight:600;text-decoration:none;}
+    .quiet-link:hover{color:#0A192F;text-decoration:underline;text-underline-offset:3px;}
+    .passenger-payment-note{margin:24px 0 0;color:#A1A1AA;font-size:10px;line-height:1.5;text-align:center;}
+    .ride-finished{margin-bottom:14px;color:#059669;font-size:13px;font-weight:650;}
+    .qr-box{margin-left:0;}
+    .footer{width:min(100%,900px);max-width:900px;margin:12px auto 0;padding:12px 24px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #F0F0F2;align-items:center;color:#A1A1AA;font-size:10px;}
+    .footer-actions{display:flex;align-items:center;gap:17px;}
+    .footer-brand{font-size:10px;letter-spacing:.01em;}
+    .eco-footer-link,.footer-link{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:4px 0;color:#A1A1AA;font-size:10px;font-weight:550;cursor:pointer;}
+    .eco-footer-link input{appearance:none;-webkit-appearance:none;width:0;height:0;position:absolute;opacity:0;}
+    .eco-footer-link:after{content:"";display:block;width:7px;height:7px;border-radius:50%;background:#D4D4D8;}
+    .eco-footer-link:has(input:checked){color:#52525B;}
+    .eco-footer-link:has(input:checked):after{background:#059669;}
+    .footer-link:hover,.eco-footer-link:hover{color:#52525B;}
+    .modal-backdrop{background:rgba(9,9,11,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+    .modal{border:0;border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.18);}
+    .modal-head{padding:17px 19px;border-bottom:1px solid #E4E4E7;}
+    .modal-head h2{font-size:16px;font-weight:720;}
+    .modal-body{padding:19px;}
+    .close{border-radius:50%;background:#F4F4F5;color:#52525B;}
+    .video{border-radius:13px;}
+    .id-card{border:0;border-radius:15px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05);}
+    .id-top{padding:18px 20px;}
+    .id-main{padding:20px;}
+    .toast{border-radius:12px;background:#18181B;box-shadow:0 8px 26px rgba(0,0,0,.16);font-size:12px;}
+    .empty{padding:30px 8px;font-size:12px;}
+    .eco-mode{filter:grayscale(1);}
+    .eco-mode .card,.eco-mode .topbar,.eco-mode .mode-tab.active,.eco-mode .btn,.eco-mode .fare-panel{background:#fff!important;color:#000!important;border-color:#333!important;}
+    .eco-mode .route-block,.eco-mode .field,.eco-mode select.field,.eco-mode .category-btn,.eco-mode .notice{background:#fff!important;color:#000!important;border:1px solid #777!important;}
+    .eco-mode .passenger-primary{background:#fff!important;color:#000!important;border:1px solid #111!important;}
+    .eco-mode .fare-amount,.eco-mode .metric-value,.eco-mode .card-title,.eco-mode .page-title,.eco-mode .brand strong{color:#000!important;}
+    .eco-mode *{box-shadow:none!important;animation:none!important;transition:none!important;}
+    @media(max-width:760px){
+      .topbar{height:48px;min-height:48px;padding:0 15px;align-items:center;}
+      .brand-side{height:48px;}.brand{height:48px;}.header-actions{height:48px;max-width:none;}
+      .main{padding:20px 18px 35px;}
+      .home-shell{padding:24px 0 18px;}
+      .home-title{font-size:27px;}
+      .role-card,.role-card.primary{grid-template-columns:56px minmax(0,1fr) 18px;gap:10px;padding:20px 2px;}
+      .role-card-action{font-size:0;}
+      .role-card-action:after{content:"→";font-size:18px;color:#A1A1AA;}
+      .role-card-title{font-size:16px;}
+      .grid.two,.grid.three{grid-template-columns:1fr;}
+      .grid.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 18px;}
+      .grid.two>section.card{padding-bottom:22px!important;}
+      .card-head{margin-bottom:12px;}
+      .qr-layout{grid-template-columns:132px minmax(0,1fr);gap:13px;}
+      .qr-box{width:132px;height:132px;padding:0;}
+      .qr-grid{width:128px;height:128px;}
+      .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+      .field-grid{grid-template-columns:1fr;}
+      .passenger-screen{padding:15px 0 20px;}
+      .fare-summary{padding:25px 1px 22px;}
+      .fare-amount{font-size:39px;}
+      .fare-detail{font-size:12px;}
+      .footer{padding:12px 18px calc(13px + env(safe-area-inset-bottom));gap:9px;}
+      .footer-brand{font-size:9px;}
+      .footer-actions{gap:12px;}
+      .subtabs{margin-bottom:23px;}
+    }
+    @media(max-width:380px){
+      .main{padding-left:15px;padding-right:15px;}
+      .fare-summary{gap:8px;}
+      .fare-amount{font-size:35px;}
+      .fare-detail{font-size:11px;}
+      .footer{padding-left:15px;padding-right:15px;}
+      .footer-brand{max-width:65%;}
+      .qr-layout{grid-template-columns:1fr;}
+      .qr-box{margin:0 auto 4px;}
+    }
+
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><img id="brand-logo" src="./logo.png" alt="VUKA"><strong>VUKA</strong></div>
+    <div class="brand-side">
+      <button id="header-back" class="header-back" type="button" data-action="back-home" aria-label="Back" hidden>←</button>
+      <div class="brand"><img id="brand-logo" src="./logo.png" alt="VUKA"><strong>VUKA</strong></div>
+    </div>
     <div class="header-actions">
-      <button class="lang-switch" id="language-switch" type="button" data-action="language" aria-label="Switch language"><span id="lang-en" class="on">EN</span> / <span id="lang-sw">SW</span></button>
-      <label class="eco-control"><input id="eco-toggle" type="checkbox"> <span id="eco-label">Eco Mode</span></label>
-      <button id="logout-button" class="btn secondary small" type="button" data-action="logout" hidden>Sign out</button>
+      <button class="lang-switch" id="language-switch" type="button" data-action="language" aria-label="Switch language"><span id="lang-en" class="on">EN</span><span class="lang-divider">|</span><span id="lang-sw">SW</span></button>
     </div>
   </header>
 
@@ -74,7 +294,13 @@
   <main id="main" class="main"><div class="loading">Connecting to VUKA Cloud…</div></main>
   <div id="modal-root" class="modal-root"></div>
   <div id="toast-root"></div>
-  <footer class="footer"><span>VUKA · Nairobi Mobility &amp; Credit Infrastructure</span></footer>
+  <footer class="footer">
+    <span class="footer-brand">VUKA · Nairobi Mobility &amp; Credit Infrastructure</span>
+    <div class="footer-actions">
+      <label class="eco-footer-link" for="eco-toggle"><input id="eco-toggle" type="checkbox"><span id="eco-label">Eco Mode</span></label>
+      <button id="logout-button" class="footer-link" type="button" data-action="logout" hidden>Sign out</button>
+    </div>
+  </footer>
 
 <script>
 (() => {
@@ -388,6 +614,7 @@
     $('#eco-label').textContent=t('ecoMode');
     $('#logout-button').textContent=t('signOut');
     $('#logout-button').hidden=!(state.session && !state.guest);
+    $('#header-back').hidden=(state.screen==='home');
     $('#language-switch').disabled=false;
     $('#eco-toggle').disabled=false;
     $('#mode-nav').classList.add('hidden');
@@ -461,19 +688,29 @@
     const options=Object.keys(AREAS).map(a=>`<option value="${escapeHTML(a)}" ${state.pickup===a?'selected':''}>${escapeHTML(a)}</option>`).join('');
     const destinations=Object.keys(AREAS).map(a=>`<option value="${escapeHTML(a)}" ${state.destination===a?'selected':''}>${escapeHTML(a)}</option>`).join('');
     const active=ride?.status==='in_progress';const complete=ride?.status==='completed';
-    return `<div class="page-head"><button class="passenger-back" type="button" data-action="back-home">← VUKA</button><div class="eyebrow">PASSENGER · NAIROBI</div><h1 class="page-title">${t('fairFare')}</h1><p class="page-desc">${t('fareDesc')}</p></div>
-      <div class="grid two"><section class="card"><div class="card-head"><div><h2 class="card-title">${t('fairFare')}</h2><p class="card-subtitle">50 KES base + 35 KES/km · road factor 1.35</p></div><span class="pill navy">KES</span></div>
-        <div class="field-grid"><div class="field-group"><label class="label">${t('pickup')}</label><select id="pickup" class="field">${options}</select></div><div class="field-group"><label class="label">${t('destination')}</label><select id="destination" class="field">${destinations}</select></div></div>
-        <div class="swap-row"><button class="btn secondary small" data-action="swap">⇄ ${t('swap')}</button></div>
-        <div class="fare-panel"><div><div class="label">${t('fairFareLabel')}</div><div class="fare-number">${money(fare.fare)}</div><div class="fare-meta">${t('estimatedDistance')}: ${fare.km.toFixed(1)} km</div></div><div><div class="label">${t('estimatedTime')}</div><div class="fare-number" style="font-size:25px">${fare.mins} min</div><div class="fare-meta">Nairobi estimate</div></div></div>
-      </section>
-      <section class="card"><div class="card-head"><div><h2 class="card-title">${active?t('riding'):complete?t('tripComplete'):t('scanDriver')}</h2><p class="card-subtitle">Verified street QR pairing</p></div><span class="pill ${active?'green':complete?'navy':'amber'}">${active?'RIDING':complete?'COMPLETED':'READY'}</span></div>
-        ${driver?`<div class="driver-profile"><div class="avatar">${initials(driver.full_name)}</div><div style="flex:1"><div class="driver-name">${escapeHTML(driver.full_name)}</div><div class="driver-meta">${escapeHTML(driver.bike_number)} · ${escapeHTML(driver.stage_name||'VUKA Stage')}</div><div style="margin-top:6px"><span class="pill green">✓ ${t('verified')}</span></div></div></div>`:''}
-        ${ride?`<div class="notice ${complete?'success':''}" style="margin:12px 0"><strong>${escapeHTML(ride.pickup_name)} → ${escapeHTML(ride.destination_name)}</strong><br>${money(ride.fare_kes)} · ${escapeHTML(ride.status)} ${complete?`· ${escapeHTML(ride.payment_method||'')}`:''}</div>`:''}
-        ${active?`<div class="btn-row"><button class="btn green" data-action="complete-passenger">${t('completeRide')}</button><button class="btn secondary" data-action="share-trip">${t('safetyShare')}</button></div>`:
-        complete?`<div class="notice success">${t('tripComplete')} · ${escapeHTML(ride.passenger_rating||'')}</div><button class="btn secondary full" style="margin-top:12px" data-action="new-passenger-trip">Start another trip</button>`:
-        `<p class="helper">${t('paymentNotice')}</p><div class="btn-row" style="margin-top:12px"><button class="btn" data-action="scan">▦ ${t('scanDriver')}</button><button class="btn secondary" data-action="demo-scan">${t('demoScan')}</button><button class="btn secondary" data-action="share-trip">${t('safetyShare')}</button></div>`}
-      </section></div>`;
+    return `<section class="passenger-screen">
+      <div class="route-block" aria-label="Trip route">
+        <div class="route-track" aria-hidden="true"><span class="route-origin-dot"></span><span class="route-connector"></span><span class="route-destination-dot"></span></div>
+        <div class="route-fields">
+          <div class="route-field"><label for="pickup">${t('pickup')}</label><select id="pickup" class="route-select">${options}</select></div>
+          <div class="route-separator"></div>
+          <div class="route-field"><label for="destination">${t('destination')}</label><select id="destination" class="route-select">${destinations}</select></div>
+        </div>
+        <button class="route-swap" type="button" data-action="swap" aria-label="${t('swap')}">⇅</button>
+      </div>
+      <div class="fare-summary" aria-live="polite">
+        <div class="fare-amount">${money(fare.fare)}</div>
+        <div class="fare-detail">${fare.km.toFixed(1)} km <span>·</span> ${fare.mins} min</div>
+      </div>
+      ${driver?`<div class="passenger-driver-row"><div class="avatar">${initials(driver.full_name)}</div><div class="passenger-driver-copy"><strong>${escapeHTML(driver.full_name)}</strong><span>${escapeHTML(driver.bike_number)} · ${escapeHTML(driver.stage_name||'VUKA Stage')}</span></div><span class="pill green">✓ ${t('verified')}</span></div>`:''}
+      ${ride?`<div class="passenger-trip-state ${complete?'is-complete':''}"><strong>${escapeHTML(ride.pickup_name)} <span>→</span> ${escapeHTML(ride.destination_name)}</strong><span>${money(ride.fare_kes)} · ${escapeHTML(ride.status)} ${complete?`· ${escapeHTML(ride.payment_method||'')}`:''}</span></div>`:''}
+      <div class="passenger-action-area">
+        ${active?`<button class="btn passenger-primary" data-action="complete-passenger">${t('completeRide')}</button><div class="passenger-links"><button class="quiet-link" data-action="share-trip">${t('safetyShare')}</button></div>`:
+        complete?`<div class="ride-finished">${t('tripComplete')} · ${escapeHTML(ride.passenger_rating||'')}</div><button class="btn passenger-primary" data-action="new-passenger-trip">Start another trip</button>`:
+        `<button class="btn passenger-primary" data-action="scan">${t('scanDriver')}</button><div class="passenger-links"><button class="quiet-link" data-action="demo-scan">${t('demoScan')}</button><button class="quiet-link" data-action="share-trip">${t('safetyShare')}</button></div>`}
+      </div>
+      <p class="passenger-payment-note">${t('paymentNotice')}</p>
+    </section>`;
   }
 
   function qrMarkup(payload){
@@ -498,7 +735,7 @@
 
   function renderDriver(){
     return `<div class="page-head"><div class="eyebrow">DRIVER WORKSPACE</div><h1 class="page-title">${t('driver')}</h1><p class="page-desc">Your rides, income, business costs and savings — saved directly to VUKA Cloud.</p></div>
-      <div class="subtabs"><button class="subtab ${state.driverTab==='operations'?'active':''}" data-action="driver-tab" data-value="operations">1. ${t('operations')}</button><button class="subtab ${state.driverTab==='ledger'?'active':''}" data-action="driver-tab" data-value="ledger">2. ${t('ledger')}</button></div>
+      <div class="subtabs"><button class="subtab ${state.driverTab==='operations'?'active':''}" data-action="driver-tab" data-value="operations"> ${t('operations')}</button><button class="subtab ${state.driverTab==='ledger'?'active':''}" data-action="driver-tab" data-value="ledger">${t('ledger')}</button></div>
       ${state.driverTab==='operations'?renderOperations():renderLedger()}`;
   }
   function renderOperations(){

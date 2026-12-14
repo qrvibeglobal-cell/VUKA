@@ -1,5 +1,5 @@
 /* VUKA app-shell cache only. All operational records remain in Supabase. */
-const CACHE_NAME = 'vuka-cloud-pwa-v5';
+const CACHE_NAME = 'vuka-modern-ui-v6';
 const APP_SHELL = [
   './',
   './index.html',

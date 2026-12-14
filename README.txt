@@ -1,4 +1,4 @@
-VUKA CLOUD PWA — ROLE-FIRST ENTRY EDITION
+VUKA CLOUD PWA — MODERN MOBILE UI EDITION
 ========================================
 
 THIS VERSION USES SUPABASE FOR ALL APPLICATION RECORDS.
@@ -132,3 +132,14 @@ The HTML includes the Supabase Publishable Key supplied for this project.
 This key is designed for browser use. Never put a service_role or secret key
 in index.html, the ZIP, or a public repository. RLS and SECURITY DEFINER RPCs
 are the database security boundary.
+
+
+MODERN UI UPDATE
+----------------
+This release updates only the presentation layer and passenger route markup.
+Existing Supabase tables, RPC names, data fields, account flow and records are
+retained. The passenger route is presented as one integrated route block with
+a large fare line and a single primary QR scan action. Driver and Chairman
+views use flat sections, whitespace and typography rather than nested cards.
+Eco Mode is now a subtle footer control. The header is limited to back, VUKA
+branding and EN/SW language switch.

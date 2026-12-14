@@ -403,7 +403,60 @@
       .passenger-bottom-sheet{bottom:calc(62px + env(safe-area-inset-bottom))}
     }
 
-  </style>
+  
+    /* Passenger place search + recurring rider safety experience */
+    .sheet-route-fields{overflow:visible;}
+    .sheet-route-row{overflow:visible;}
+    .sheet-place-field{position:relative;z-index:5;display:block;padding:4px 0;}
+    .sheet-place-field:focus-within{z-index:30;}
+    .sheet-place-field label{display:block;font-size:10px;color:#71717A;font-weight:700;margin:0 0 2px;}
+    .sheet-place-input-line{display:flex;align-items:center;gap:8px;min-height:32px;}
+    .sheet-place-input-line input{display:block;flex:1;min-width:0;height:31px;padding:0;border:0;outline:0;background:transparent;color:#18181B;font-size:14px;font-weight:680;text-overflow:ellipsis;}
+    .sheet-place-input-line input::placeholder{color:#A1A1AA;font-weight:520;font-size:12px;}
+    .gps-button{width:31px;height:31px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:#0A192F;}
+    .gps-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+    .place-suggestions{position:absolute;z-index:80;top:calc(100% + 6px);left:-8px;right:-8px;max-height:220px;overflow:auto;border:1px solid #E4E4E7;border-radius:13px;background:rgba(255,255,255,.99);box-shadow:0 12px 32px rgba(10,25,47,.15);padding:6px;}
+    .place-suggestions[hidden]{display:none!important;}
+    .place-suggestion-heading{padding:7px 9px 5px;color:#A1A1AA;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;}
+    .place-suggestion{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:9px;padding:9px;background:#fff;color:#18181B;}
+    .place-suggestion:active,.place-suggestion:hover{background:#F4F4F5;}
+    .place-suggestion-icon{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:#F4F4F5;color:#0A192F;font-size:14px;}
+    .place-suggestion-copy{display:block;min-width:0;flex:1;}
+    .place-suggestion-copy strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#18181B;font-size:12px;font-weight:700;}
+    .place-suggestion-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px;color:#A1A1AA;font-size:10px;}
+    .place-suggestion-empty{padding:13px 10px;color:#71717A;font-size:11px;}
+    .pickup-hint{margin:6px 0 0 31px;color:#A16207;font-size:10px;font-weight:650;}
+    .map-tap-hint{margin:8px 0 0 31px;color:#A1A1AA;font-size:10px;}
+    .sheet-fare-official{color:#059669;font-size:9px;font-weight:800;letter-spacing:.015em;}
+    .safety-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 12px;}
+    .safety-panel-head .sheet-view-title{margin:0;}
+    .safety-panel-head .sheet-view-subtitle{margin:4px 0 0;}
+    .safety-shield{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:#ECFDF5;color:#059669;font-size:15px;font-weight:850;}
+    .passenger-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:15px 0 16px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;}
+    .passenger-stat{display:flex;flex-direction:column;gap:5px;min-width:0;}
+    .passenger-stat>span{color:#71717A;font-size:10px;font-weight:650;}
+    .passenger-stat>strong{color:#0A192F;font-size:25px;line-height:1.05;font-weight:790;letter-spacing:-.055em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+    .passenger-stat>small{font-size:9px;line-height:1.35;color:#A1A1AA;}
+    .emergency-contact-form{padding:17px 0 14px;border-bottom:1px solid #E4E4E7;}
+    .emergency-form-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px;}
+    .emergency-form-label strong{color:#18181B;font-size:13px;font-weight:750;}
+    .emergency-form-label span{color:#A1A1AA;font-size:10px;}
+    .emergency-input-row{display:flex;gap:8px;align-items:center;}
+    .emergency-input-row .field{min-width:0;flex:1;height:43px;min-height:43px;border:0;border-radius:9px;background:#F4F4F5;padding:0 12px;font-size:13px;}
+    .emergency-save{height:43px;padding:0 17px;border:0;border-radius:10px;background:#0A192F;color:white;font-size:11px;font-weight:750;}
+    .emergency-note{margin:7px 0 0;color:#A1A1AA;font-size:9px;}
+    .passenger-history-head{display:flex;align-items:center;justify-content:space-between;padding:15px 0 7px;}
+    .passenger-history-head strong{font-size:13px;color:#18181B;font-weight:750;}
+    .passenger-history-head span{font-size:10px;color:#A1A1AA;font-variant-numeric:tabular-nums;}
+    .passenger-trip-history{max-height:210px;overflow:auto;}
+    .passenger-empty-history{padding:18px 0;color:#A1A1AA;font-size:11px;}
+    @media(max-width:420px){
+      .place-suggestions{max-height:205px;}
+      .passenger-stat>strong{font-size:23px;}
+      .emergency-form-label{align-items:flex-start;flex-direction:column;gap:3px;}
+    }
+
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -458,7 +511,7 @@
 
   const I18N = {
     en: {
-      homeTitle:'Mobility for every journey.',homeDescription:'Fair fares for passengers. Better business tools for drivers. Stronger stages for local leaders.',choosePassenger:'I am a Passenger',chooseDriver:'I am a Driver',chooseChairman:'Chairman',passengerDesc:'Check a fair fare, verify a driver QR and share your trip for safety.',driverDesc:'Open your driver workspace with your name, phone and bike details.',chairmanDesc:'Manage your stage roster, approvals and daily performance.',continueNoAccount:'Continue without an account',quickAccess:'Quick access',demoAccess:'Enter demo workspace',backToRoles:'Back to role selection',phoneOrDriverId:'Phone number or VUKA Driver ID',bikeNumberLabel:'Bike registration number',stageNameLabel:'Stage name',openWorkspace:'Open workspace',noPasswordNeeded:'No email, password or OTP is required for this prototype.',pendingAccessNote:'Your profile opens immediately. Passenger QR verification becomes available after stage approval.',demoModeNote:'Demo mode creates a clearly labelled sample workspace.',installVuka:'Install VUKA',passengerGuest:'Passenger access does not require an account.',mapRide:'Ride',mapScan:'Scan QR',mapSafety:'Safety',mapDriverLead:'Driver / Lead',selectDestination:'Select destination',quickDestinations:'Quick destinations',chooseDestination:'Choose a destination',scanQr:'Scan Driver QR',simulateQr:'Simulate QR scan',shareViaWhatsApp:'Share via WhatsApp',recentTrips:'Recent trips',plannedRoute:'Planned route',offlineSession:'Offline session · not synced',mapUnavailable:'Map preview unavailable',mapFallbackHelp:'The ride tools still work without the map. Check your connection or switch on Eco Mode.',selectDestinationFirst:'Choose a destination first.',localDemoWarning:'Demo pairing only · live driver verification needs internet.',chooseWorkspace:'Choose a workspace',driverWorkspace:'Driver workspace',leadWorkspace:'Stage lead',
+      homeTitle:'Mobility for every journey.',homeDescription:'Fair fares for passengers. Better business tools for drivers. Stronger stages for local leaders.',choosePassenger:'I am a Passenger',chooseDriver:'I am a Driver',chooseChairman:'Chairman',passengerDesc:'Check a fair fare, verify a driver QR and share your trip for safety.',driverDesc:'Open your driver workspace with your name, phone and bike details.',chairmanDesc:'Manage your stage roster, approvals and daily performance.',continueNoAccount:'Continue without an account',quickAccess:'Quick access',demoAccess:'Enter demo workspace',backToRoles:'Back to role selection',phoneOrDriverId:'Phone number or VUKA Driver ID',bikeNumberLabel:'Bike registration number',stageNameLabel:'Stage name',openWorkspace:'Open workspace',noPasswordNeeded:'No email, password or OTP is required for this prototype.',pendingAccessNote:'Your profile opens immediately. Passenger QR verification becomes available after stage approval.',demoModeNote:'Demo mode creates a clearly labelled sample workspace.',installVuka:'Install VUKA',passengerGuest:'Passenger access does not require an account.',mapRide:'Ride',mapScan:'Scan QR',mapSafety:'Safety & Trips',mapDriverLead:'Driver / Lead',fromLabel:'From',toLabel:'To',searchPlace:'Search a place, road or landmark',searchingPlaces:'Searching nearby places…',popularPlaces:'Popular places',tapMapToSet:'Tap anywhere on the map to set a destination',useMyLocation:'Use my location',demoLocation:'Demo Location (Nairobi)',officialFairFare:'Official Fair Fare',safeRides:'Safe rides',estimatedSaved:'Estimated saved',savingsEstimateNote:'Model estimate based on 20% of recorded fares, not a guaranteed saving.',emergencyContact:'Emergency contact',familyWhatsApp:'Family WhatsApp number',saveContact:'Save',contactSaved:'Emergency contact saved.',recentTripsCount:'trips total',noTripsYet:'No completed rides yet. Your VUKA trips will appear here.',selectDestination:'Select destination',quickDestinations:'Quick destinations',chooseDestination:'Choose a destination',scanQr:'Scan Bike QR',simulateQr:'Simulate QR scan',shareViaWhatsApp:'Share via WhatsApp',recentTrips:'Recent trips',plannedRoute:'Planned route',offlineSession:'Offline session · not synced',mapUnavailable:'Map preview unavailable',mapFallbackHelp:'The ride tools still work without the map. Check your connection or switch on Eco Mode.',selectDestinationFirst:'Choose a destination first.',localDemoWarning:'Demo pairing only · live driver verification needs internet.',chooseWorkspace:'Choose a workspace',driverWorkspace:'Driver workspace',leadWorkspace:'Stage lead',
       passenger:'Passenger',driver:'Driver',chairman:'Chairman',ecoMode:'Eco Mode',signIn:'Sign in',register:'Create account',email:'Email address',password:'Password',fullName:'Full name',phone:'Phone (optional)',accountType:'Account type',passengerAccount:'Passenger',driverAccount:'Driver',welcome:'Welcome to VUKA',authDesc:'Sign in to access your secure VUKA cloud account.',noAccount:'New to VUKA?',haveAccount:'Already have an account?',signOut:'Sign out',
       fairFare:'Fair Fare Calculator',fareDesc:'Transparent Nairobi fare estimate using road-adjusted distance.',pickup:'Pickup',destination:'Destination',swap:'Swap',fairFareLabel:'Estimated fair fare',estimatedDistance:'Estimated road distance',estimatedTime:'Estimated ride time',scanDriver:'Scan Driver QR',demoScan:'Demo Scan',enterDriverId:'Or enter a VUKA driver ID',verifyPair:'Verify & pair',safetyShare:'Share trip safety',riding:'Riding',completeRide:'Complete ride',tripComplete:'Trip completed',paymentNotice:'Pay the driver directly. VUKA does not process or verify payments.',paymentMethod:'Payment method',cash:'Cash',mpesa:'M-Pesa (direct to driver)',rating:'Driver rating',good:'Good',bad:'Bad',confirmComplete:'Confirm payment & complete ride',verified:'VUKA verified',incidentFree:'Incident-free rides',
       operations:'Operations',ledger:'Business Ledger',todayRevenue:'Today revenue',vukaFee:'VUKA fee',savedFromFees:'Saved vs 25% commission',totalExpenses:'Total expenses',netProfit:'Net profit',profitMargin:'Profit margin',startRide:'Start new ride',fareAmount:'Ride fare (KES)',completeRecord:'Complete & record ride',showId:'Show official ID',incomeProof:'Digital income certificate',generateProof:'Generate income proof',qrId:'Your VUKA QR ID',copyId:'Copy driver ID',
@@ -472,7 +525,7 @@
       stageRequired:'Register with a valid stage invite code before using Driver tools.',activeRequired:'Your driver account must be Active to record rides.',noChairman:'Chairman access is assigned by VUKA administration, not through public sign-up.',confirmDelete:'Delete this transaction? This cannot be undone.',install:'Install app',iosInstall:'To install VUKA on iPhone: open this page in Safari, tap Share, then Add to Home Screen.',cloudConnection:'Cloud connection needed',retry:'Try again'
     },
     sw: {
-      homeTitle:'Usafiri kwa kila safari.',homeDescription:'Nauli wazi kwa abiria. Zana bora za biashara kwa madereva. Vituo imara kwa viongozi wa jamii.',choosePassenger:'Mimi ni Abiria',chooseDriver:'Mimi ni Dereva',chooseChairman:'Mwenyekiti',passengerDesc:'Angalia nauli sahihi, thibitisha QR ya dereva na ushiriki safari yako kwa usalama.',driverDesc:'Fungua sehemu yako ya kazi kwa jina, simu na taarifa za pikipiki.',chairmanDesc:'Simamia orodha ya kituo, uthibitishaji na matokeo ya kila siku.',continueNoAccount:'Endelea bila akaunti',quickAccess:'Ufikiaji wa haraka',demoAccess:'Fungua eneo la majaribio',backToRoles:'Rudi kwenye chaguo',phoneOrDriverId:'Nambari ya simu au Kitambulisho cha VUKA',bikeNumberLabel:'Nambari ya usajili wa pikipiki',stageNameLabel:'Jina la kituo',openWorkspace:'Fungua eneo la kazi',noPasswordNeeded:'Barua pepe, nenosiri au OTP haihitajiki kwa toleo hili la majaribio.',pendingAccessNote:'Wasifu wako utafunguka mara moja. QR ya abiria itapatikana baada ya idhini ya kituo.',demoModeNote:'Hali ya majaribio huunda eneo la mfano lililotambulishwa wazi.',installVuka:'Sakinisha VUKA',passengerGuest:'Abiria anaweza kutumia huduma bila akaunti.',mapRide:'Safari',mapScan:'Changanua QR',mapSafety:'Usalama',mapDriverLead:'Dereva / Kiongozi',selectDestination:'Chagua unakoenda',quickDestinations:'Maeneo ya haraka',chooseDestination:'Chagua unakoenda',scanQr:'Changanua QR ya Dereva',simulateQr:'Jaribu QR',shareViaWhatsApp:'Shiriki kupitia WhatsApp',recentTrips:'Safari za karibuni',plannedRoute:'Safari iliyopangwa',offlineSession:'Hali ya nje ya mtandao · haisawazishwi',mapUnavailable:'Ramani haipatikani',mapFallbackHelp:'Huduma za safari bado zinafanya kazi bila ramani. Angalia muunganisho au washa Eco Mode.',selectDestinationFirst:'Chagua unakoenda kwanza.',localDemoWarning:'Jaribio la demo pekee · uthibitishaji halisi wa dereva unahitaji intaneti.',chooseWorkspace:'Chagua sehemu ya kazi',driverWorkspace:'Sehemu ya dereva',leadWorkspace:'Kiongozi wa kituo',
+      homeTitle:'Usafiri kwa kila safari.',homeDescription:'Nauli wazi kwa abiria. Zana bora za biashara kwa madereva. Vituo imara kwa viongozi wa jamii.',choosePassenger:'Mimi ni Abiria',chooseDriver:'Mimi ni Dereva',chooseChairman:'Mwenyekiti',passengerDesc:'Angalia nauli sahihi, thibitisha QR ya dereva na ushiriki safari yako kwa usalama.',driverDesc:'Fungua sehemu yako ya kazi kwa jina, simu na taarifa za pikipiki.',chairmanDesc:'Simamia orodha ya kituo, uthibitishaji na matokeo ya kila siku.',continueNoAccount:'Endelea bila akaunti',quickAccess:'Ufikiaji wa haraka',demoAccess:'Fungua eneo la majaribio',backToRoles:'Rudi kwenye chaguo',phoneOrDriverId:'Nambari ya simu au Kitambulisho cha VUKA',bikeNumberLabel:'Nambari ya usajili wa pikipiki',stageNameLabel:'Jina la kituo',openWorkspace:'Fungua eneo la kazi',noPasswordNeeded:'Barua pepe, nenosiri au OTP haihitajiki kwa toleo hili la majaribio.',pendingAccessNote:'Wasifu wako utafunguka mara moja. QR ya abiria itapatikana baada ya idhini ya kituo.',demoModeNote:'Hali ya majaribio huunda eneo la mfano lililotambulishwa wazi.',installVuka:'Sakinisha VUKA',passengerGuest:'Abiria anaweza kutumia huduma bila akaunti.',mapRide:'Safari',mapScan:'Changanua QR',mapSafety:'Usalama na Safari',mapDriverLead:'Dereva / Kiongozi',fromLabel:'Kutoka',toLabel:'Kwenda',searchPlace:'Tafuta eneo, barabara au alama',searchingPlaces:'Inatafuta maeneo ya karibu…',popularPlaces:'Maeneo maarufu',tapMapToSet:'Gusa ramani kuweka unakoenda',useMyLocation:'Tumia eneo langu',demoLocation:'Eneo la majaribio (Nairobi)',officialFairFare:'Nauli Rasmi ya Haki',safeRides:'Safari salama',estimatedSaved:'Akiba inayokadiriwa',savingsEstimateNote:'Makadirio kwa kutumia 20% ya nauli zilizorekodiwa; si akiba iliyohakikishwa.',emergencyContact:'Mtu wa dharura',familyWhatsApp:'Nambari ya WhatsApp ya familia',saveContact:'Hifadhi',contactSaved:'Mawasiliano ya dharura yamehifadhiwa.',recentTripsCount:'safari jumla',noTripsYet:'Bado hakuna safari zilizokamilika. Safari zako za VUKA zitaonekana hapa.',selectDestination:'Chagua unakoenda',quickDestinations:'Maeneo ya haraka',chooseDestination:'Chagua unakoenda',scanQr:'Changanua QR ya Pikipiki',simulateQr:'Jaribu QR',shareViaWhatsApp:'Shiriki kupitia WhatsApp',recentTrips:'Safari za karibuni',plannedRoute:'Safari iliyopangwa',offlineSession:'Hali ya nje ya mtandao · haisawazishwi',mapUnavailable:'Ramani haipatikani',mapFallbackHelp:'Huduma za safari bado zinafanya kazi bila ramani. Angalia muunganisho au washa Eco Mode.',selectDestinationFirst:'Chagua unakoenda kwanza.',localDemoWarning:'Jaribio la demo pekee · uthibitishaji halisi wa dereva unahitaji intaneti.',chooseWorkspace:'Chagua sehemu ya kazi',driverWorkspace:'Sehemu ya dereva',leadWorkspace:'Kiongozi wa kituo',
       passenger:'Abiria',driver:'Dereva',chairman:'Mwenyekiti',ecoMode:'Eco Mode',signIn:'Ingia',register:'Fungua akaunti',email:'Barua pepe',password:'Nenosiri',fullName:'Jina kamili',phone:'Simu (si lazima)',accountType:'Aina ya akaunti',passengerAccount:'Abiria',driverAccount:'Dereva',welcome:'Karibu VUKA',authDesc:'Ingia ili kutumia akaunti yako salama ya VUKA.',noAccount:'Huna akaunti ya VUKA?',haveAccount:'Tayari una akaunti?',signOut:'Toka',
       fairFare:'Kikokotoo cha Nauli Haki',fareDesc:'Makadirio ya nauli ya Nairobi kwa kutumia umbali wa barabara.',pickup:'Mahali pa kupanda',destination:'Unakoenda',swap:'Badilisha',fairFareLabel:'Nauli inayokadiriwa',estimatedDistance:'Umbali wa barabara',estimatedTime:'Muda wa safari',scanDriver:'Changanua QR ya Dereva',demoScan:'Jaribio la Demo',enterDriverId:'Au weka Kitambulisho cha VUKA',verifyPair:'Thibitisha na unganisha',safetyShare:'Shiriki usalama wa safari',riding:'Safarini',completeRide:'Maliza safari',tripComplete:'Safari imekamilika',paymentNotice:'Mlipe dereva moja kwa moja. VUKA haichakati wala kuthibitisha malipo.',paymentMethod:'Njia ya malipo',cash:'Pesa taslimu',mpesa:'M-Pesa (moja kwa moja kwa dereva)',rating:'Tathmini dereva',good:'Nzuri',bad:'Mbaya',confirmComplete:'Thibitisha malipo na umalize safari',verified:'Imethibitishwa na VUKA',incidentFree:'Safari bila ajali',
       operations:'Uendeshaji',ledger:'Daftari la Biashara',todayRevenue:'Mapato ya leo',vukaFee:'Ada ya VUKA',savedFromFees:'Umeokoa dhidi ya 25%',totalExpenses:'Gharama zote',netProfit:'Faida halisi',profitMargin:'Asilimia ya faida',startRide:'Anza safari mpya',fareAmount:'Nauli (KES)',completeRecord:'Maliza na rekodi safari',showId:'Onyesha kitambulisho',incomeProof:'Cheti cha mapato ya kidijitali',generateProof:'Tengeneza uthibitisho wa mapato',qrId:'QR yako ya VUKA',copyId:'Nakili kitambulisho',
@@ -504,7 +557,10 @@
     session:null,user:null,profile:null,driver:null,stage:null,savings:{goal_amount:150000,balance:0},
     ledger:[],rides:[],roster:[],passengerRide:null,passengerDriver:null,
     mode:'passenger',driverTab:'operations',authError:'',cloudError:'',screen:'home',entryRole:null,guest:false,
-    locale:'en',eco:false,pickup:'Westlands',destination:'',selectedCategory:'fuel',modal:null,passengerTab:'ride',localFallback:false,localFallbackReason:'',localData:{},pendingEntryData:{},returnToPassenger:false,
+    locale:'en',eco:false,pickup:'Westlands',destination:'',
+    pickupLocation:{lat:-1.2673,lon:36.8111,label:'Westlands, Nairobi',source:'preset'},destinationLocation:null,
+    pickupHint:'',emergencyContact:'',placeSearchResults:{from:[],to:[]},searchOpen:null,
+    selectedCategory:'fuel',modal:null,passengerTab:'ride',localFallback:false,localFallbackReason:'',localData:{},pendingEntryData:{},returnToPassenger:false,
     cameraStream:null,cameraTimer:null,scannerBusy:false,installPrompt:null,loading:false
   };
 
@@ -518,19 +574,45 @@
   window.addEventListener('online',()=>{setConnection(true);if(state.session&&!state.localFallback)refreshCloud().catch(err=>toast(err.message));else if(state.localFallback)toast('Online again. This session is still local and has not synced.');});
   window.addEventListener('offline',()=>{setConnection(false);toast(t('offline'));});
 
-  function readSession(){
-    try{const raw=sessionStorage.getItem(AUTH_SESSION_KEY);return raw?JSON.parse(raw):null;}catch(_){return null;}
+  // IndexedDB stores only the short-lived Supabase Auth session token so a guest
+  // passenger can reopen VUKA on the same installed device. Operational data stays in Supabase.
+  const AUTH_DB_NAME='vuka-auth-session';
+  function openAuthDb(){
+    return new Promise((resolve,reject)=>{
+      if(!('indexedDB' in window)){reject(new Error('IndexedDB unavailable'));return;}
+      const request=indexedDB.open(AUTH_DB_NAME,1);
+      request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains('auth'))db.createObjectStore('auth');};
+      request.onsuccess=()=>resolve(request.result);
+      request.onerror=()=>reject(request.error||new Error('Could not open auth storage'));
+    });
+  }
+  async function readSession(){
+    try{
+      const db=await openAuthDb();
+      const value=await new Promise((resolve,reject)=>{
+        const tx=db.transaction('auth','readonly');const req=tx.objectStore('auth').get(AUTH_SESSION_KEY);
+        req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);
+      });
+      db.close();return value;
+    }catch(_){return null;}
   }
   function writeSession(session){
     state.session=session;
-    if(session){
-      const normalized={...session,expires_at:session.expires_at || Math.floor(Date.now()/1000)+(session.expires_in||3600)};
-      state.session=normalized;
-      try{sessionStorage.setItem(AUTH_SESSION_KEY,JSON.stringify(normalized));}catch(_){/* token remains in memory for restricted browser contexts */}
-    }else{
-      state.session=null;
-      try{sessionStorage.removeItem(AUTH_SESSION_KEY);}catch(_){/* no persistent token store available */}
-    }
+    const persist=async()=>{
+      try{
+        const db=await openAuthDb();
+        await new Promise((resolve,reject)=>{
+          const tx=db.transaction('auth','readwrite');const store=tx.objectStore('auth');
+          if(session){
+            const normalized={...session,expires_at:session.expires_at||Math.floor(Date.now()/1000)+(session.expires_in||3600)};
+            state.session=normalized;store.put(normalized,AUTH_SESSION_KEY);
+          }else store.delete(AUTH_SESSION_KEY);
+          tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Auth storage transaction aborted'));
+        });
+        db.close();
+      }catch(_){/* session remains in memory for browsers with restricted IndexedDB */}
+    };
+    persist();
   }
   async function refreshSession(){
     if(!state.session?.refresh_token)throw new Error('Your session expired. Please sign in again.');
@@ -671,7 +753,7 @@
     state.loading=true;render();
     try{
       state.user=state.session.user;
-      state.profile=await selectOne('vuka_profiles',{select:'user_id,email,full_name,phone,role,language,eco_mode,created_at',user_id:`eq.${state.user.id}`});
+      state.profile=await selectOne('vuka_profiles',{select:'user_id,email,full_name,phone,role,language,eco_mode,emergency_whatsapp,created_at',user_id:`eq.${state.user.id}`});
       if(!state.profile)throw new Error('Your VUKA profile is not ready yet. Try again.');
       state.guest=state.profile.role==='passenger' && !!state.user.is_anonymous;
       state.screen=state.profile.role;
@@ -699,7 +781,8 @@
         }
       }
       if(state.profile.role==='passenger'){
-        state.rides=await selectAll('vuka_rides',{select:'id,driver_id,passenger_user_id,pickup_name,destination_name,distance_km,fare_kes,status,payment_method,payment_confirmed,passenger_rating,created_at,completed_at',passenger_user_id:`eq.${state.user.id}`,order:'created_at.desc'},50);
+        state.emergencyContact=state.profile.emergency_whatsapp||'';
+        state.rides=await selectAll('vuka_rides',{select:'id,driver_id,passenger_user_id,pickup_name,destination_name,pickup_lat,pickup_lon,destination_lat,destination_lon,distance_km,fare_kes,status,payment_method,payment_confirmed,passenger_rating,created_at,completed_at',passenger_user_id:`eq.${state.user.id}`,order:'created_at.desc'});
         state.passengerRide=state.rides[0]||null;
         state.passengerDriver=null;
         if(state.passengerRide){
@@ -721,8 +804,14 @@
     return `${part.year}-${part.month}-${part.day}`;
   }
   function isToday(date){return kenyaDateKey(new Date(date))===kenyaDateKey();}
+  function farePoint(kind){
+    const custom=kind==='from'?state.pickupLocation:state.destinationLocation;
+    if(custom&&Number.isFinite(Number(custom.lat))&&Number.isFinite(Number(custom.lon)))return {lat:Number(custom.lat),lon:Number(custom.lon)};
+    const name=kind==='from'?state.pickup:state.destination;
+    return AREAS[name]||null;
+  }
   function fareEstimate(){
-    const a=AREAS[state.pickup],b=AREAS[state.destination];if(!a||!b)return {km:null,fare:null,mins:null};
+    const a=farePoint('from'),b=farePoint('to');if(!a||!b)return {km:null,fare:null,mins:null};
     const rad=x=>x*Math.PI/180;const dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);
     const h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;
     const km=2*6371*Math.asin(Math.sqrt(h))*1.35;
@@ -767,6 +856,20 @@
   // CARTO's current free service requires a free key. Keep this empty to use the
   // requested no-key URL, or paste the free key from carto.com/basemaps/apikey/.
   const CARTO_API_KEY = 'cb1_5q2c_1_f49e47365db18c052d5181cc';
+  const PHOTON_ENDPOINT='https://photon.komoot.io/api/';
+  const PHOTON_REVERSE_ENDPOINT='https://photon.komoot.io/reverse';
+  const NAIROBI_BOUNDS={south:-1.55,north:-1.05,west:36.55,east:37.15};
+  const QUICK_PLACES=[
+    {label:'JKIA Airport, Nairobi',lat:-1.3192,lon:36.9278,source:'quick'},
+    {label:'CBD, Nairobi',lat:-1.2864,lon:36.8172,source:'quick'},
+    {label:'Westlands, Nairobi',lat:-1.2673,lon:36.8111,source:'quick'},
+    {label:'Yaya Centre, Nairobi',lat:-1.29250,lon:36.78750,source:'quick'},
+    {label:'Sarit Centre, Westlands, Nairobi',lat:-1.2602256,lon:36.8006199,source:'quick'},
+    {label:'University of Nairobi Main Campus',lat:-1.279181,lon:36.80948,source:'quick'}
+  ];
+  const searchDebounceTimers={from:null,to:null};
+  const searchAbortControllers={from:null,to:null};
+  const searchSequence={from:0,to:0};
   let passengerMap = null;
   let passengerBikeMarkers = [];
   let passengerBikeTimer = null;
@@ -775,51 +878,147 @@
     passengerBikeMarkers=[];
     if(passengerMap){try{passengerMap.off();passengerMap.remove();}catch(_){} passengerMap=null;}
   }
+  function featureLabel(feature){
+    const p=feature?.properties||{};
+    const title=p.name||p.street||p.locality||p.district||'Selected location';
+    const context=[p.street&&p.street!==title?p.street:null,p.district,p.city||p.locality,p.state,p.country]
+      .filter(Boolean).filter((value,index,array)=>array.indexOf(value)===index);
+    return [title,...context].join(', ').replace(/\s+/g,' ').slice(0,150);
+  }
+  function isInsideNairobi(lat,lon){
+    return Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=NAIROBI_BOUNDS.south&&lat<=NAIROBI_BOUNDS.north&&lon>=NAIROBI_BOUNDS.west&&lon<=NAIROBI_BOUNDS.east;
+  }
+  function placeFromFeature(feature){
+    const c=feature?.geometry?.coordinates;if(!Array.isArray(c)||c.length<2)return null;
+    const lon=Number(c[0]),lat=Number(c[1]);if(!isInsideNairobi(lat,lon))return null;
+    return {label:featureLabel(feature),lat,lon,source:'photon'};
+  }
+  async function photonSearch(query,signal){
+    const params=new URLSearchParams({q:query,lat:'-1.2864',lon:'36.8172',limit:'5',lang:'en',bbox:'36.55,-1.55,37.15,-1.05'});
+    const response=await fetch(`${PHOTON_ENDPOINT}?${params.toString()}`,{signal,headers:{'Accept':'application/geo+json'}});
+    if(!response.ok)throw new Error(`Place search unavailable (${response.status})`);
+    const data=await response.json();
+    return (data.features||[]).map(placeFromFeature).filter(Boolean).slice(0,5);
+  }
+  async function photonReverse(lat,lon,signal){
+    const params=new URLSearchParams({lat:String(lat),lon:String(lon),lang:'en'});
+    const response=await fetch(`${PHOTON_REVERSE_ENDPOINT}?${params.toString()}`,{signal,headers:{'Accept':'application/geo+json'}});
+    if(!response.ok)throw new Error(`Reverse lookup unavailable (${response.status})`);
+    const data=await response.json();
+    return data.features?.[0]?featureLabel(data.features[0]):'';
+  }
+  function suggestionMarkup(target,items,heading){
+    const root=$(`#${target==='from'?'pickup':'destination'}-suggestions`);if(!root)return;
+    state.placeSearchResults[target]=items;
+    if(!items.length){root.innerHTML=`<div class="place-suggestion-empty">${escapeHTML(heading||'No nearby places found')}</div>`;root.hidden=false;return;}
+    root.innerHTML=`<div class="place-suggestion-heading">${escapeHTML(heading||t('popularPlaces'))}</div>${items.map((item,index)=>`<button type="button" class="place-suggestion" data-action="choose-place" data-target="${target}" data-index="${index}"><span class="place-suggestion-icon">${item.source==='quick'?'★':'⌖'}</span><span class="place-suggestion-copy"><strong>${escapeHTML(item.label.split(',')[0])}</strong><small>${escapeHTML(item.label)}</small></span></button>`).join('')}`;
+    root.hidden=false;
+  }
+  function hidePlaceSuggestions(){
+    state.searchOpen=null;
+    ['pickup-suggestions','destination-suggestions'].forEach(id=>{const el=$(`#${id}`);if(el)el.hidden=true;});
+  }
+  function showQuickPlaces(target){
+    const items=QUICK_PLACES.map(item=>({...item}));
+    suggestionMarkup(target,items,t('popularPlaces'));
+  }
+  function beginPlaceSearch(target,query){
+    if(!['from','to'].includes(target))return;
+    state.searchOpen=target;
+    if(searchDebounceTimers[target])clearTimeout(searchDebounceTimers[target]);
+    if(searchAbortControllers[target])searchAbortControllers[target].abort();
+    const text=String(query||'').trim();
+    if(!text){showQuickPlaces(target);return;}
+    if(text.length<2){suggestionMarkup(target,QUICK_PLACES.map(x=>({...x})),t('popularPlaces'));return;}
+    const seq=++searchSequence[target];
+    const root=$(`#${target==='from'?'pickup':'destination'}-suggestions`);
+    if(root){root.hidden=false;root.innerHTML=`<div class="place-suggestion-empty">${escapeHTML(t('searchingPlaces'))}</div>`;}
+    searchDebounceTimers[target]=setTimeout(async()=>{
+      const controller=new AbortController();searchAbortControllers[target]=controller;
+      try{
+        const results=await photonSearch(text,controller.signal);
+        if(seq!==searchSequence[target]||state.searchOpen!==target)return;
+        suggestionMarkup(target,results,results.length?'NEARBY RESULTS':'No Nairobi results');
+      }catch(error){
+        if(error.name==='AbortError')return;
+        if(seq===searchSequence[target])suggestionMarkup(target,QUICK_PLACES.map(x=>({...x})),`${t('popularPlaces')} · offline`);
+      }
+    },380);
+  }
+  function selectPassengerPlace(target,place){
+    if(!place||!Number.isFinite(Number(place.lat))||!Number.isFinite(Number(place.lon)))return;
+    const point={lat:Number(place.lat),lon:Number(place.lon),label:String(place.label||'Selected location'),source:place.source||'selection'};
+    if(target==='from'){
+      state.pickup=point.label;state.pickupLocation=point;state.pickupHint=point.source==='demo'?t('demoLocation'):'';
+    }else{
+      state.destination=point.label;state.destinationLocation=point;
+    }
+    hidePlaceSuggestions();render();
+  }
+  async function setDestinationFromMap(lat,lon){
+    if(!isInsideNairobi(Number(lat),Number(lon))){toast('Choose a point within Nairobi.');return;}
+    const point={lat:Number(lat),lon:Number(lon),label:`Pinned location · ${Number(lat).toFixed(5)}, ${Number(lon).toFixed(5)}`,source:'map'};
+    state.destination=point.label;state.destinationLocation=point;state.passengerTab='ride';hidePlaceSuggestions();render();
+    try{
+      const label=await photonReverse(point.lat,point.lon);
+      if(label&&state.destinationLocation?.source==='map'&&state.destinationLocation.lat===point.lat&&state.destinationLocation.lon===point.lon){
+        state.destination=label;state.destinationLocation={...point,label};render();
+      }
+    }catch(_){/* Coordinates remain a valid destination when reverse geocoding is unavailable. */}
+  }
+  function useCurrentLocation(){
+    const fallback=()=>selectPassengerPlace('from',{label:'Westlands, Nairobi',lat:-1.2673,lon:36.8111,source:'demo'});
+    if(!navigator.geolocation){fallback();state.pickupHint=t('demoLocation');render();toast(t('demoLocation'));return;}
+    toast('Locating…');
+    navigator.geolocation.getCurrentPosition(async position=>{
+      const lat=Number(position.coords.latitude),lon=Number(position.coords.longitude);
+      if(!isKenyaLocation(lat,lon)){fallback();state.pickupHint=t('demoLocation');render();toast(t('demoLocation'));return;}
+      let label=`Current location · ${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+      try{label=await photonReverse(lat,lon)||label;}catch(_){}
+      selectPassengerPlace('from',{label,lat,lon,source:'gps'});toast('Current location set.');
+    },()=>{fallback();state.pickupHint=t('demoLocation');render();toast(t('demoLocation'));},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+  }
+  function isKenyaLocation(lat,lon){return lat>=-4.8&&lat<=5.6&&lon>=33.5&&lon<=42.5;}
+
   function initializePassengerMap(){
     const mapEl=$('#passenger-map');
     if(!document.body.classList.contains('passenger-map-app')||!mapEl){destroyPassengerMap();return;}
     if(state.eco){destroyPassengerMap();return;}
     if(typeof window.L==='undefined'){
-      mapEl.classList.add('hidden');
-      const fallback=$('#passenger-map-fallback');if(fallback)fallback.hidden=false;
-      return;
+      mapEl.classList.add('hidden');const fallback=$('#passenger-map-fallback');if(fallback)fallback.hidden=false;return;
     }
     const fallback=$('#passenger-map-fallback');if(fallback)fallback.hidden=true;
-    destroyPassengerMap();
-    mapEl.classList.remove('hidden');
+    destroyPassengerMap();mapEl.classList.remove('hidden');
     const center=[-1.275,36.810];
     passengerMap=L.map(mapEl,{zoomControl:false,scrollWheelZoom:true,preferCanvas:true}).setView(center,14);
     L.tileLayer(`https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png${CARTO_API_KEY?`?key=${encodeURIComponent(CARTO_API_KEY)}`:''}`,{
       subdomains:'abcd',maxZoom:19,detectRetina:true,
       attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, &copy; <a href="https://carto.com/attribution/" target="_blank" rel="noopener">CARTO</a>'
     }).addTo(passengerMap);
-    const pickup=AREAS[state.pickup]||{lat:center[0],lon:center[1]};
-    L.marker([pickup.lat,pickup.lon],{icon:passengerMapIcon('pickup'),keyboard:false,title:'Pickup'}).addTo(passengerMap);
-    if(state.destination&&AREAS[state.destination]){
-      const destination=AREAS[state.destination];
-      L.marker([destination.lat,destination.lon],{icon:passengerMapIcon('destination'),keyboard:false,title:'Destination'}).addTo(passengerMap);
-      L.polyline([[pickup.lat,pickup.lon],[destination.lat,destination.lon]],{color:'#0A192F',weight:4,opacity:.86,dashArray:'8 8',lineCap:'round'}).addTo(passengerMap);
-      const bounds=L.latLngBounds([[pickup.lat,pickup.lon],[destination.lat,destination.lon]]);
-      passengerMap.fitBounds(bounds,{paddingTopLeft:[45,120],paddingBottomRight:[45,300],maxZoom:15});
+    const pickup=farePoint('from')||{lat:center[0],lon:center[1]};
+    L.marker([pickup.lat,pickup.lon],{icon:passengerMapIcon('pickup'),keyboard:false,interactive:false,title:'From'}).addTo(passengerMap);
+    if(state.destination){
+      const destination=farePoint('to');
+      if(destination){
+        L.marker([destination.lat,destination.lon],{icon:passengerMapIcon('destination'),keyboard:false,interactive:false,title:'To'}).addTo(passengerMap);
+        L.polyline([[pickup.lat,pickup.lon],[destination.lat,destination.lon]],{color:'#0A192F',weight:4,opacity:.86,dashArray:'8 8',lineCap:'round'}).addTo(passengerMap);
+        const bounds=L.latLngBounds([[pickup.lat,pickup.lon],[destination.lat,destination.lon]]);
+        passengerMap.fitBounds(bounds,{paddingTopLeft:[45,120],paddingBottomRight:[45,310],maxZoom:16});
+      }
     }
+    passengerMap.on('click',event=>setDestinationFromMap(event.latlng.lat,event.latlng.lng));
     const bikeBases=[[-1.2724,36.8058],[-1.2791,36.8152],[-1.2668,36.8171],[-1.2818,36.8032],[-1.2639,36.8095],[-1.2748,36.8221]];
     passengerBikeMarkers=bikeBases.map((point,index)=>({base:point,phase:index*.91,marker:L.marker(point,{icon:passengerMapIcon('bike'),keyboard:false,interactive:false,zIndexOffset:120}).addTo(passengerMap)}));
     passengerBikeTimer=setInterval(()=>{
-      if(!passengerMap||document.hidden)return;
-      const tNow=Date.now()/1000;
-      passengerBikeMarkers.forEach((item,index)=>{
-        const phase=tNow*.42+item.phase;
-        const lat=item.base[0]+Math.sin(phase)*.00042;
-        const lon=item.base[1]+Math.cos(phase*.83)*.00048;
-        item.marker.setLatLng([lat,lon]);
-      });
+      if(!passengerMap||document.hidden)return;const tNow=Date.now()/1000;
+      passengerBikeMarkers.forEach(item=>{const phase=tNow*.42+item.phase;item.marker.setLatLng([item.base[0]+Math.sin(phase)*.00042,item.base[1]+Math.cos(phase*.83)*.00048]);});
     },3200);
     setTimeout(()=>{if(passengerMap)passengerMap.invalidateSize({pan:false});},120);
   }
   window.addEventListener('resize',()=>{if(passengerMap)setTimeout(()=>passengerMap&&passengerMap.invalidateSize({pan:false}),120);});
 
   // In-memory fallback is intentionally session-only. It never writes operational
-  // data to localStorage/sessionStorage and never labels offline demo drivers verified.
+  // operational records to browser storage and never labels offline demo drivers verified.
   function isNetworkFailure(error){
     const msg=String(error?.message||error||'');
     return !navigator.onLine || error instanceof TypeError || /network|fetch failed|load failed|failed to fetch|connection|offline|timed out|request failed \(50[234]\)/i.test(msg);
@@ -831,7 +1030,7 @@
     const phone=String(data.phone_or_driver_id||data.phone||state.profile?.phone||'').trim()||null;
     const id=state.user?.id||`offline-${role}`;
     state.user=state.user||{id,is_anonymous:true,user_metadata:{role,full_name:fullName,phone}};
-    state.profile=state.profile||{user_id:id,email:'',full_name:fullName,phone,role,language:state.locale,eco_mode:state.eco};
+    state.profile=state.profile||{user_id:id,email:'',full_name:fullName,phone,role,language:state.locale,eco_mode:state.eco,emergency_whatsapp:''};
     state.profile.role=role;state.profile.full_name=fullName;state.profile.phone=phone;
     state.screen=role;state.mode=role;state.guest=role==='passenger';
     if(role==='driver'&&!state.driver){
@@ -883,6 +1082,10 @@
     if(name==='vuka_update_settings'){
       state.profile.language=args.p_language||state.locale;state.profile.eco_mode=!!args.p_eco_mode;return null;
     }
+    if(name==='vuka_update_passenger_emergency_contact'){
+      if(!state.profile||state.profile.role!=='passenger')throw new Error('Passenger session required.');
+      state.profile.emergency_whatsapp=args.p_emergency_whatsapp||'';state.emergencyContact=state.profile.emergency_whatsapp;return null;
+    }
     if(name==='vuka_quick_register_driver'){
       if(!state.driver)state.driver={driver_id:'VK-NBO-9999',user_id:state.profile.user_id,full_name:state.profile.full_name,bike_number:String(args.p_bike_number||'OFFLINE DEMO').toUpperCase(),stage_id:null,stage_name:'Offline demo workspace',incident_free_rides:0,verification_status:'pending',offline_demo:true};
       state.savings=state.savings||{goal_amount:150000,balance:0};return {driver_id:state.driver.driver_id,verification_status:'pending',offline:true};
@@ -921,7 +1124,7 @@
       const idx=state.ledger.findIndex(x=>x.id===args.p_entry_id);if(idx<0)throw new Error('Transaction not found.');const row=state.ledger[idx];if(row.entry_type==='saving')state.savings.balance=Math.max(0,Number(state.savings.balance||0)-Number(row.amount));state.ledger.splice(idx,1);return null;
     }
     if(name==='vuka_start_passenger_ride'){
-      const row={id:fallbackId('ride'),driver_id:args.p_driver_id,passenger_user_id:state.profile?.user_id||null,pickup_name:args.p_pickup_name,destination_name:args.p_destination_name,distance_km:Number(args.p_distance_km),fare_kes:Number(args.p_fare_kes),status:'in_progress',created_at:now,offline_demo:true};state.rides.unshift(row);return row.id;
+      const row={id:fallbackId('ride'),driver_id:args.p_driver_id,passenger_user_id:state.profile?.user_id||null,pickup_name:args.p_pickup_name,destination_name:args.p_destination_name,pickup_lat:Number(args.p_pickup_lat),pickup_lon:Number(args.p_pickup_lon),destination_lat:Number(args.p_destination_lat),destination_lon:Number(args.p_destination_lon),distance_km:Number(args.p_distance_km),fare_kes:Number(args.p_fare_kes),status:'in_progress',created_at:now,offline_demo:true};state.rides.unshift(row);return row.id;
     }
     if(name==='vuka_complete_passenger_ride'){
       const row=state.rides.find(x=>x.id===args.p_ride_id);if(!row)throw new Error('Trip not found in this offline session.');row.status='completed';row.payment_method=args.p_payment_method;row.payment_confirmed=true;row.passenger_rating=args.p_rating;row.completed_at=now;state.passengerRide=row;return null;
@@ -1034,33 +1237,67 @@
   }
   function renderPassengerRidePanel(){
     const fare=fareEstimate();const ride=state.passengerRide;const driver=state.passengerDriver;
-    const options=Object.keys(AREAS).map(a=>`<option value="${escapeHTML(a)}" ${state.pickup===a?'selected':''}>${escapeHTML(a)}</option>`).join('');
-    const destinations=Object.keys(AREAS).map(a=>`<option value="${escapeHTML(a)}" ${state.destination===a?'selected':''}>${escapeHTML(a)}</option>`).join('');
     const active=ride?.status==='in_progress';const complete=ride?.status==='completed';
-    const chips=['CBD','Westlands','JKIA Airport'];
+    const hasDestination=!!state.destination&&fare.fare!=null;
+    const nextAction=active
+      ? `<button class="sheet-primary-button" type="button" data-action="complete-passenger">${t('completeRide')}</button>`
+      : complete
+        ? `<button class="sheet-primary-button" type="button" data-action="new-passenger-trip">New ride</button>`
+        : driver&&hasDestination
+          ? `<button class="sheet-primary-button" type="button" data-action="start-paired-ride">Start ride</button>`
+          : driver&&!hasDestination
+            ? `<button class="sheet-primary-button" type="button" data-action="focus-to">Choose destination</button>`
+            : `<button class="sheet-primary-button" type="button" data-action="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 8h2v2H8zM14 8h2M14 12h2M8 14h2v2H8z" fill="currentColor"/></svg>${t('scanQr')}</button>`;
+    const fareBlock=hasDestination
+      ? `<div class="sheet-fare-copy"><div class="sheet-fare-price">${money(fare.fare)}</div><div class="sheet-fare-official">${t('officialFairFare')}</div><div class="sheet-fare-meta">${fare.km.toFixed(1)} km · ${fare.mins} min</div></div>`
+      : `<div class="sheet-fare-copy"><div class="sheet-fare-price">—</div><div class="sheet-fare-official">${t('officialFairFare')}</div><div class="sheet-fare-meta">Choose a destination or scan first</div></div>`;
     return `<div class="sheet-handle" aria-hidden="true"></div>
       <div class="sheet-route-row" aria-label="Trip route">
         <div class="sheet-route-track" aria-hidden="true"><span class="sheet-route-origin"></span><span class="sheet-route-destination"></span></div>
         <div class="sheet-route-fields">
-          <div class="sheet-route-field"><label for="pickup">${t('pickup')}</label><select id="pickup" aria-label="Pickup area">${options}</select></div>
+          <div class="sheet-route-field sheet-place-field">
+            <label for="pickup-search">${t('fromLabel')}</label>
+            <div class="sheet-place-input-line"><input id="pickup-search" type="text" value="${escapeHTML(state.pickup)}" placeholder="${t('searchPlace')}" autocomplete="off" autocapitalize="words" spellcheck="false"><button class="gps-button" type="button" data-action="use-gps" aria-label="${t('useMyLocation')}" title="${t('useMyLocation')}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
+            <div id="pickup-suggestions" class="place-suggestions" hidden></div>
+          </div>
           <div class="sheet-route-divider"></div>
-          <div class="sheet-route-field"><label for="destination">${t('destination')}</label><select id="destination" aria-label="Destination"><option value="">${t('selectDestination')}</option>${destinations}</select></div>
+          <div class="sheet-route-field sheet-place-field">
+            <label for="destination-search">${t('toLabel')}</label>
+            <div class="sheet-place-input-line"><input id="destination-search" type="text" value="${escapeHTML(state.destination)}" placeholder="${t('searchPlace')}" autocomplete="off" autocapitalize="words" spellcheck="false"></div>
+            <div id="destination-suggestions" class="place-suggestions" hidden></div>
+          </div>
         </div>
         <button class="sheet-swap" type="button" data-action="swap" aria-label="${t('swap')}">⇅</button>
       </div>
-      <div class="destination-chips" aria-label="${t('quickDestinations')}">${chips.map(name=>`<button type="button" class="destination-chip ${state.destination===(name==='JKIA Airport'?'JKIA Airport':name)?'active':''}" data-action="set-destination" data-value="${name}">${name==='JKIA Airport'?'JKIA':name}</button>`).join('')}</div>
-      ${state.destination?`<div class="sheet-fare-action"><div class="sheet-fare-copy"><div class="sheet-fare-price">${money(fare.fare)}</div><div class="sheet-fare-meta">${fare.km.toFixed(1)} km · ${fare.mins} min</div></div>${active?`<button class="sheet-primary-button" type="button" data-action="complete-passenger">${t('completeRide')}</button>`:complete?`<button class="sheet-primary-button" type="button" data-action="new-passenger-trip">New ride</button>`:`<button class="sheet-primary-button" type="button" data-action="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 8h2v2H8zM14 8h2M14 12h2M8 14h2v2H8z" fill="currentColor"/></svg>${t('scanQr')}</button>`}</div>`:`<div class="destination-prompt">${t('chooseDestination')}</div><div class="sheet-fare-action"><div class="sheet-fare-copy"><div class="sheet-fare-price">—</div><div class="sheet-fare-meta">KES · km · min</div></div><button class="sheet-primary-button" type="button" disabled>${t('scanQr')}</button></div>`}
+      ${state.pickupHint?`<div class="pickup-hint">${escapeHTML(state.pickupHint)}</div>`:''}
+      <div class="map-tap-hint">${t('tapMapToSet')}</div>
+      <div class="sheet-fare-action">${fareBlock}${nextAction}</div>
       ${driver?`<div class="sheet-driver-row"><div class="sheet-driver-avatar">${initials(driver.full_name)}</div><div class="sheet-driver-copy"><strong>${escapeHTML(driver.full_name)}</strong><span>${escapeHTML(driver.bike_number)} · ${escapeHTML(driver.stage_name||'VUKA Stage')}</span></div><span class="sheet-driver-state">${driver.offline_demo?'DEMO':`✓ ${t('verified')}`}</span></div>`:''}
-      ${ride?`<div class="sheet-status-line">${complete?t('tripComplete'):t('riding')} · ${escapeHTML(ride.pickup_name)} → ${escapeHTML(ride.destination_name)} · ${money(ride.fare_kes)}</div>`:''}
-      ${active?`<div class="sheet-secondary-row"><button class="sheet-text-action" data-action="share-trip">${t('safetyShare')}</button></div>`:complete?`<div class="sheet-secondary-row"><button class="sheet-text-action" data-action="share-trip">${t('safetyShare')}</button></div>`:`<div class="sheet-secondary-row"><button class="sheet-text-action" data-action="demo-scan">${t('simulateQr')}</button><button class="sheet-text-action" data-action="share-trip">${t('shareViaWhatsApp')}</button></div>`}`;
+      ${ride?`<div class="sheet-status-line">${complete?t('tripComplete'):t('riding')} · ${escapeHTML(ride.pickup_name)} → ${escapeHTML(ride.destination_name)} · ${money(ride.fare_kes)}</div>`:driver&&hasDestination?`<div class="sheet-status-line">Driver verified · Confirm destination, then start your ride.</div>`:''}
+      <div class="sheet-secondary-row">${active||complete?`<button class="sheet-text-action" data-action="share-trip">${t('shareViaWhatsApp')}</button>`:`<button class="sheet-text-action" data-action="demo-scan">${t('simulateQr')}</button><button class="sheet-text-action" data-action="share-trip">${t('shareViaWhatsApp')}</button>`}</div>`;
+  }
+  function passengerSafetyStats(){
+    const completed=(state.rides||[]).filter(item=>item.status==='completed');
+    const safeRides=completed.filter(item=>item.passenger_rating==='Good').length;
+    const fareTotal=completed.reduce((sum,item)=>sum+Number(item.fare_kes||0),0);
+    return {rides:safeRides,saved:Math.round(fareTotal*.20)};
   }
   function renderPassengerSafetyPanel(){
-    const fare=fareEstimate();const ride=state.passengerRide;const driver=state.passengerDriver;
-    const history=(state.rides||[]).slice(0,3).map(item=>`<div class="safety-trip-row"><div class="safety-trip-main"><strong>${escapeHTML(item.pickup_name||'Ride')} → ${escapeHTML(item.destination_name||'')}</strong><span>${dateTime(item.created_at)} · ${money(item.fare_kes)} · ${escapeHTML(item.status||'')}</span></div><span class="pill ${item.status==='completed'?'green':'navy'}">${escapeHTML(item.status||'')}</span></div>`).join('');
-    return `<div class="sheet-handle" aria-hidden="true"></div><h2 class="sheet-view-title">${t('mapSafety')}</h2><p class="sheet-view-subtitle">${ride?`${t('recentTrips')} · ${escapeHTML(ride.pickup_name)} → ${escapeHTML(ride.destination_name)}`:state.destination?`${t('plannedRoute')} · ${escapeHTML(state.pickup)} → ${escapeHTML(state.destination)} · ${money(fare.fare)}`:t('chooseDestination')}</p>
-      ${driver?`<div class="safety-trip-row"><div class="sheet-driver-avatar">${initials(driver.full_name)}</div><div class="safety-trip-main"><strong>${escapeHTML(driver.full_name)} · ${escapeHTML(driver.bike_number)}</strong><span>${driver.offline_demo?t('localDemoWarning'):t('verified')}</span></div></div>`:''}
+    const stats=passengerSafetyStats();
+    const history=(state.rides||[]).slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,8).map(item=>`<div class="safety-trip-row"><div class="safety-trip-main"><strong>${escapeHTML(item.pickup_name||'Ride')} → ${escapeHTML(item.destination_name||'')}</strong><span>${dateTime(item.created_at)} · ${money(item.fare_kes)} · ${escapeHTML(item.status||'')}</span></div><span class="pill ${item.status==='completed'?'green':'navy'}">${escapeHTML(item.status||'')}</span></div>`).join('');
+    const contact=state.profile?.emergency_whatsapp||state.emergencyContact||'';
+    const driver=state.passengerDriver;
+    return `<div class="sheet-handle" aria-hidden="true"></div>
+      <div class="safety-panel-head"><div><h2 class="sheet-view-title">Safety & Trips</h2><p class="sheet-view-subtitle">Your ride record and trusted contact.</p></div><span class="safety-shield">✓</span></div>
+      <div class="passenger-stat-grid">
+        <div class="passenger-stat"><span>${t('safeRides')}</span><strong>${stats.rides.toLocaleString('en-KE')}</strong></div>
+        <div class="passenger-stat"><span>${t('estimatedSaved')}</span><strong>${money(stats.saved)}</strong><small>${t('savingsEstimateNote')}</small></div>
+      </div>
       <button class="safety-share-button" type="button" data-action="share-trip">${t('shareViaWhatsApp')}</button>
-      <div style="padding-top:13px"><div class="sheet-view-title" style="font-size:13px;margin-bottom:4px">${t('recentTrips')}</div>${history||`<div class="sheet-view-subtitle">${ride?`${escapeHTML(ride.pickup_name)} → ${escapeHTML(ride.destination_name)} · ${money(ride.fare_kes)}`:'No completed trips yet.'}</div>`}</div>`;
+      ${driver?`<div class="safety-trip-row"><div class="sheet-driver-avatar">${initials(driver.full_name)}</div><div class="safety-trip-main"><strong>${escapeHTML(driver.full_name)} · ${escapeHTML(driver.bike_number)}</strong><span>${driver.offline_demo?t('localDemoWarning'):t('verified')}</span></div></div>`:''}
+      <form class="emergency-contact-form" data-form="passenger-emergency-contact"><div class="emergency-form-label"><strong>${t('emergencyContact')}</strong><span>${t('familyWhatsApp')}</span></div><div class="emergency-input-row"><input class="field" type="tel" name="emergency_whatsapp" inputmode="tel" autocomplete="tel" maxlength="22" placeholder="+254 7XX XXX XXX" value="${escapeHTML(contact)}" required><button class="emergency-save" type="submit">${t('saveContact')}</button></div><p class="emergency-note">Your trip-share message will open directly to this contact.</p></form>
+      <div class="passenger-history-head"><strong>${t('recentTrips')}</strong><span>${(state.rides||[]).length} ${t('recentTripsCount')}</span></div>
+      <div class="passenger-trip-history">${history||`<div class="passenger-empty-history">${t('noTripsYet')}</div>`}</div>`;
   }
   function renderPassengerRolesPanel(){
     return `<div class="sheet-handle" aria-hidden="true"></div><h2 class="sheet-view-title">${t('chooseWorkspace')}</h2><p class="sheet-view-subtitle">${state.localFallback?t('offlineSession'):'Open a separate VUKA workspace.'}</p>
@@ -1174,7 +1411,6 @@
   }
 
   async function verifyAndPair(driverId,allowOfflineDemo=false){
-    if(!state.destination){toast(t('selectDestinationFirst'));return;}
     const normalized=String(driverId||'').trim().toUpperCase().replace(/^VUKA[:|\s]+/,'');
     if(!/^VK-[A-Z]{3}-[0-9]{4}$/.test(normalized)){toast('Invalid VUKA Driver ID.');return;}
     try{
@@ -1182,13 +1418,29 @@
       const d=await selectOne('vuka_public_driver_registry',{select:'driver_id,full_name,bike_number,stage_name,incident_free_rides,verification_status',driver_id:`eq.${normalized}`,verification_status:'eq.active'});
       if(!d){toast(t('notVerified'));return;}
       if(state.localFallback&&!allowOfflineDemo){toast(t('localDemoWarning'));return;}
-      const fare=fareEstimate();
-      const rideId=await rpc('vuka_start_passenger_ride',{p_driver_id:d.driver_id,p_pickup_name:state.pickup,p_destination_name:state.destination,p_distance_km:Number(fare.km.toFixed(2)),p_fare_kes:fare.fare});
-      state.passengerDriver={...d,offline_demo:!!(d.offline_demo||state.localFallback)};
-      state.passengerRide={id:rideId,driver_id:d.driver_id,pickup_name:state.pickup,destination_name:state.destination,distance_km:fare.km,fare_kes:fare.fare,status:'in_progress',created_at:new Date().toISOString(),offline_demo:!!state.localFallback};
-      state.passengerTab='ride';closeModal();render();toast(state.localFallback?'Demo driver paired offline · not verified live.':'Driver verified. Ride started.');
+      state.passengerDriver={...d,offline_demo:!!(d.offline_demo||state.localFallback||allowOfflineDemo)};
+      state.passengerTab='ride';closeModal();
+      if(!state.destination){state.passengerRide=null;render();toast('Driver verified. Select your destination to start the ride.');return;}
+      await startPairedPassengerRide();
     }catch(error){toast(`${t('registryError')} ${error.message}`);}
   }
+  async function startPairedPassengerRide(){
+    if(!state.passengerDriver)throw new Error('Scan the bike QR first.');
+    if(!state.destination)throw new Error('Choose your destination first.');
+    await ensurePassengerSession();
+    const fare=fareEstimate();if(!fare.fare||!fare.km)throw new Error('Select a valid destination.');
+    const from=farePoint('from'),to=farePoint('to');
+    const rideId=await rpc('vuka_start_passenger_ride',{
+      p_driver_id:state.passengerDriver.driver_id,
+      p_pickup_name:state.pickup,p_destination_name:state.destination,
+      p_distance_km:Number(fare.km.toFixed(2)),p_fare_kes:fare.fare,
+      p_pickup_lat:from.lat,p_pickup_lon:from.lon,p_destination_lat:to.lat,p_destination_lon:to.lon
+    });
+    state.passengerRide={id:rideId,driver_id:state.passengerDriver.driver_id,pickup_name:state.pickup,destination_name:state.destination,pickup_lat:from.lat,pickup_lon:from.lon,destination_lat:to.lat,destination_lon:to.lon,distance_km:fare.km,fare_kes:fare.fare,status:'in_progress',created_at:new Date().toISOString(),offline_demo:!!state.localFallback};
+    state.rides=[state.passengerRide,...(state.rides||[]).filter(item=>item.id!==rideId)];
+    state.passengerTab='ride';render();toast(state.localFallback?'Demo ride started in temporary offline mode.':'Ride started. Your trip is on record.');
+  }
+
   async function startCamera(){
     const video=$('#qr-video');const note=$('#camera-note');
     if(!navigator.mediaDevices?.getUserMedia || !('BarcodeDetector' in window)){
@@ -1214,8 +1466,9 @@
     if(!state.passengerRide?.id)throw new Error('No active ride to complete.');
     const data=Object.fromEntries(new FormData(form).entries());
     await rpc('vuka_complete_passenger_ride',{p_ride_id:state.passengerRide.id,p_payment_method:data.payment_method,p_rating:data.rating});
-    state.passengerRide.status='completed';state.passengerRide.payment_method=data.payment_method;state.passengerRide.passenger_rating=data.rating;state.passengerRide.payment_confirmed=true;
-    closeModal();render();toast(t('tripComplete'));
+    state.passengerRide.status='completed';state.passengerRide.payment_method=data.payment_method;state.passengerRide.passenger_rating=data.rating;state.passengerRide.payment_confirmed=true;state.passengerRide.completed_at=new Date().toISOString();
+    state.rides=[state.passengerRide,...(state.rides||[]).filter(item=>item.id!==state.passengerRide.id)];
+    closeModal();if(!state.localFallback){try{await refreshCloud();}catch(_){render();}}else render();toast(t('tripComplete'));
   }
   async function shareTrip(){
     const ride=state.passengerRide;const d=state.passengerDriver;
@@ -1225,8 +1478,9 @@
       const tripVerb=ride.status==='completed'?'I completed a trip with':'I am riding with';
       const message=`[VUKA Safety Alert] ${tripVerb} ${verification} ${d.full_name} (${d.bike_number}) from ${ride.pickup_name} to ${ride.destination_name}. Fair Fare: ${number(ride.fare_kes)} KES.`;
       try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(message);}catch(_){}
-      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');
-      toast('Safety message copied and WhatsApp opened.');return;
+      const contact=String(state.profile?.emergency_whatsapp||state.emergencyContact||'').replace(/[^0-9]/g,'');
+      window.open(`https://wa.me/${contact}?text=${encodeURIComponent(message)}`.replace('wa.me/?','wa.me/?'),'_blank','noopener,noreferrer');
+      toast(contact?'Safety message opened for your emergency contact.':'Safety message copied and WhatsApp opened.');return;
     }
     if(!state.destination){toast(t('selectDestinationFirst'));return;}
     const message=`[VUKA Trip Plan] Planned journey from ${state.pickup} to ${state.destination}. Estimated fair fare: ${number(fare.fare)} KES (${fare.km.toFixed(1)} km · ${fare.mins} min). No driver has been paired yet.`;
@@ -1241,7 +1495,16 @@
     const kind=form.dataset.form;const data=Object.fromEntries(new FormData(form).entries());
     const submit=$('button[type="submit"]',form);if(submit){submit.disabled=true;submit.dataset.oldText=submit.textContent;submit.textContent='Saving…';}
     try{
-      if(kind==='quick-driver'){
+      if(kind==='passenger-emergency-contact'){
+        const raw=String(data.emergency_whatsapp||'').trim();
+        const digits=raw.replace(/[^0-9]/g,'');
+        if(digits.length<8||digits.length>15)throw new Error('Enter a valid international WhatsApp number.');
+        await ensurePassengerSession();
+        await rpc('vuka_update_passenger_emergency_contact',{p_emergency_whatsapp:`+${digits}`});
+        state.emergencyContact=`+${digits}`;if(state.profile)state.profile.emergency_whatsapp=`+${digits}`;
+        if(!state.localFallback)await refreshCloud();else render();
+        toast(state.localFallback?'Saved for this session only. Reconnect to save it to your VUKA account.':t('contactSaved'));
+      }else if(kind==='quick-driver'){
         await startAnonymousSession('driver',data);
         toast(state.localFallback?t('offlineSession'):t('driverRegistered'));
       }else if(kind==='quick-chairman'){
@@ -1311,13 +1574,20 @@
       else if(action==='logout')await signOut();
       else if(action==='mode'){state.mode=button.dataset.mode;render();}
       else if(action==='driver-tab'){state.driverTab=button.dataset.value;render();}
-      else if(action==='swap'){if(state.destination)[state.pickup,state.destination]=[state.destination,state.pickup];render();}
-      else if(action==='set-destination'){state.destination=button.dataset.value==='JKIA'?'JKIA Airport':button.dataset.value;state.passengerTab='ride';render();}
-      else if(action==='passenger-tab'){const tab=button.dataset.tab;if(tab==='scan'){if(!state.destination){toast(t('selectDestinationFirst'));state.passengerTab='ride';render();}else{state.passengerTab='ride';render();openModal('scanner');}}else{state.passengerTab=tab;render();}}
+      else if(action==='swap'){
+        if(state.destination){const oldName=state.pickup,oldPoint=state.pickupLocation;state.pickup=state.destination;state.pickupLocation=state.destinationLocation||AREAS[state.destination]||null;state.destination=oldName;state.destinationLocation=oldPoint||AREAS[oldName]||null;state.pickupHint='';render();}
+      }
+      else if(action==='choose-place'){
+        const target=button.dataset.target;const item=state.placeSearchResults[target]?.[Number(button.dataset.index)];if(item)selectPassengerPlace(target,item);
+      }
+      else if(action==='use-gps')useCurrentLocation();
+      else if(action==='focus-to'){const input=$('#destination-search');if(input){input.focus();showQuickPlaces('to');}}
+      else if(action==='passenger-tab'){const tab=button.dataset.tab;if(tab==='scan'){state.passengerTab='ride';render();openModal('scanner');}else{state.passengerTab=tab;hidePlaceSuggestions();render();}}
       else if(action==='passenger-open-role')await openRoleFromPassenger(button.dataset.role);
       else if(action==='map-eco'){const requested=!state.eco;if(state.session?.user?.id&&state.profile&&!state.localFallback){await rpc('vuka_update_settings',{p_language:state.locale,p_eco_mode:requested});}state.eco=requested;if(state.profile)state.profile.eco_mode=requested;render();}
-      else if(action==='scan'){if(!state.destination){toast(t('selectDestinationFirst'));return;}openModal('scanner');}
-      else if(action==='demo-scan'){if(!state.destination){toast(t('selectDestinationFirst'));return;}await verifyAndPair('VK-NBO-0842',true);}
+      else if(action==='scan')openModal('scanner');
+      else if(action==='demo-scan')await verifyAndPair('VK-NBO-0842',true);
+      else if(action==='start-paired-ride')await startPairedPassengerRide();
       else if(action==='complete-passenger')openModal('complete-passenger');
       else if(action==='new-passenger-trip'){state.passengerRide=null;state.passengerDriver=null;render();}
       else if(action==='share-trip')await shareTrip();
@@ -1348,16 +1618,37 @@
     }catch(error){toast(error.message||'Action failed.');}
   }
   document.addEventListener('click',handleClick);
+  document.addEventListener('focusin',event=>{
+    const input=event.target;
+    if(input?.id==='pickup-search'||input?.id==='destination-search'){
+      const target=input.id==='pickup-search'?'from':'to';state.searchOpen=target;
+      beginPlaceSearch(target,input.value);
+    }
+  });
+  document.addEventListener('input',event=>{
+    const input=event.target;
+    if(input?.id==='pickup-search'||input?.id==='destination-search'){
+      const target=input.id==='pickup-search'?'from':'to';beginPlaceSearch(target,input.value);
+    }
+  });
+  document.addEventListener('keydown',event=>{
+    const input=event.target;
+    if((input?.id==='pickup-search'||input?.id==='destination-search')&&event.key==='Enter'){
+      event.preventDefault();const target=input.id==='pickup-search'?'from':'to';
+      const first=state.placeSearchResults[target]?.[0];if(first)selectPassengerPlace(target,first);
+    }
+    if(event.key==='Escape')hidePlaceSuggestions();
+  });
+  document.addEventListener('focusout',event=>{
+    if(event.target?.id==='pickup-search'||event.target?.id==='destination-search'){
+      setTimeout(()=>{const active=document.activeElement;if(!active?.closest('.place-suggestions')&&!active?.matches('#pickup-search,#destination-search'))hidePlaceSuggestions();},180);
+    }
+  });
   document.addEventListener('change',async event=>{
-    if(event.target.id==='pickup'){state.pickup=event.target.value;render();}
-    if(event.target.id==='destination'){state.destination=event.target.value;render();}
     if(event.target.id==='eco-toggle'){
       const requested=event.target.checked;
       try{
-        if(state.session?.user?.id && state.profile){
-          await rpc('vuka_update_settings',{p_language:state.locale,p_eco_mode:requested});
-          state.profile.eco_mode=requested;
-        }
+        if(state.session?.user?.id && state.profile){await rpc('vuka_update_settings',{p_language:state.locale,p_eco_mode:requested});state.profile.eco_mode=requested;}
         state.eco=requested;render();
       }catch(error){event.target.checked=state.eco;toast(error.message||'Could not save Eco Mode.');}
     }
@@ -1374,7 +1665,7 @@
 
   async function boot(){
     setConnection(navigator.onLine);
-    const restored=readSession();
+    const restored=await readSession();
     if(restored){
       writeSession(restored);
       state.guest=!!restored.user?.is_anonymous && restored.user?.user_metadata?.role==='passenger';

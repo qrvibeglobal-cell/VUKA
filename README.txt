@@ -1,133 +1,134 @@
-VUKA CLOUD PWA — INSTALLATION AND SUPABASE GUIDE
-================================================
+VUKA CLOUD PWA — ROLE-FIRST ENTRY EDITION
+========================================
 
-THIS VERSION REMOVES LOCALSTORAGE FOR ALL APPLICATION DATA.
----------------------------------------------------------
-Rides, passenger trip records, driver profiles, ledger entries, savings,
-stage rosters, ratings, payment method selections, language and Eco settings
-are read from and written to Supabase. They are not stored in localStorage,
-sessionStorage, or IndexedDB.
+THIS VERSION USES SUPABASE FOR ALL APPLICATION RECORDS.
+------------------------------------------------------
+Ride records, driver profiles, business ledger entries, savings, stages,
+rosters, payment-method selections, language and Eco Mode preferences are
+stored in Supabase. There is no localStorage use and no browser-side financial
+or business data store.
 
-The browser uses sessionStorage only for the temporary Supabase Auth session
-(refresh/access tokens). The Service Worker caches only the static PWA app shell.
-No financial, ride, driver, passenger, or stage records are cached offline.
+sessionStorage holds only the temporary Supabase Auth access/refresh tokens.
+The Service Worker caches only the static PWA app shell, never financial,
+passenger, driver, ride, or stage records.
 
 INCLUDED FILES
 --------------
-index.html                 Complete VUKA app (vanilla HTML/CSS/JavaScript)
+index.html                 Complete vanilla HTML/CSS/JavaScript VUKA app
 manifest.webmanifest       Installable PWA manifest
 sw.js                      Service Worker (static app shell only)
-logo.png                   Transparent VUKA logo mark
+logo.png                   VUKA logo
 icons/                     180px, 192px, 512px and maskable app icons
-SUPABASE_SETUP.sql         Full schema, migration, RLS and RPC functions
+SUPABASE_SETUP.sql         Full setup for a new project (base + entry-flow migration)
+ENTRY_FLOW_MIGRATION.sql   Entry-flow migration for an existing VUKA database
 README.txt                 This guide
 
-1. RUN THE SUPABASE SQL FIRST
------------------------------
+1. SUPABASE SETUP
+-----------------
 Project URL:
 https://vgdffbkktmzqatfwnxne.supabase.co
 
-1. Open https://supabase.com/dashboard and select the project above.
-2. Open SQL Editor, then choose New query.
-3. Open SUPABASE_SETUP.sql from this ZIP and copy the ENTIRE file.
-4. Paste the SQL into the editor and click Run.
-5. Confirm that the demo QR driver exists with:
+For a NEW Supabase project:
+1. Open Supabase Dashboard > SQL Editor > New Query.
+2. Copy and run the entire SUPABASE_SETUP.sql file.
 
-   select driver_id, full_name, bike_number, stage_name, verification_status
-   from public.vuka_driver_profiles
-   where driver_id = 'VK-NBO-0842';
+For a project where the previous VUKA CLOUD SQL has ALREADY been run:
+1. Open Supabase Dashboard > SQL Editor > New Query.
+2. Run only ENTRY_FLOW_MIGRATION.sql.
 
-The SQL is designed to work on a fresh project and to migrate the earlier
-QR-only vuka_driver_profiles table if that table was already created.
-It also backfills existing Supabase Auth users into vuka_profiles.
+2. ENABLE PASSWORDLESS ANONYMOUS SESSIONS (REQUIRED)
+----------------------------------------------------
+The new start screen does not ask for email or password. Supabase creates a
+passwordless anonymous Auth session in the background when required.
 
-2. CREATE THE FIRST CHAIRMAN ACCOUNT
-------------------------------------
-Public registration intentionally offers Passenger and Driver only. A user
-cannot grant themselves Chairman access from the app.
+In Supabase Dashboard:
+1. Open Authentication.
+2. Open Sign In / Providers (or Providers, depending on dashboard layout).
+3. Find Anonymous Sign-Ins.
+4. Turn Anonymous Sign-Ins ON.
 
-1. Register an ordinary VUKA account in the app (Passenger or Driver).
-2. In Supabase SQL Editor, promote that account. Replace the example email:
+If this is disabled, the Passenger screen and fare calculator still open, but
+cloud ride pairing/completion and quick Driver/Chairman entry cannot create a
+Supabase session. VUKA will show an actionable error instead of an email or
+password form.
 
-   update public.vuka_profiles
-   set role = 'chairman'
-   where email = lower('chairman@example.com');
+3. NEW START SCREEN AND ROLE FLOWS
+----------------------------------
+The first screen immediately displays three cards:
+- I am a Passenger: no account form. Fare calculator and QR scanner open
+  immediately. A temporary anonymous Supabase session is created silently
+  only when the passenger pairs with a verified driver and starts a cloud ride.
+- I am a Driver: enter name, phone number (or a VUKA Driver ID), and bike
+  number. No email or password. If a Driver ID is used, it must match the bike
+  number of an unclaimed VUKA roster placeholder.
+- Chairman: enter name, phone number, and stage name. No email or password.
+  The new stage is owned by that anonymous profile. The app generates the
+  private invite code automatically.
 
-3. Sign out of VUKA and sign in again.
-4. Open Chairman and create the stage name and private invite code.
-5. Five sample roster members and three sample stage rides are created for
-   the Chairman's first stage. Sample stage member bike registrations are
-   generated uniquely to avoid collisions with other stages.
+Demo access buttons are available on Driver and Chairman entry screens.
+The Driver demo uses David Kamau / KMFA 482X when the shared demo placeholder
+is not already claimed; otherwise it gets a separate DEMO bike record.
+The Chairman demo creates "Westlands Main Stage · DEMO" with five sample
+roster rows and sample rides. Real Chairman stages created through the normal
+form are not populated with fake members or rides.
 
-3. DRIVER REGISTRATION AND QR VERIFICATION
-------------------------------------------
-1. The Chairman adds a member with the member's name and bike number. This
-   creates a Pending placeholder in the stage roster.
-2. The member creates a VUKA account and chooses Driver.
-3. The driver enters the exact bike number and the stage invite code.
-4. VUKA attaches that account to the Chairman's placeholder. If no placeholder
-   exists, a new Pending driver profile is created.
-5. The Chairman changes the member to Active.
-6. Only Active profiles appear in the public QR registry and can be paired.
-7. Each real driver gets a unique VK-NBO-#### QR. Passenger QR scans are checked
-   against Supabase; a manual ID-entry fallback is also available.
+4. DRIVER APPROVAL AND WORKSPACE
+--------------------------------
+A new Driver profile opens the Driver workspace immediately with Pending
+status. The driver can enter business expenses, additional income, ride sales,
+and savings while waiting for stage approval. The public Passenger QR registry
+continues to show only Active drivers. The driver QR becomes passenger-verifiable
+when a Chairman activates the driver's roster row.
 
-4. DEPLOY THE PWA
+A Chairman may add a bike number before or after a driver quick-registers.
+The migration RPC links an existing unassigned placeholder to the driver's
+profile instead of creating a duplicate bike record.
+
+5. IMPORTANT IDENTITY LIMITATION OF PASSWORDLESS QUICK ACCESS
+-------------------------------------------------------------
+The current quick-entry prototype uses Supabase anonymous users. The phone
+field is saved as profile contact information; it is NOT verified by SMS OTP.
+Typing a phone number or Driver ID is not proof of ownership. Anonymous accounts
+cannot be recovered on another device, and they are lost if the user signs out
+or clears the browser's site data. The current session is held in sessionStorage
+so a page reload in the same browser tab/session can continue.
+
+For a production financial service, add phone OTP verification and link the
+anonymous session to that verified phone identity before treating the profile
+as a permanent driver or Chairman account. The present flow is intended to
+remove first-use friction in the working prototype, not to prove legal identity.
+
+A Chairman quick entry creates a new stage owned by that profile; it does not
+authenticate the person as an officer of an existing real-world association.
+Stage ownership is limited by auth.uid() and the existing RLS/RPC rules.
+
+6. DEPLOY THE PWA
 -----------------
-1. Extract this ZIP.
-2. Upload ALL extracted files and folders to the ROOT of your GitHub repository.
-   index.html, manifest.webmanifest, sw.js, logo.png, SUPABASE_SETUP.sql,
-   README.txt and the icons/ folder must all be at the root level.
-3. Deploy the repository with Vercel. The published site must use HTTPS.
-4. Open the HTTPS URL in Chrome/Edge and choose Install app.
-   On iPhone: open the page in Safari, tap Share, then Add to Home Screen.
-5. Open VUKA once while online so the static app shell is cached.
+1. Extract the ZIP.
+2. Upload every file and folder to the ROOT of the GitHub repository.
+   index.html, manifest.webmanifest, sw.js, logo.png, SQL/README files and
+   the icons/ folder must be in the root.
+3. Deploy with Vercel and use the HTTPS URL.
+4. Open the HTTPS URL in Chrome/Edge and install VUKA. On iPhone, open in
+   Safari > Share > Add to Home Screen.
+5. Open VUKA once while online to cache the app shell.
 
-5. WHAT IS STORED IN SUPABASE
------------------------------
-vuka_profiles              Authentication-linked accounts and user settings
-vuka_stages                Chairman-owned boda boda stages
-vuka_driver_profiles       Driver identity, bike, stage and verification
-vuka_public_driver_registry Safe public view of Active driver QR records
-vuka_rides                 Passenger/driver ride records and payment selection
-vuka_ledger_entries        Income, expenses and savings transfers
-vuka_savings               Bike savings balance and goal
-
-All browser writes use authenticated SECURITY DEFINER RPC functions with
-explicit auth.uid() checks. Direct client INSERT/UPDATE/DELETE permissions on
-the operational tables are revoked. RLS protects account and stage reads.
-The public QR lookup exposes only the fields required to verify an Active
-VUKA driver; it does not expose their email, phone or Auth user UUID.
-
-New real driver accounts start with an empty financial ledger. VUKA does NOT
-insert fake income or expense transactions into a real person's financial
-records. The savings goal starts at 150,000 KES. Chairman stage creation seeds
-five clearly sample roster members and sample stage ride activity.
-
-6. PAYMENTS — NO M-PESA API
----------------------------
-There is NO M-Pesa API, Daraja integration, payment gateway, wallet, or transfer
-processing. Passenger pays the driver directly in Cash or M-Pesa. VUKA only
-records the payment method selected by the passenger when completing a ride.
-VUKA does not verify the actual transfer or claim that money moved.
-
-7. KEYS AND SECURITY
---------------------
-The app includes the Supabase Publishable Key supplied for this project. This
-key is intended for browser use and is not a service-role/secret key. Never put
-a Supabase service_role or secret key in index.html or this ZIP.
-RLS and the SQL RPC authorization checks are the security boundary.
+7. PAYMENTS
+-----------
+There is no M-Pesa API, Daraja integration, payment gateway, wallet or transfer
+processing. Passenger pays the driver directly in Cash or M-Pesa. VUKA records
+the selected payment method and the ride completion confirmation only; it does
+not confirm that an external money transfer actually occurred.
 
 8. OFFLINE BEHAVIOUR
 --------------------
-The PWA shell can open offline after its first successful online load. Cloud
-login, reads and writes require an internet connection. VUKA does not queue
-financial entries or rides offline, so it cannot silently create conflicting
-or unsynced financial records on multiple devices.
+The PWA app shell can open offline after a successful online visit. Supabase
+reads and writes require internet access. Financial entries and rides are not
+queued offline, preventing unsynced or conflicting financial records.
 
-9. DEMO QR DRIVER
------------------
-VK-NBO-0842 — David Kamau — KMFA 482X — Westlands Main Stage — 412 rides.
-This is a public demonstration profile and is not linked to a real authenticated
-driver account. Replace or remove it before a production rollout if it is no
-longer desired.
+9. PUBLIC SUPABASE KEY
+----------------------
+The HTML includes the Supabase Publishable Key supplied for this project.
+This key is designed for browser use. Never put a service_role or secret key
+in index.html, the ZIP, or a public repository. RLS and SECURITY DEFINER RPCs
+are the database security boundary.

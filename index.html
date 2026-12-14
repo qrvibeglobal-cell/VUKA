@@ -15,20 +15,50 @@
   <title>VUKA — Mobility. Money. Safety.</title>
   <style>
     :root{--navy:#0A192F;--navy-2:#142943;--green:#059669;--red:#DC2626;--amber:#B7791F;--ink:#172235;--muted:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--white:#fff;--radius:11px;--shadow:0 8px 26px rgba(10,25,47,.06);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);font-synthesis:none;text-rendering:optimizeLegibility}
-    *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1160px)/2));gap:15px;position:sticky;top:0;z-index:30}.brand{display:flex;align-items:center;gap:10px;min-width:120px}.brand img{height:32px;width:auto;max-width:54px;object-fit:contain}.brand strong{font-size:18px;letter-spacing:.08em;color:var(--navy);font-weight:900}.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}.lang-switch{border:1px solid var(--line);background:white;border-radius:8px;padding:7px 10px;color:#68778a;font-size:11px;font-weight:800}.lang-switch .on{color:var(--navy)}.eco-control{display:flex;gap:7px;align-items:center;font-size:11px;font-weight:700;color:#526174}.eco-control input{accent-color:var(--navy)}.btn{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;transition:background .15s,border .15s}.btn:hover{background:#1b3555}.btn.secondary{background:#fff;color:var(--navy);border-color:var(--line)}.btn.secondary:hover{background:#F1F5F9}.btn.green{background:var(--green);border-color:var(--green)}.btn.red{background:var(--red);border-color:var(--red)}.btn.ghost{background:transparent;border-color:transparent;color:#64748B}.btn.small{min-height:32px;padding:6px 10px;font-size:11px}.btn.full{width:100%}.btn-row{display:flex;gap:9px;flex-wrap:wrap}.install-btn[hidden]{display:none!important}.nav-wrap{max-width:1160px;margin:18px auto 0;padding:0 18px}.mode-tabs{display:flex;gap:7px;flex-wrap:wrap}.mode-tab{border:1px solid var(--line);background:#fff;color:#65758a;padding:10px 16px;border-radius:9px;font-size:12px;font-weight:800}.mode-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}.main{max-width:1160px;padding:20px 18px 46px;margin:auto}.page-head{margin-bottom:19px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.15em;font-weight:900;color:#8694A5;margin-bottom:7px}.page-title{font-size:25px;letter-spacing:-.04em;color:var(--navy);font-weight:900;margin:0 0 5px}.page-desc{margin:0;color:var(--muted);font-size:12px;line-height:1.6;max-width:700px}.grid{display:grid;gap:15px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:15px}.card-title{color:var(--navy);font-size:14px;font-weight:850;margin:0 0 3px}.card-subtitle{font-size:11px;color:#8794A5;margin:0;line-height:1.5}.metric-label{font-size:10px;font-weight:800;color:#8290A2;text-transform:uppercase;letter-spacing:.07em}.metric-value{color:var(--navy);font-size:25px;letter-spacing:-.05em;font-weight:900;margin-top:9px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric-value.green{color:var(--green)}.metric-value.red{color:var(--red)}.metric-note{font-size:10px;color:#91A0B1;margin-top:5px}.pill{display:inline-flex;align-items:center;border-radius:99px;padding:5px 8px;font-size:9px;letter-spacing:.04em;text-transform:uppercase;font-weight:900}.pill.green{color:#047857;background:#ECFDF5}.pill.red{color:#B91C1C;background:#FEF2F2}.pill.amber{color:#9A6700;background:#FFF8E6}.pill.navy{color:#1D3553;background:#EEF3F8}.field-group{display:grid;gap:6px;margin-bottom:12px}.label{font-size:10px;font-weight:850;color:#728196;text-transform:uppercase;letter-spacing:.06em}.field,select.field,textarea.field{width:100%;border:1px solid #DCE4EC;border-radius:8px;padding:11px 12px;color:#172235;background:#fff;min-height:42px;font-size:13px;outline:none}.field:focus{border-color:#8096B0;box-shadow:0 0 0 3px rgba(10,25,47,.07)}textarea.field{min-height:70px;resize:vertical}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.helper{font-size:10px;color:#8896A7;line-height:1.5}.fare-panel{background:var(--navy);color:#fff;border-radius:12px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:18px}.fare-panel .label{color:#BBC8D8}.fare-number{font-size:34px;font-weight:950;letter-spacing:-.05em;margin-top:4px}.fare-meta{color:#D4DCE6;font-size:11px;margin-top:5px}.swap-row{display:flex;justify-content:flex-end;margin:-4px 0 9px}.driver-profile{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:#F8FAFC;border-radius:9px;padding:13px}.avatar{width:42px;height:42px;border-radius:10px;background:#E7EDF4;color:var(--navy);font-weight:900;display:grid;place-items:center;flex:none}.driver-name{font-size:13px;font-weight:900;color:var(--navy)}.driver-meta{font-size:10px;color:#8492A3;margin-top:3px}.subtabs{display:flex;gap:6px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:17px;overflow:auto}.subtab{border:0;background:transparent;border-radius:7px;padding:9px 12px;font-size:11px;font-weight:850;color:#6B7A8F;white-space:nowrap}.subtab.active{background:#EEF2F7;color:var(--navy)}.qr-layout{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:center}.qr-box{width:166px;height:166px;border:1px solid var(--line);border-radius:9px;background:#fff;display:grid;place-items:center;padding:9px}.qr-grid{width:144px;height:144px;display:grid;grid-template-columns:repeat(29,1fr);grid-template-rows:repeat(29,1fr)}.qr-cell{background:#fff}.qr-cell.on{background:#0A192F}.driver-code{font-size:17px;color:var(--navy);font-weight:950;letter-spacing:.1em;margin:4px 0 8px}.quick-amounts{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 13px}.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0 15px}.category-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:11px 7px;min-height:54px;font-size:10px;font-weight:800;color:#58697E}.category-btn.active{border-color:var(--navy);color:var(--navy);background:#F1F5F9;box-shadow:inset 0 0 0 1px var(--navy)}.savings-bar{height:9px;border-radius:20px;background:#E9EFF4;overflow:hidden;margin:13px 0 8px}.savings-bar span{display:block;height:100%;background:var(--green);border-radius:20px}.split-stats{display:flex;justify-content:space-between;gap:12px;color:#8794A5;font-size:10px}.chart{height:205px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-around;gap:8px;padding:16px 4px 0}.day-col{height:100%;display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}.bar-pair{width:100%;height:156px;display:flex;align-items:flex-end;justify-content:center;gap:4px}.bar{width:min(22px,35%);min-height:1px;border-radius:3px 3px 0 0}.bar.rev{background:var(--navy)}.bar.exp{background:var(--red)}.day-label{font-size:9px;color:#8391A2;font-weight:800}.legend{display:flex;justify-content:flex-end;gap:13px;margin-top:12px;font-size:10px;color:#6C7A8D}.dot{display:inline-block;width:8px;height:8px;background:var(--navy);border-radius:2px;margin-right:5px}.dot.red{background:var(--red)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;background:#FAFBFC;border-bottom:1px solid var(--line);padding:11px 12px;color:#8A98A9;font-size:9px;letter-spacing:.08em;text-transform:uppercase}td{padding:12px;border-bottom:1px solid #EDF1F5;color:#556579;font-size:11px;vertical-align:middle}td strong{color:var(--navy)}.positive{color:var(--green);font-weight:900}.negative{color:var(--red);font-weight:900}.member-initial{width:27px;height:27px;display:inline-grid;place-items:center;background:#EDF2F8;color:var(--navy);font-size:9px;font-weight:900;border-radius:8px;margin-right:8px}.stage-code{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px dashed #CBD5E1;border-radius:9px;padding:13px;background:#F8FAFC}.stage-code strong{font-size:15px;letter-spacing:.08em;color:var(--navy);overflow-wrap:anywhere}.notice{border:1px solid #DCE5EE;background:#F8FAFC;border-radius:9px;padding:13px;color:#607087;font-size:11px;line-height:1.6}.notice.success{border-color:#BBE8D5;background:#F0FDF7;color:#086B4E}.notice.warn{border-color:#F1DCA7;background:#FFFBEB;color:#8A5A10}.auth-shell{max-width:460px;margin:38px auto;padding:0 18px}.auth-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:23px;box-shadow:var(--shadow)}.auth-tabs{display:flex;gap:7px;margin:16px 0}.auth-tab{flex:1;border:1px solid var(--line);background:#fff;color:#6B7A8F;padding:9px;border-radius:8px;font-weight:850;font-size:11px}.auth-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}.form-error{font-size:11px;color:var(--red);margin:9px 0;min-height:16px}.footer{max-width:1160px;margin:0 auto 26px;padding:14px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;color:#9AA5B2;font-size:10px}.modal-root:empty{display:none}.modal-backdrop{position:fixed;inset:0;background:rgba(6,17,33,.65);z-index:100;display:flex;align-items:center;justify-content:center;padding:17px;overflow:auto}.modal{width:min(540px,100%);max-height:calc(100vh - 34px);overflow:auto;background:#fff;border-radius:13px;box-shadow:0 25px 85px #0003}.modal-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{font-size:14px;margin:0;color:var(--navy)}.modal-body{padding:18px}.close{border:0;border-radius:7px;background:#EEF2F6;color:#5E6E82;width:30px;height:30px;font-size:18px}.video{width:100%;aspect-ratio:4/3;background:#0A192F;border-radius:9px;display:grid;place-items:center;overflow:hidden;margin-bottom:12px;color:#E2E8F0}.video video{width:100%;height:100%;object-fit:cover}.id-card{border:1px solid #D9E1E9;border-radius:13px;overflow:hidden}.id-top{background:var(--navy);color:white;padding:20px;display:flex;align-items:center;justify-content:space-between}.id-top img{height:26px;background:#fff;padding:3px;border-radius:4px}.id-main{padding:20px}.id-name{font-size:24px;color:var(--navy);font-weight:950;margin:4px 0}.id-no{font-size:12px;color:#64748B;font-weight:800}.id-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}.id-label{font-size:9px;color:#8A98A9;text-transform:uppercase;letter-spacing:.1em}.id-value{font-size:12px;font-weight:900;color:var(--navy);margin-top:4px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;border-radius:9px;padding:11px 15px;font-size:11px;font-weight:800;z-index:200;max-width:calc(100vw - 30px);box-shadow:0 6px 25px #0002}.empty{padding:25px;text-align:center;color:#8A98A9;font-size:11px}.right{text-align:right}.hidden{display:none!important}.loading{padding:40px 15px;text-align:center;color:#718096;font-size:12px}.user-chip{font-size:10px;color:#748398;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eco-mode{filter:grayscale(1);--green:#111;--red:#111;--navy:#111;--shadow:none}.eco-mode *{box-shadow:none!important;animation:none!important;transition:none!important}.eco-mode .card,.eco-mode .topbar,.eco-mode .mode-tab.active,.eco-mode .btn,.eco-mode .fare-panel{background:#fff!important;color:#000!important;border-color:#333!important}.eco-mode .btn{border:1px solid #111!important}.eco-mode .metric-value,.eco-mode .card-title,.eco-mode .page-title,.eco-mode .brand strong{color:#000!important}.eco-mode .pill,.eco-mode .avatar{background:#fff!important;border:1px solid #777!important;color:#000!important}
+    *{box-sizing:border-box}[hidden]{display:none!important}html{background:var(--bg)}body{margin:0;background:var(--bg);min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1160px)/2));gap:15px;position:sticky;top:0;z-index:30}.brand{display:flex;align-items:center;gap:10px;min-width:120px}.brand img{height:32px;width:auto;max-width:54px;object-fit:contain}.brand strong{font-size:18px;letter-spacing:.08em;color:var(--navy);font-weight:900}.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}.lang-switch{border:1px solid var(--line);background:white;border-radius:8px;padding:7px 10px;color:#68778a;font-size:11px;font-weight:800}.lang-switch .on{color:var(--navy)}.eco-control{display:flex;gap:7px;align-items:center;font-size:11px;font-weight:700;color:#526174}.eco-control input{accent-color:var(--navy)}.btn{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;transition:background .15s,border .15s}.btn:hover{background:#1b3555}.btn.secondary{background:#fff;color:var(--navy);border-color:var(--line)}.btn.secondary:hover{background:#F1F5F9}.btn.green{background:var(--green);border-color:var(--green)}.btn.red{background:var(--red);border-color:var(--red)}.btn.ghost{background:transparent;border-color:transparent;color:#64748B}.btn.small{min-height:32px;padding:6px 10px;font-size:11px}.btn.full{width:100%}.btn-row{display:flex;gap:9px;flex-wrap:wrap}.install-btn[hidden]{display:none!important}.nav-wrap{max-width:1160px;margin:18px auto 0;padding:0 18px}.mode-tabs{display:flex;gap:7px;flex-wrap:wrap}.mode-tab{border:1px solid var(--line);background:#fff;color:#65758a;padding:10px 16px;border-radius:9px;font-size:12px;font-weight:800}.mode-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}.main{max-width:1160px;padding:20px 18px 46px;margin:auto}.page-head{margin-bottom:19px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.15em;font-weight:900;color:#8694A5;margin-bottom:7px}.page-title{font-size:25px;letter-spacing:-.04em;color:var(--navy);font-weight:900;margin:0 0 5px}.page-desc{margin:0;color:var(--muted);font-size:12px;line-height:1.6;max-width:700px}.grid{display:grid;gap:15px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:15px}.card-title{color:var(--navy);font-size:14px;font-weight:850;margin:0 0 3px}.card-subtitle{font-size:11px;color:#8794A5;margin:0;line-height:1.5}.metric-label{font-size:10px;font-weight:800;color:#8290A2;text-transform:uppercase;letter-spacing:.07em}.metric-value{color:var(--navy);font-size:25px;letter-spacing:-.05em;font-weight:900;margin-top:9px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric-value.green{color:var(--green)}.metric-value.red{color:var(--red)}.metric-note{font-size:10px;color:#91A0B1;margin-top:5px}.pill{display:inline-flex;align-items:center;border-radius:99px;padding:5px 8px;font-size:9px;letter-spacing:.04em;text-transform:uppercase;font-weight:900}.pill.green{color:#047857;background:#ECFDF5}.pill.red{color:#B91C1C;background:#FEF2F2}.pill.amber{color:#9A6700;background:#FFF8E6}.pill.navy{color:#1D3553;background:#EEF3F8}.field-group{display:grid;gap:6px;margin-bottom:12px}.label{font-size:10px;font-weight:850;color:#728196;text-transform:uppercase;letter-spacing:.06em}.field,select.field,textarea.field{width:100%;border:1px solid #DCE4EC;border-radius:8px;padding:11px 12px;color:#172235;background:#fff;min-height:42px;font-size:13px;outline:none}.field:focus{border-color:#8096B0;box-shadow:0 0 0 3px rgba(10,25,47,.07)}textarea.field{min-height:70px;resize:vertical}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.helper{font-size:10px;color:#8896A7;line-height:1.5}.fare-panel{background:var(--navy);color:#fff;border-radius:12px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:18px}.fare-panel .label{color:#BBC8D8}.fare-number{font-size:34px;font-weight:950;letter-spacing:-.05em;margin-top:4px}.fare-meta{color:#D4DCE6;font-size:11px;margin-top:5px}.swap-row{display:flex;justify-content:flex-end;margin:-4px 0 9px}.driver-profile{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:#F8FAFC;border-radius:9px;padding:13px}.avatar{width:42px;height:42px;border-radius:10px;background:#E7EDF4;color:var(--navy);font-weight:900;display:grid;place-items:center;flex:none}.driver-name{font-size:13px;font-weight:900;color:var(--navy)}.driver-meta{font-size:10px;color:#8492A3;margin-top:3px}.subtabs{display:flex;gap:6px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:17px;overflow:auto}.subtab{border:0;background:transparent;border-radius:7px;padding:9px 12px;font-size:11px;font-weight:850;color:#6B7A8F;white-space:nowrap}.subtab.active{background:#EEF2F7;color:var(--navy)}.qr-layout{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:center}.qr-box{width:166px;height:166px;border:1px solid var(--line);border-radius:9px;background:#fff;display:grid;place-items:center;padding:9px}.qr-grid{width:144px;height:144px;display:grid;grid-template-columns:repeat(29,1fr);grid-template-rows:repeat(29,1fr)}.qr-cell{background:#fff}.qr-cell.on{background:#0A192F}.driver-code{font-size:17px;color:var(--navy);font-weight:950;letter-spacing:.1em;margin:4px 0 8px}.quick-amounts{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 13px}.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0 15px}.category-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:11px 7px;min-height:54px;font-size:10px;font-weight:800;color:#58697E}.category-btn.active{border-color:var(--navy);color:var(--navy);background:#F1F5F9;box-shadow:inset 0 0 0 1px var(--navy)}.savings-bar{height:9px;border-radius:20px;background:#E9EFF4;overflow:hidden;margin:13px 0 8px}.savings-bar span{display:block;height:100%;background:var(--green);border-radius:20px}.split-stats{display:flex;justify-content:space-between;gap:12px;color:#8794A5;font-size:10px}.chart{height:205px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-around;gap:8px;padding:16px 4px 0}.day-col{height:100%;display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}.bar-pair{width:100%;height:156px;display:flex;align-items:flex-end;justify-content:center;gap:4px}.bar{width:min(22px,35%);min-height:1px;border-radius:3px 3px 0 0}.bar.rev{background:var(--navy)}.bar.exp{background:var(--red)}.day-label{font-size:9px;color:#8391A2;font-weight:800}.legend{display:flex;justify-content:flex-end;gap:13px;margin-top:12px;font-size:10px;color:#6C7A8D}.dot{display:inline-block;width:8px;height:8px;background:var(--navy);border-radius:2px;margin-right:5px}.dot.red{background:var(--red)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;background:#FAFBFC;border-bottom:1px solid var(--line);padding:11px 12px;color:#8A98A9;font-size:9px;letter-spacing:.08em;text-transform:uppercase}td{padding:12px;border-bottom:1px solid #EDF1F5;color:#556579;font-size:11px;vertical-align:middle}td strong{color:var(--navy)}.positive{color:var(--green);font-weight:900}.negative{color:var(--red);font-weight:900}.member-initial{width:27px;height:27px;display:inline-grid;place-items:center;background:#EDF2F8;color:var(--navy);font-size:9px;font-weight:900;border-radius:8px;margin-right:8px}.stage-code{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px dashed #CBD5E1;border-radius:9px;padding:13px;background:#F8FAFC}.stage-code strong{font-size:15px;letter-spacing:.08em;color:var(--navy);overflow-wrap:anywhere}.notice{border:1px solid #DCE5EE;background:#F8FAFC;border-radius:9px;padding:13px;color:#607087;font-size:11px;line-height:1.6}.notice.success{border-color:#BBE8D5;background:#F0FDF7;color:#086B4E}.notice.warn{border-color:#F1DCA7;background:#FFFBEB;color:#8A5A10}.auth-shell{max-width:460px;margin:38px auto;padding:0 18px}.auth-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:23px;box-shadow:var(--shadow)}.auth-tabs{display:flex;gap:7px;margin:16px 0}.auth-tab{flex:1;border:1px solid var(--line);background:#fff;color:#6B7A8F;padding:9px;border-radius:8px;font-weight:850;font-size:11px}.auth-tab.active{background:var(--navy);border-color:var(--navy);color:#fff}.form-error{font-size:11px;color:var(--red);margin:9px 0;min-height:16px}.footer{max-width:1160px;margin:0 auto 26px;padding:14px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;color:#9AA5B2;font-size:10px}.modal-root:empty{display:none}.modal-backdrop{position:fixed;inset:0;background:rgba(6,17,33,.65);z-index:100;display:flex;align-items:center;justify-content:center;padding:17px;overflow:auto}.modal{width:min(540px,100%);max-height:calc(100vh - 34px);overflow:auto;background:#fff;border-radius:13px;box-shadow:0 25px 85px #0003}.modal-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{font-size:14px;margin:0;color:var(--navy)}.modal-body{padding:18px}.close{border:0;border-radius:7px;background:#EEF2F6;color:#5E6E82;width:30px;height:30px;font-size:18px}.video{width:100%;aspect-ratio:4/3;background:#0A192F;border-radius:9px;display:grid;place-items:center;overflow:hidden;margin-bottom:12px;color:#E2E8F0}.video video{width:100%;height:100%;object-fit:cover}.id-card{border:1px solid #D9E1E9;border-radius:13px;overflow:hidden}.id-top{background:var(--navy);color:white;padding:20px;display:flex;align-items:center;justify-content:space-between}.id-top img{height:26px;background:#fff;padding:3px;border-radius:4px}.id-main{padding:20px}.id-name{font-size:24px;color:var(--navy);font-weight:950;margin:4px 0}.id-no{font-size:12px;color:#64748B;font-weight:800}.id-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}.id-label{font-size:9px;color:#8A98A9;text-transform:uppercase;letter-spacing:.1em}.id-value{font-size:12px;font-weight:900;color:var(--navy);margin-top:4px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;border-radius:9px;padding:11px 15px;font-size:11px;font-weight:800;z-index:200;max-width:calc(100vw - 30px);box-shadow:0 6px 25px #0002}.empty{padding:25px;text-align:center;color:#8A98A9;font-size:11px}.right{text-align:right}.hidden{display:none!important}.loading{padding:40px 15px;text-align:center;color:#718096;font-size:12px}.user-chip{font-size:10px;color:#748398;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eco-mode{filter:grayscale(1);--green:#111;--red:#111;--navy:#111;--shadow:none}.eco-mode *{box-shadow:none!important;animation:none!important;transition:none!important}.eco-mode .card,.eco-mode .topbar,.eco-mode .mode-tab.active,.eco-mode .btn,.eco-mode .fare-panel{background:#fff!important;color:#000!important;border-color:#333!important}.eco-mode .btn{border:1px solid #111!important}.eco-mode .metric-value,.eco-mode .card-title,.eco-mode .page-title,.eco-mode .brand strong{color:#000!important}.eco-mode .pill,.eco-mode .avatar{background:#fff!important;border:1px solid #777!important;color:#000!important}
     @media(max-width:850px){.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{height:auto;min-height:64px;padding:11px 15px}.header-actions{gap:6px}.user-chip{display:none}}
     @media(max-width:620px){.main{padding:17px 13px 35px}.nav-wrap{padding:0 13px}.grid.two,.grid.three,.grid.four{grid-template-columns:1fr}.card{padding:15px}.page-title{font-size:22px}.fare-panel{align-items:flex-start;flex-direction:column}.fare-number{font-size:31px}.qr-layout{grid-template-columns:1fr}.qr-box{margin:auto}.topbar{align-items:flex-start}.brand{min-width:82px}.header-actions{max-width:75%;justify-content:flex-end}.eco-control{font-size:9px}.install-btn{display:none}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.field-grid{grid-template-columns:1fr}.footer{padding:13px}.mode-tab{padding:9px 12px}.metric-value{font-size:23px}}
+
+    .home-shell{max-width:1080px;margin:0 auto;padding:38px 0 24px}
+    .home-intro{max-width:760px;margin:0 auto 28px;text-align:center}
+    .home-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--green);margin-bottom:12px}
+    .home-title{font-size:clamp(34px,6vw,54px);line-height:1.04;letter-spacing:-.045em;color:var(--navy);margin:0 0 13px;font-weight:850}
+    .home-description{font-size:16px;line-height:1.65;color:var(--muted);margin:0 auto;max-width:610px}
+    .role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .role-card{appearance:none;text-align:left;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:12px;padding:23px;min-height:222px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:var(--shadow);transition:border-color .16s,transform .16s,box-shadow .16s}
+    .role-card:hover{border-color:#9AAABD;transform:translateY(-2px);box-shadow:0 12px 30px rgba(10,25,47,.09)}
+    .role-card.primary{border-color:var(--navy);background:var(--navy);color:#fff}
+    .role-card.primary .role-card-description{color:#D2DCE8}
+    .role-card.primary .role-card-action{color:#fff}
+    .role-index{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--green);text-transform:uppercase;margin-bottom:24px}
+    .role-card-title{font-size:23px;line-height:1.2;font-weight:800;letter-spacing:-.025em;margin:0 0 10px}
+    .role-card-description{font-size:14px;line-height:1.55;color:var(--muted);margin:0 0 24px}
+    .role-card-action{margin-top:auto;color:var(--navy);font-weight:750;font-size:13px}
+    .guest-note{margin:18px auto 0;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}
+    .entry-shell{max-width:560px;margin:22px auto;padding-bottom:20px}
+    .entry-back{border:0;background:transparent;color:var(--muted);font-weight:700;padding:8px 0;margin-bottom:12px}
+    .entry-back:hover{color:var(--navy)}
+    .entry-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:var(--shadow)}
+    .entry-title{font-size:29px;line-height:1.12;letter-spacing:-.035em;color:var(--navy);margin:0 0 8px}
+    .entry-description{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 20px}
+    .entry-divider{display:flex;align-items:center;gap:12px;color:#94A3B8;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:17px 0}
+    .entry-divider:before,.entry-divider:after{content:"";height:1px;background:var(--line);flex:1}
+    .entry-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+    .entry-hint{font-size:12px;color:var(--muted);line-height:1.5}
+    .passenger-back{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);padding:0 0 10px;font-weight:700;font-size:13px}
+    .verification-note{margin:0 0 14px}
+    .role-card:focus-visible,.entry-back:focus-visible,.passenger-back:focus-visible{outline:3px solid rgba(5,150,105,.28);outline-offset:3px}
+    @media(max-width:760px){.home-shell{padding:27px 0 18px}.role-grid{grid-template-columns:1fr;gap:10px}.role-card{min-height:0;padding:19px}.role-index{margin-bottom:12px}.role-card-description{margin-bottom:15px}.home-intro{margin-bottom:21px}.entry-shell{margin:12px auto}.entry-card{padding:19px}.home-title{font-size:38px}}
+    body.eco-mode .role-card{box-shadow:none;transition:none}
+    body.eco-mode .role-card:hover{transform:none;box-shadow:none}
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand"><img id="brand-logo" src="./logo.png" alt="VUKA"><strong>VUKA</strong></div>
     <div class="header-actions">
-      <span id="connection-status" class="pill green">CLOUD READY</span>
-      <span id="user-chip" class="user-chip"></span>
-      <button id="install-app" class="btn secondary small install-btn" type="button" data-action="install" hidden>Install app</button>
-      <button class="lang-switch" id="language-switch" type="button" data-action="language"><span id="lang-en" class="on">EN</span> / <span id="lang-sw">SW</span></button>
-      <label class="eco-control"><input id="eco-toggle" type="checkbox"> <span id="eco-label">Super Eco Mode</span></label>
+      <button class="lang-switch" id="language-switch" type="button" data-action="language" aria-label="Switch language"><span id="lang-en" class="on">EN</span> / <span id="lang-sw">SW</span></button>
+      <label class="eco-control"><input id="eco-toggle" type="checkbox"> <span id="eco-label">Eco Mode</span></label>
       <button id="logout-button" class="btn secondary small" type="button" data-action="logout" hidden>Sign out</button>
     </div>
   </header>
@@ -44,7 +74,7 @@
   <main id="main" class="main"><div class="loading">Connecting to VUKA Cloud…</div></main>
   <div id="modal-root" class="modal-root"></div>
   <div id="toast-root"></div>
-  <footer class="footer"><span>VUKA · NAIROBI, KENYA</span><span id="footer-cloud-note">Cloud-synced · No M-Pesa API · No local business data</span></footer>
+  <footer class="footer"><span>VUKA · Nairobi Mobility &amp; Credit Infrastructure</span></footer>
 
 <script>
 (() => {
@@ -68,7 +98,8 @@
 
   const I18N = {
     en: {
-      passenger:'Passenger',driver:'Driver',chairman:'Chairman',ecoMode:'Super Eco Mode',cloudFooter:'Cloud-synced · No M-Pesa API · No local business data',signIn:'Sign in',register:'Create account',email:'Email address',password:'Password',fullName:'Full name',phone:'Phone (optional)',accountType:'Account type',passengerAccount:'Passenger',driverAccount:'Driver',welcome:'Welcome to VUKA',authDesc:'Sign in to access your secure VUKA cloud account.',noAccount:'New to VUKA?',haveAccount:'Already have an account?',signOut:'Sign out',
+      homeTitle:'Mobility for every journey.',homeDescription:'Fair fares for passengers. Better business tools for drivers. Stronger stages for local leaders.',choosePassenger:'I am a Passenger',chooseDriver:'I am a Driver',chooseChairman:'Chairman',passengerDesc:'Check a fair fare, verify a driver QR and share your trip for safety.',driverDesc:'Open your driver workspace with your name, phone and bike details.',chairmanDesc:'Manage your stage roster, approvals and daily performance.',continueNoAccount:'Continue without an account',quickAccess:'Quick access',demoAccess:'Enter demo workspace',backToRoles:'Back to role selection',phoneOrDriverId:'Phone number or VUKA Driver ID',bikeNumberLabel:'Bike registration number',stageNameLabel:'Stage name',openWorkspace:'Open workspace',noPasswordNeeded:'No email, password or OTP is required for this prototype.',pendingAccessNote:'Your profile opens immediately. Passenger QR verification becomes available after stage approval.',demoModeNote:'Demo mode creates a clearly labelled sample workspace.',installVuka:'Install VUKA',passengerGuest:'Passenger access does not require an account.',
+      passenger:'Passenger',driver:'Driver',chairman:'Chairman',ecoMode:'Eco Mode',signIn:'Sign in',register:'Create account',email:'Email address',password:'Password',fullName:'Full name',phone:'Phone (optional)',accountType:'Account type',passengerAccount:'Passenger',driverAccount:'Driver',welcome:'Welcome to VUKA',authDesc:'Sign in to access your secure VUKA cloud account.',noAccount:'New to VUKA?',haveAccount:'Already have an account?',signOut:'Sign out',
       fairFare:'Fair Fare Calculator',fareDesc:'Transparent Nairobi fare estimate using road-adjusted distance.',pickup:'Pickup',destination:'Destination',swap:'Swap',fairFareLabel:'Estimated fair fare',estimatedDistance:'Estimated road distance',estimatedTime:'Estimated ride time',scanDriver:'Scan Driver QR',demoScan:'Demo Scan',enterDriverId:'Or enter a VUKA driver ID',verifyPair:'Verify & pair',safetyShare:'Share trip safety',riding:'Riding',completeRide:'Complete ride',tripComplete:'Trip completed',paymentNotice:'Pay the driver directly. VUKA does not process or verify payments.',paymentMethod:'Payment method',cash:'Cash',mpesa:'M-Pesa (direct to driver)',rating:'Driver rating',good:'Good',bad:'Bad',confirmComplete:'Confirm payment & complete ride',verified:'VUKA verified',incidentFree:'Incident-free rides',
       operations:'Operations',ledger:'Business Ledger',todayRevenue:'Today revenue',vukaFee:'VUKA fee',savedFromFees:'Saved vs 25% commission',totalExpenses:'Total expenses',netProfit:'Net profit',profitMargin:'Profit margin',startRide:'Start new ride',fareAmount:'Ride fare (KES)',completeRecord:'Complete & record ride',showId:'Show official ID',incomeProof:'Digital income certificate',generateProof:'Generate income proof',qrId:'Your VUKA QR ID',copyId:'Copy driver ID',
       fuel:'Fuel',bikeRent:'Bike rent / loan',maintenance:'Maintenance',foodAirtime:'Food / airtime',otherExpense:'Other expense',otherIncome:'Other income',category:'Category',amount:'Amount (KES)',note:'Note (optional)',recordEntry:'Record entry',quickAmounts:'Quick amounts',transactionHistory:'Transaction history',date:'Date',type:'Type',details:'Details',delete:'Delete',income:'Income',expense:'Expense',saving:'Savings transfer',
@@ -76,12 +107,13 @@
       stageRoster:'Stage roster',stageSummary:'Stage summary',totalRides:'Total rides today',members:'Members',activeMembers:'Verified members',addMember:'Add member',memberName:'Member name',bikeNumber:'Bike number',registerMember:'Register member',status:'Status',active:'Active',pending:'Pending',suspended:'Suspended',setActive:'Set active',setPending:'Set pending',inviteCode:'Stage invite code',copyCode:'Copy code',stageName:'Stage name',createStage:'Create stage',
       driverSetup:'Driver registration',driverSetupDesc:'Register your bike and join a VUKA stage using its invitation code.',waitingApproval:'Awaiting Chairman approval',waitingDesc:'Your driver profile is in the stage register, but passengers cannot pair with it until it is activated.',chairmanSetup:'Set up your stage',chairmanSetupDesc:'Create your stage and its private invitation code. Five demo roster rows will be added.',
       incomeCertificate:'Digital income certificate',estimatedMonthly:'30-day revenue',monthlyNet:'30-day net profit',stability:'Active-day stability',basedOn:'Generated from your actual VUKA cloud records for the last 30 days. This is a business summary, not a government-issued document.',generated:'Generated',
-      scanHelp:'Allow camera access and hold the driver QR inside the frame.',cameraUnavailable:'Camera QR scanning is unavailable in this browser. Enter the VUKA Driver ID below.',registryError:'Could not reach the VUKA driver register. Check your connection.',notVerified:'This driver is not registered as Active.',offline:'Offline · Cloud records need an internet connection.',cloudReady:'CLOUD READY',loading:'Loading your VUKA cloud records…',noRecords:'No records yet.',resetDemo:'Reset is not available in cloud mode.',close:'Close',cancel:'Cancel',
-      ledgerSaved:'Entry saved to VUKA Cloud.',rideSaved:'Ride completed and revenue recorded in VUKA Cloud.',deleted:'Transaction deleted and totals recalculated.',settingsSaved:'Settings saved to your VUKA profile.',goalSaved:'Savings goal updated.',saved:'Savings transfer completed.',memberSaved:'Stage member added.',statusSaved:'Member status updated.',stageCreated:'Stage created.',driverRegistered:'Driver registration submitted. Waiting for Chairman approval.',
+      scanHelp:'Allow camera access and hold the driver QR inside the frame.',cameraUnavailable:'Camera QR scanning is unavailable in this browser. Enter the VUKA Driver ID below.',registryError:'Could not reach the VUKA driver register. Check your connection.',notVerified:'This driver is not registered as Active.',offline:'Offline · Cloud records need an internet connection.',loading:'Loading your VUKA cloud records…',noRecords:'No records yet.',resetDemo:'Reset is not available in cloud mode.',close:'Close',cancel:'Cancel',
+      ledgerSaved:'Entry saved to VUKA Cloud.',rideSaved:'Ride completed and revenue recorded in VUKA Cloud.',deleted:'Transaction deleted and totals recalculated.',settingsSaved:'Settings saved to your VUKA profile.',goalSaved:'Savings goal updated.',saved:'Savings transfer completed.',memberSaved:'Stage member added.',statusSaved:'Member status updated.',stageCreated:'Stage created.',driverRegistered:'Driver workspace opened. QR verification is pending until stage approval.',
       stageRequired:'Register with a valid stage invite code before using Driver tools.',activeRequired:'Your driver account must be Active to record rides.',noChairman:'Chairman access is assigned by VUKA administration, not through public sign-up.',confirmDelete:'Delete this transaction? This cannot be undone.',install:'Install app',iosInstall:'To install VUKA on iPhone: open this page in Safari, tap Share, then Add to Home Screen.',cloudConnection:'Cloud connection needed',retry:'Try again'
     },
     sw: {
-      passenger:'Abiria',driver:'Dereva',chairman:'Mwenyekiti',ecoMode:'Hali ya Super Eco',cloudFooter:'Imesawazishwa na Cloud · Hakuna API ya M-Pesa · Hakuna data ya biashara kwenye kifaa',signIn:'Ingia',register:'Fungua akaunti',email:'Barua pepe',password:'Nenosiri',fullName:'Jina kamili',phone:'Simu (si lazima)',accountType:'Aina ya akaunti',passengerAccount:'Abiria',driverAccount:'Dereva',welcome:'Karibu VUKA',authDesc:'Ingia ili kutumia akaunti yako salama ya VUKA.',noAccount:'Huna akaunti ya VUKA?',haveAccount:'Tayari una akaunti?',signOut:'Toka',
+      homeTitle:'Usafiri kwa kila safari.',homeDescription:'Nauli wazi kwa abiria. Zana bora za biashara kwa madereva. Vituo imara kwa viongozi wa jamii.',choosePassenger:'Mimi ni Abiria',chooseDriver:'Mimi ni Dereva',chooseChairman:'Mwenyekiti',passengerDesc:'Angalia nauli sahihi, thibitisha QR ya dereva na ushiriki safari yako kwa usalama.',driverDesc:'Fungua sehemu yako ya kazi kwa jina, simu na taarifa za pikipiki.',chairmanDesc:'Simamia orodha ya kituo, uthibitishaji na matokeo ya kila siku.',continueNoAccount:'Endelea bila akaunti',quickAccess:'Ufikiaji wa haraka',demoAccess:'Fungua eneo la majaribio',backToRoles:'Rudi kwenye chaguo',phoneOrDriverId:'Nambari ya simu au Kitambulisho cha VUKA',bikeNumberLabel:'Nambari ya usajili wa pikipiki',stageNameLabel:'Jina la kituo',openWorkspace:'Fungua eneo la kazi',noPasswordNeeded:'Barua pepe, nenosiri au OTP haihitajiki kwa toleo hili la majaribio.',pendingAccessNote:'Wasifu wako utafunguka mara moja. QR ya abiria itapatikana baada ya idhini ya kituo.',demoModeNote:'Hali ya majaribio huunda eneo la mfano lililotambulishwa wazi.',installVuka:'Sakinisha VUKA',passengerGuest:'Abiria anaweza kutumia huduma bila akaunti.',
+      passenger:'Abiria',driver:'Dereva',chairman:'Mwenyekiti',ecoMode:'Eco Mode',signIn:'Ingia',register:'Fungua akaunti',email:'Barua pepe',password:'Nenosiri',fullName:'Jina kamili',phone:'Simu (si lazima)',accountType:'Aina ya akaunti',passengerAccount:'Abiria',driverAccount:'Dereva',welcome:'Karibu VUKA',authDesc:'Ingia ili kutumia akaunti yako salama ya VUKA.',noAccount:'Huna akaunti ya VUKA?',haveAccount:'Tayari una akaunti?',signOut:'Toka',
       fairFare:'Kikokotoo cha Nauli Haki',fareDesc:'Makadirio ya nauli ya Nairobi kwa kutumia umbali wa barabara.',pickup:'Mahali pa kupanda',destination:'Unakoenda',swap:'Badilisha',fairFareLabel:'Nauli inayokadiriwa',estimatedDistance:'Umbali wa barabara',estimatedTime:'Muda wa safari',scanDriver:'Changanua QR ya Dereva',demoScan:'Jaribio la Demo',enterDriverId:'Au weka Kitambulisho cha VUKA',verifyPair:'Thibitisha na unganisha',safetyShare:'Shiriki usalama wa safari',riding:'Safarini',completeRide:'Maliza safari',tripComplete:'Safari imekamilika',paymentNotice:'Mlipe dereva moja kwa moja. VUKA haichakati wala kuthibitisha malipo.',paymentMethod:'Njia ya malipo',cash:'Pesa taslimu',mpesa:'M-Pesa (moja kwa moja kwa dereva)',rating:'Tathmini dereva',good:'Nzuri',bad:'Mbaya',confirmComplete:'Thibitisha malipo na umalize safari',verified:'Imethibitishwa na VUKA',incidentFree:'Safari bila ajali',
       operations:'Uendeshaji',ledger:'Daftari la Biashara',todayRevenue:'Mapato ya leo',vukaFee:'Ada ya VUKA',savedFromFees:'Umeokoa dhidi ya 25%',totalExpenses:'Gharama zote',netProfit:'Faida halisi',profitMargin:'Asilimia ya faida',startRide:'Anza safari mpya',fareAmount:'Nauli (KES)',completeRecord:'Maliza na rekodi safari',showId:'Onyesha kitambulisho',incomeProof:'Cheti cha mapato ya kidijitali',generateProof:'Tengeneza uthibitisho wa mapato',qrId:'QR yako ya VUKA',copyId:'Nakili kitambulisho',
       fuel:'Mafuta',bikeRent:'Kodi / mkopo wa pikipiki',maintenance:'Matengenezo',foodAirtime:'Chakula / mawasiliano',otherExpense:'Gharama nyingine',otherIncome:'Mapato mengine',category:'Aina',amount:'Kiasi (KES)',note:'Maelezo (si lazima)',recordEntry:'Hifadhi rekodi',quickAmounts:'Kiasi cha haraka',transactionHistory:'Historia ya miamala',date:'Tarehe',type:'Aina',details:'Maelezo',delete:'Futa',income:'Mapato',expense:'Gharama',saving:'Uhamisho wa akiba',
@@ -89,8 +121,8 @@
       stageRoster:'Orodha ya kituo',stageSummary:'Muhtasari wa kituo',totalRides:'Safari zote leo',members:'Wanachama',activeMembers:'Wanachama waliothibitishwa',addMember:'Ongeza mwanachama',memberName:'Jina la mwanachama',bikeNumber:'Nambari ya pikipiki',registerMember:'Sajili mwanachama',status:'Hali',active:'Hai',pending:'Inasubiri',suspended:'Imesimamishwa',setActive:'Weka hai',setPending:'Weka inasubiri',inviteCode:'Msimbo wa mwaliko',copyCode:'Nakili msimbo',stageName:'Jina la kituo',createStage:'Unda kituo',
       driverSetup:'Usajili wa dereva',driverSetupDesc:'Sajili pikipiki yako na ujiunge na kituo cha VUKA kwa msimbo wa mwaliko.',waitingApproval:'Inasubiri idhini ya Mwenyekiti',waitingDesc:'Wasifu wako umeongezwa kwenye kituo, lakini abiria hawawezi kukuunganisha hadi uidhinishwe.',chairmanSetup:'Sanidi kituo chako',chairmanSetupDesc:'Unda kituo na msimbo wake wa mwaliko. Wanachama watano wa mfano wataongezwa.',
       incomeCertificate:'Cheti cha mapato ya kidijitali',estimatedMonthly:'Mapato ya siku 30',monthlyNet:'Faida halisi ya siku 30',stability:'Uthabiti wa siku za kazi',basedOn:'Imetengenezwa kutokana na rekodi zako halisi za VUKA Cloud katika siku 30 zilizopita. Huu ni muhtasari wa biashara, si hati ya serikali.',generated:'Imetengenezwa',
-      scanHelp:'Ruhusu kamera na ushikilie QR ya dereva ndani ya fremu.',cameraUnavailable:'Kamera ya QR haipatikani kwenye kivinjari hiki. Weka Kitambulisho cha VUKA hapa chini.',registryError:'Imeshindwa kufikia sajili ya madereva ya VUKA. Angalia mtandao.',notVerified:'Dereva huyu hajasajiliwa kama Hai.',offline:'Hakuna mtandao · Rekodi za Cloud zinahitaji intaneti.',cloudReady:'CLOUD READY',loading:'Inapakia rekodi zako za VUKA Cloud…',noRecords:'Hakuna rekodi bado.',resetDemo:'Kuweka upya demo hakupatikani kwenye cloud.',close:'Funga',cancel:'Ghairi',
-      ledgerSaved:'Rekodi imehifadhiwa kwenye VUKA Cloud.',rideSaved:'Safari imekamilika na mapato yamehifadhiwa kwenye VUKA Cloud.',deleted:'Muamala umefutwa na hesabu zimesasishwa.',settingsSaved:'Mipangilio imehifadhiwa kwenye wasifu wako.',goalSaved:'Lengo la akiba limesasishwa.',saved:'Uhamisho wa akiba umekamilika.',memberSaved:'Mwanachama ameongezwa.',statusSaved:'Hali ya mwanachama imesasishwa.',stageCreated:'Kituo kimeundwa.',driverRegistered:'Usajili wa dereva umetumwa. Unasubiri idhini ya Mwenyekiti.',
+      scanHelp:'Ruhusu kamera na ushikilie QR ya dereva ndani ya fremu.',cameraUnavailable:'Kamera ya QR haipatikani kwenye kivinjari hiki. Weka Kitambulisho cha VUKA hapa chini.',registryError:'Imeshindwa kufikia sajili ya madereva ya VUKA. Angalia mtandao.',notVerified:'Dereva huyu hajasajiliwa kama Hai.',offline:'Hakuna mtandao · Rekodi za Cloud zinahitaji intaneti.',loading:'Inapakia rekodi zako za VUKA Cloud…',noRecords:'Hakuna rekodi bado.',resetDemo:'Kuweka upya demo hakupatikani kwenye cloud.',close:'Funga',cancel:'Ghairi',
+      ledgerSaved:'Rekodi imehifadhiwa kwenye VUKA Cloud.',rideSaved:'Safari imekamilika na mapato yamehifadhiwa kwenye VUKA Cloud.',deleted:'Muamala umefutwa na hesabu zimesasishwa.',settingsSaved:'Mipangilio imehifadhiwa kwenye wasifu wako.',goalSaved:'Lengo la akiba limesasishwa.',saved:'Uhamisho wa akiba umekamilika.',memberSaved:'Mwanachama ameongezwa.',statusSaved:'Hali ya mwanachama imesasishwa.',stageCreated:'Kituo kimeundwa.',driverRegistered:'Eneo la dereva limefunguliwa. QR itathibitishwa baada ya idhini ya kituo.',
       stageRequired:'Jisajili kwa kutumia msimbo halali wa mwaliko wa kituo kabla ya kutumia zana za dereva.',activeRequired:'Akaunti yako ya dereva lazima iwe Hai ili kurekodi safari.',noChairman:'Ufikiaji wa Mwenyekiti unatolewa na usimamizi wa VUKA, si kupitia usajili wa umma.',confirmDelete:'Futa muamala huu? Kitendo hiki hakiwezi kutenduliwa.',install:'Sakinisha programu',iosInstall:'Kusakinisha VUKA kwenye iPhone: fungua ukurasa huu katika Safari, gusa Share, kisha Add to Home Screen.',cloudConnection:'Muunganisho wa wingu unahitajika',retry:'Jaribu tena'
     }
   };
@@ -100,12 +132,18 @@
   $('#brand-logo').addEventListener('error',event=>{event.currentTarget.hidden=true;});
   const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const number = value => Math.round(Number(value)||0).toLocaleString('en-KE');
+  function newInviteCode(){
+    const bytes=new Uint8Array(4);
+    if(window.crypto?.getRandomValues)window.crypto.getRandomValues(bytes);
+    else for(let i=0;i<bytes.length;i++)bytes[i]=Math.floor(Math.random()*256);
+    return `STAGE-${Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase()}`;
+  }
   const money = value => `KES ${number(value)}`;
   const t = key => (I18N[state.locale] && I18N[state.locale][key]) || I18N.en[key] || key;
   const state = {
     session:null,user:null,profile:null,driver:null,stage:null,savings:{goal_amount:150000,balance:0},
     ledger:[],rides:[],roster:[],passengerRide:null,passengerDriver:null,
-    mode:'passenger',driverTab:'operations',authMode:'signin',authError:'',cloudError:'',
+    mode:'passenger',driverTab:'operations',authError:'',cloudError:'',screen:'home',entryRole:null,guest:false,
     locale:'en',eco:false,pickup:'Westlands',destination:'Kilimani',selectedCategory:'fuel',modal:null,
     cameraStream:null,cameraTimer:null,scannerBusy:false,installPrompt:null,loading:false
   };
@@ -115,9 +153,7 @@
     clearTimeout(toast.timer);toast.timer=setTimeout(()=>root.innerHTML='',3000);
   }
   function setConnection(online){
-    const badge=$('#connection-status');
-    badge.textContent=online?t('cloudReady'):'OFFLINE';
-    badge.className=`pill ${online?'green':'red'}`;
+    document.body.dataset.network = online ? 'online' : 'offline';
   }
   window.addEventListener('online',()=>{setConnection(true);if(state.session)refreshCloud().catch(err=>toast(err.message));});
   window.addEventListener('offline',()=>{setConnection(false);toast(t('offline'));});
@@ -194,41 +230,63 @@
     return apiFetch(`/rest/v1/rpc/${name}`,{method:'POST',body:JSON.stringify(args)});
   }
 
-  async function authSignUp(form){
-    const data=Object.fromEntries(new FormData(form).entries());
-    const role=data.role;
+  async function startAnonymousSession(role, data={}, options={}){
+    if(!['passenger','driver','chairman'].includes(role))throw new Error('Invalid VUKA role.');
+    if(state.session?.user?.id){
+      if(state.profile?.role===role)return;
+      throw new Error('Please sign out before changing your VUKA role.');
+    }
+    const fullName=String(data.full_name|| (role==='passenger'?'Passenger':'VUKA User')).trim();
+    const suppliedPhone=String(data.phone_or_driver_id||data.phone||'').trim();
+    const driverId=/^VK-[A-Z]{3}-[0-9]{4}$/i.test(suppliedPhone)?suppliedPhone.toUpperCase():null;
+    const phone=driverId?null:suppliedPhone||null;
     const response=await fetch(`${SUPABASE_URL}/auth/v1/signup`,{
       method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({email:data.email,password:data.password,data:{full_name:data.full_name,phone:data.phone||null,role}})
+      body:JSON.stringify({data:{full_name:fullName,phone,role,vuka_demo:!!options.demo}})
     });
     const result=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(result.msg||result.message||result.error_description||'Account registration failed.');
-    if(result.access_token){writeSession(result);await afterLogin();}
-    else{
-      state.authMode='signin';state.authError='Account created. Check your email to confirm the address, then sign in.';render();
+    if(!response.ok){
+      const detail=result.msg||result.message||result.error_description||'Could not open a VUKA session.';
+      if(/anonymous|disabled|not enabled/i.test(detail))throw new Error('Anonymous access is disabled. In Supabase, open Authentication → Sign In / Providers and enable Anonymous Sign-Ins.');
+      throw new Error(detail);
     }
+    if(!result.access_token||!result.user?.id)throw new Error('Supabase did not return an anonymous session. Enable Anonymous Sign-Ins in Supabase Auth settings.');
+    writeSession(result);
+    state.guest=role==='passenger';
+    state.screen=role;
+    await afterLogin();
+
+    if(role==='driver'&&!state.driver){
+      const bikeNumber=String(data.bike_number||'').trim();
+      if(!bikeNumber)throw new Error('Enter your bike registration number.');
+      await rpc('vuka_quick_register_driver',{p_bike_number:bikeNumber,p_is_demo:!!options.demo,p_driver_id:driverId});
+      await refreshCloud();
+    }
+    if(role==='chairman'&&!state.stage){
+      const stageName=String(data.stage_name|| (options.demo?'Westlands Main Stage · DEMO':`${fullName}'s Stage`)).trim();
+      const inviteCode=newInviteCode();
+      await rpc('vuka_create_stage_quick',{p_stage_name:stageName,p_invite_code:inviteCode,p_seed_demo:!!options.demo});
+      await refreshCloud();
+    }
+    if(role!=='passenger')toast(`Welcome to VUKA, ${fullName}.`);
   }
-  async function authSignIn(form){
-    const data=Object.fromEntries(new FormData(form).entries());
-    const response=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`,{
-      method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({email:data.email,password:data.password})
-    });
-    const result=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(result.msg||result.message||result.error_description||'Could not sign in.');
-    writeSession(result);await afterLogin();
+
+  async function ensurePassengerSession(){
+    if(state.session?.user?.id && state.profile?.role==='passenger')return;
+    if(state.session?.user?.id)throw new Error('Please sign out before starting a passenger trip.');
+    await startAnonymousSession('passenger',{full_name:'Passenger'});
   }
+
   async function signOut(){
-    try{if(state.session)await apiFetch('/auth/v1/logout',{method:'POST'});}catch(_){/* local session is still cleared */}
-    writeSession(null);state.user=null;state.profile=null;state.driver=null;state.stage=null;state.ledger=[];state.rides=[];state.roster=[];state.passengerRide=null;state.passengerDriver=null;state.mode='passenger';
+    try{if(state.session)await apiFetch('/auth/v1/logout',{method:'POST'});}catch(_){/* clear the local auth token even if offline */}
+    writeSession(null);state.user=null;state.profile=null;state.driver=null;state.stage=null;state.ledger=[];state.rides=[];state.roster=[];state.passengerRide=null;state.passengerDriver=null;state.mode='passenger';state.guest=false;state.screen='home';state.entryRole=null;state.loading=false;
     render();
   }
   async function afterLogin(){
     const s=state.session;
-    if(!s?.user?.id)throw new Error('Authentication response did not include a user.');
+    if(!s?.user?.id)throw new Error('Supabase did not return a user session.');
     state.user=s.user;state.authError='';state.cloudError='';
     await refreshCloud();
-    toast(`Signed in as ${state.profile.full_name}`);
   }
   async function refreshCloud(){
     if(!state.session?.user?.id)return;
@@ -236,7 +294,10 @@
     try{
       state.user=state.session.user;
       state.profile=await selectOne('vuka_profiles',{select:'user_id,email,full_name,phone,role,language,eco_mode,created_at',user_id:`eq.${state.user.id}`});
-      if(!state.profile)throw new Error('VUKA profile is not ready. Please sign out and sign in again.');
+      if(!state.profile)throw new Error('Your VUKA profile is not ready yet. Try again.');
+      state.guest=state.profile.role==='passenger' && !!state.user.is_anonymous;
+      state.screen=state.profile.role;
+      state.mode=state.profile.role;
       state.locale=state.profile.language||'en';state.eco=!!state.profile.eco_mode;
       state.driver=null;state.stage=null;state.savings={goal_amount:150000,balance:0};state.ledger=[];state.rides=[];state.roster=[];
       if(state.profile.role==='driver'){
@@ -259,14 +320,17 @@
           }
         }
       }
-      state.passengerRide=await selectOne('vuka_rides',{select:'id,driver_id,passenger_user_id,pickup_name,destination_name,distance_km,fare_kes,status,payment_method,payment_confirmed,passenger_rating,created_at,completed_at',passenger_user_id:`eq.${state.user.id}`,order:'created_at.desc'});
-      state.passengerDriver=null;
-      if(state.passengerRide){
-        state.passengerDriver=await selectOne('vuka_public_driver_registry',{select:'driver_id,full_name,bike_number,stage_name,incident_free_rides,verification_status',driver_id:`eq.${state.passengerRide.driver_id}`});
+      if(state.profile.role==='passenger'){
+        state.passengerRide=await selectOne('vuka_rides',{select:'id,driver_id,passenger_user_id,pickup_name,destination_name,distance_km,fare_kes,status,payment_method,payment_confirmed,passenger_rating,created_at,completed_at',passenger_user_id:`eq.${state.user.id}`,order:'created_at.desc'});
+        state.passengerDriver=null;
+        if(state.passengerRide){
+          state.passengerDriver=await selectOne('vuka_public_driver_registry',{select:'driver_id,full_name,bike_number,stage_name,incident_free_rides,verification_status',driver_id:`eq.${state.passengerRide.driver_id}`});
+        }
       }
       state.loading=false;state.cloudError='';setConnection(navigator.onLine);render();
     }catch(error){state.loading=false;state.cloudError=error.message||'Could not load VUKA Cloud.';render();throw error;}
   }
+
 
   function kenyaDateKey(date=new Date()){
     const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Nairobi',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
@@ -317,53 +381,79 @@
   function categoryName(id){return ({fuel:t('fuel'),bike_rent:t('bikeRent'),maintenance:t('maintenance'),food_airtime:t('foodAirtime'),other_expense:t('otherExpense'),other_income:t('otherIncome'),ride_income:'Ride fare',bike_savings:'Bike savings'})[id]||id;}
 
   function render(){
-    $('#eco-toggle').checked=state.eco;document.body.classList.toggle('eco-mode',state.eco);
-    $('#lang-en').classList.toggle('on',state.locale==='en');$('#lang-sw').classList.toggle('on',state.locale==='sw');
+    $('#eco-toggle').checked=state.eco;
+    document.body.classList.toggle('eco-mode',state.eco);
+    $('#lang-en').classList.toggle('on',state.locale==='en');
+    $('#lang-sw').classList.toggle('on',state.locale==='sw');
     $('#eco-label').textContent=t('ecoMode');
-    $('#connection-status').textContent=t('cloudReady');
-    $('#footer-cloud-note').textContent=t('cloudFooter');
-    $('#passenger-mode-tab').textContent=t('passenger');
-    $('#driver-mode-tab').textContent=t('driver');
-    $('#chairman-mode-tab').textContent=t('chairman');
     $('#logout-button').textContent=t('signOut');
-    $('#install-app').textContent=t('install');
-    $('#logout-button').hidden=!state.session;$('#install-app').hidden=!state.session||!state.installPrompt;
-    $('#user-chip').textContent=state.profile?`${state.profile.full_name} · ${t(state.profile.role)}`:'';
-    $('#mode-nav').classList.toggle('hidden',!state.session);
-    $('#driver-mode-tab').hidden=state.profile?.role!=='driver';$('#chairman-mode-tab').hidden=state.profile?.role!=='chairman';
-    $('#language-switch').disabled=!state.session;$('#eco-toggle').disabled=!state.session;
+    $('#logout-button').hidden=!(state.session && !state.guest);
+    $('#language-switch').disabled=false;
+    $('#eco-toggle').disabled=false;
+    $('#mode-nav').classList.add('hidden');
     const main=$('#main');
-    if(!state.session){main.innerHTML=renderAuth();return;}
     if(state.loading){main.innerHTML=`<div class="loading">${t('loading')}</div>`;return;}
-    if(!state.profile){
-      const message=state.cloudError||state.authError||'Your VUKA cloud profile is not ready yet.';
-      main.innerHTML=`<section class="auth-card"><div class="eyebrow">VUKA CLOUD</div><h1 class="page-title">${escapeHTML(t('cloudConnection'))}</h1><div class="notice warn">${escapeHTML(message)}</div><div class="btn-row" style="margin-top:14px"><button class="btn" data-action="retry-cloud">${escapeHTML(t('retry'))}</button><button class="btn secondary" data-action="logout">${escapeHTML(t('signOut'))}</button></div></section>`;return;
+    if(!state.session || !state.profile){
+      if(state.screen==='passenger')main.innerHTML=renderPassenger();
+      else if(state.screen==='role-entry')main.innerHTML=renderRoleEntry();
+      else main.innerHTML=renderHome();
+      return;
     }
-    if(state.profile.role==='driver'&&!state.driver){main.innerHTML=renderDriverSetup();return;}
-    if(state.profile.role==='driver'&&state.driver.verification_status!=='active'){main.innerHTML=renderDriverPending();return;}
-    if(state.profile.role==='chairman'&&!state.stage){main.innerHTML=renderChairmanSetup();return;}
-    if(state.mode==='driver'&&state.profile.role==='driver')main.innerHTML=renderDriver();
-    else if(state.mode==='chairman'&&state.profile.role==='chairman')main.innerHTML=renderChairman();
-    else main.innerHTML=renderPassenger();
-    $$('.mode-tab').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));
+    if(state.profile.role==='passenger'){
+      state.guest=!!state.user?.is_anonymous;
+      state.screen='passenger';
+      main.innerHTML=renderPassenger();
+      return;
+    }
+    if(state.profile.role==='driver'){
+      if(!state.driver)main.innerHTML=renderDriverSetup();
+      else main.innerHTML=renderDriver();
+      return;
+    }
+    if(state.profile.role==='chairman'){
+      if(!state.stage)main.innerHTML=renderChairmanSetup();
+      else main.innerHTML=renderChairman();
+      return;
+    }
+    state.screen='home';
+    main.innerHTML=renderHome();
   }
 
-  function renderAuth(){
-    const signup=state.authMode==='signup';
-    return `<section class="auth-shell"><div class="auth-card"><div class="eyebrow">MOBILITY · MONEY · SAFETY</div><h1 class="page-title">${t('welcome')}</h1><p class="page-desc">${t('authDesc')}</p><div class="auth-tabs"><button class="auth-tab ${!signup?'active':''}" data-action="auth-mode" data-value="signin">${t('signIn')}</button><button class="auth-tab ${signup?'active':''}" data-action="auth-mode" data-value="signup">${t('register')}</button></div>
-      ${signup?`<form data-form="signup"><div class="field-group"><label class="label">${t('fullName')}</label><input class="field" name="full_name" autocomplete="name" required minlength="2" maxlength="100"></div><div class="field-group"><label class="label">${t('phone')}</label><input class="field" name="phone" autocomplete="tel" maxlength="30"></div><div class="field-group"><label class="label">${t('accountType')}</label><select class="field" name="role"><option value="passenger">${t('passengerAccount')}</option><option value="driver">${t('driverAccount')}</option></select></div><div class="field-group"><label class="label">${t('email')}</label><input class="field" name="email" type="email" autocomplete="email" required></div><div class="field-group"><label class="label">${t('password')}</label><input class="field" name="password" type="password" autocomplete="new-password" minlength="8" required></div><div class="notice">Chairman accounts are activated separately by VUKA administration to protect stage ownership.</div><button class="btn full" type="submit" style="margin-top:14px">${t('register')}</button></form>`:
-      `<form data-form="signin"><div class="field-group"><label class="label">${t('email')}</label><input class="field" name="email" type="email" autocomplete="email" required></div><div class="field-group"><label class="label">${t('password')}</label><input class="field" name="password" type="password" autocomplete="current-password" required></div><button class="btn full" type="submit">${t('signIn')}</button></form>`}
-      <div class="form-error">${escapeHTML(state.authError)}</div></div></section>`;
+  function renderHome(){
+    const installAction=state.installPrompt || /iphone|ipad|ipod/i.test(navigator.userAgent)
+      ? `<div class="entry-footer"><span class="entry-hint">VUKA works on mobile and desktop.</span><button class="btn secondary small" type="button" data-action="install">${t('installVuka')}</button></div>` : '';
+    return `<section class="home-shell">
+      <div class="home-intro"><div class="home-kicker">NAIROBI · KENYA</div><h1 class="home-title">${t('homeTitle')}</h1><p class="home-description">${t('homeDescription')}</p></div>
+      <div class="role-grid">
+        <button type="button" class="role-card primary" data-action="enter-role" data-role="passenger"><span class="role-index">01 / RIDE</span><span class="role-card-title">${t('choosePassenger')}</span><span class="role-card-description">${t('passengerDesc')}</span><span class="role-card-action">${t('continueNoAccount')} →</span></button>
+        <button type="button" class="role-card" data-action="enter-role" data-role="driver"><span class="role-index">02 / EARN</span><span class="role-card-title">${t('chooseDriver')}</span><span class="role-card-description">${t('driverDesc')}</span><span class="role-card-action">${t('quickAccess')} →</span></button>
+        <button type="button" class="role-card" data-action="enter-role" data-role="chairman"><span class="role-index">03 / LEAD</span><span class="role-card-title">${t('chooseChairman')}</span><span class="role-card-description">${t('chairmanDesc')}</span><span class="role-card-action">${t('quickAccess')} →</span></button>
+      </div>
+      <p class="guest-note">${t('passengerGuest')}</p>${installAction}
+    </section>`;
+  }
+
+  function renderRoleEntry(){
+    const role=state.entryRole;
+    if(role==='driver'){
+      return `<section class="entry-shell"><button class="entry-back" type="button" data-action="back-home">← ${t('backToRoles')}</button><div class="entry-card"><div class="home-kicker">VUKA DRIVER</div><h1 class="entry-title">${t('chooseDriver')}</h1><p class="entry-description">${t('driverDesc')} ${t('noPasswordNeeded')}</p>
+        <form data-form="quick-driver"><div class="field-group"><label class="label">${t('fullName')}</label><input class="field" name="full_name" autocomplete="name" required minlength="2" maxlength="100"></div><div class="field-group"><label class="label">${t('phoneOrDriverId')}</label><input class="field" name="phone_or_driver_id" autocomplete="tel" required maxlength="40" placeholder="+254 7XX XXX XXX"></div><div class="field-group"><label class="label">${t('bikeNumberLabel')}</label><input class="field" name="bike_number" autocomplete="off" required maxlength="30" placeholder="KMFA 482X"></div><button class="btn full" type="submit">${t('openWorkspace')}</button></form>
+        <p class="entry-hint verification-note" style="margin-top:13px">${t('pendingAccessNote')}</p><div class="entry-divider">OR</div><button class="btn secondary full" type="button" data-action="demo-login" data-role="driver">${t('demoAccess')}</button><div class="form-error">${escapeHTML(state.authError)}</div></div></section>`;
+    }
+    return `<section class="entry-shell"><button class="entry-back" type="button" data-action="back-home">← ${t('backToRoles')}</button><div class="entry-card"><div class="home-kicker">VUKA STAGE LEADERSHIP</div><h1 class="entry-title">${t('chooseChairman')}</h1><p class="entry-description">${t('chairmanDesc')} ${t('noPasswordNeeded')}</p>
+      <form data-form="quick-chairman"><div class="field-group"><label class="label">${t('fullName')}</label><input class="field" name="full_name" autocomplete="name" required minlength="2" maxlength="100"></div><div class="field-group"><label class="label">${t('phoneOrDriverId')}</label><input class="field" name="phone_or_driver_id" autocomplete="tel" required maxlength="40" placeholder="+254 7XX XXX XXX"></div><div class="field-group"><label class="label">${t('stageNameLabel')}</label><input class="field" name="stage_name" value="Westlands Main Stage" required minlength="3" maxlength="100"></div><button class="btn full" type="submit">${t('openWorkspace')}</button></form>
+      <div class="entry-divider">OR</div><button class="btn secondary full" type="button" data-action="demo-login" data-role="chairman">${t('demoAccess')}</button><p class="entry-hint" style="margin-top:13px">${t('demoModeNote')}</p><div class="form-error">${escapeHTML(state.authError)}</div></div></section>`;
   }
 
   function renderDriverSetup(){
-    return `<div class="page-head"><div class="eyebrow">DRIVER ONBOARDING</div><h1 class="page-title">${t('driverSetup')}</h1><p class="page-desc">${t('driverSetupDesc')}</p></div><section class="card" style="max-width:600px"><form data-form="driver-register"><div class="field-group"><label class="label">${t('bikeNumber')}</label><input class="field" name="bike_number" placeholder="KMFA 482X" required maxlength="30"></div><div class="field-group"><label class="label">${t('inviteCode')}</label><input class="field" name="stage_invite_code" placeholder="STAGE-WST-2026" required maxlength="40"></div><button class="btn" type="submit">${t('driverSetup')}</button></form></section>`;
+    return `<section class="entry-shell"><div class="entry-card"><div class="home-kicker">DRIVER REGISTRATION</div><h1 class="entry-title">${t('driverSetup')}</h1><p class="entry-description">Add your bike details to finish setting up your VUKA workspace.</p><form data-form="driver-quick-register"><div class="field-group"><label class="label">${t('phoneOrDriverId')}</label><input class="field" name="phone_or_driver_id" maxlength="40" placeholder="VK-NBO-0842 (optional)"></div><div class="field-group"><label class="label">${t('bikeNumberLabel')}</label><input class="field" name="bike_number" required maxlength="30" value="" placeholder="KMFA 482X"></div><button class="btn full" type="submit">${t('openWorkspace')}</button></form><div class="form-error">${escapeHTML(state.cloudError||state.authError)}</div></div></section>`;
   }
-  function renderDriverPending(){
+
+    function renderDriverPending(){
     return `<div class="page-head"><div class="eyebrow">DRIVER VERIFICATION</div><h1 class="page-title">${t('waitingApproval')}</h1><p class="page-desc">${t('waitingDesc')}</p></div><section class="card" style="max-width:620px"><div class="driver-profile"><div class="avatar">${initials(state.driver.full_name)}</div><div style="flex:1"><div class="driver-name">${escapeHTML(state.driver.full_name)}</div><div class="driver-meta">${escapeHTML(state.driver.bike_number)} · ${escapeHTML(state.driver.stage_name)}</div></div><span class="pill amber">${t('pending')}</span></div><p class="helper">Driver ID: <strong>${escapeHTML(state.driver.driver_id)}</strong></p></section>`;
   }
   function renderChairmanSetup(){
-    return `<div class="page-head"><div class="eyebrow">STAGE MANAGEMENT</div><h1 class="page-title">${t('chairmanSetup')}</h1><p class="page-desc">${t('chairmanSetupDesc')}</p></div><section class="card" style="max-width:620px"><form data-form="create-stage"><div class="field-group"><label class="label">${t('stageName')}</label><input class="field" name="stage_name" value="Westlands Main Stage" required minlength="3" maxlength="100"></div><div class="field-group"><label class="label">${t('inviteCode')}</label><input class="field" name="invite_code" value="STAGE-WST-2026" required minlength="6" maxlength="40" pattern="[A-Za-z0-9-]+"></div><button class="btn" type="submit">${t('createStage')}</button></form></section>`;
+    return `<section class="entry-shell"><div class="entry-card"><div class="home-kicker">STAGE MANAGEMENT</div><h1 class="entry-title">${t('chairmanSetup')}</h1><p class="entry-description">Create your stage workspace. VUKA will generate a private invitation code.</p><form data-form="create-stage"><div class="field-group"><label class="label">${t('stageName')}</label><input class="field" name="stage_name" value="Westlands Main Stage" required minlength="3" maxlength="100"></div><button class="btn full" type="submit">${t('createStage')}</button></form></div></section>`;
   }
 
   function renderPassenger(){
@@ -371,7 +461,7 @@
     const options=Object.keys(AREAS).map(a=>`<option value="${escapeHTML(a)}" ${state.pickup===a?'selected':''}>${escapeHTML(a)}</option>`).join('');
     const destinations=Object.keys(AREAS).map(a=>`<option value="${escapeHTML(a)}" ${state.destination===a?'selected':''}>${escapeHTML(a)}</option>`).join('');
     const active=ride?.status==='in_progress';const complete=ride?.status==='completed';
-    return `<div class="page-head"><div class="eyebrow">PASSENGER · NAIROBI</div><h1 class="page-title">${t('fairFare')}</h1><p class="page-desc">${t('fareDesc')}</p></div>
+    return `<div class="page-head"><button class="passenger-back" type="button" data-action="back-home">← VUKA</button><div class="eyebrow">PASSENGER · NAIROBI</div><h1 class="page-title">${t('fairFare')}</h1><p class="page-desc">${t('fareDesc')}</p></div>
       <div class="grid two"><section class="card"><div class="card-head"><div><h2 class="card-title">${t('fairFare')}</h2><p class="card-subtitle">50 KES base + 35 KES/km · road factor 1.35</p></div><span class="pill navy">KES</span></div>
         <div class="field-grid"><div class="field-group"><label class="label">${t('pickup')}</label><select id="pickup" class="field">${options}</select></div><div class="field-group"><label class="label">${t('destination')}</label><select id="destination" class="field">${destinations}</select></div></div>
         <div class="swap-row"><button class="btn secondary small" data-action="swap">⇄ ${t('swap')}</button></div>
@@ -415,8 +505,9 @@
     const totals=todayTotals();const completed=state.rides.filter(r=>r.status==='completed'&&isToday(r.completed_at||r.created_at)).length;
     const lost=totals.revenue*.25;
     let qr='';try{qr=qrMarkup(state.driver.driver_id);}catch(err){qr=`<div class="notice">${escapeHTML(err.message)}</div>`;}
-    return `<div class="grid four" style="margin-bottom:15px"><div class="card"><div class="metric-label">${t('todayRevenue')}</div><div class="metric-value">${money(totals.revenue)}</div><div class="metric-note">${completed} completed rides</div></div><div class="card"><div class="metric-label">${t('vukaFee')}</div><div class="metric-value green">KES 0</div><div class="metric-note">100% of fare goes to driver</div></div><div class="card" style="border-color:#B9E7D4;background:#F2FCF7"><div class="metric-label">${t('savedFromFees')}</div><div class="metric-value green">${money(lost)}</div><div class="metric-note">25% comparison estimate</div></div><div class="card"><div class="metric-label">${t('totalExpenses')}</div><div class="metric-value red">${money(totals.expenses)}</div><div class="metric-note">Today</div></div></div>
-      <div class="grid two"><section class="card"><div class="card-head"><div><h2 class="card-title">${t('qrId')}</h2><p class="card-subtitle">Show this QR to a passenger for verification.</p></div><span class="pill green">${t('verified')}</span></div><div class="qr-layout"><div class="qr-box">${qr}</div><div><div class="driver-code">${escapeHTML(state.driver.driver_id)}</div><div class="driver-name">${escapeHTML(state.driver.full_name)}</div><div class="driver-meta">${escapeHTML(state.driver.bike_number)} · ${escapeHTML(state.driver.stage_name)}</div><div class="btn-row" style="margin-top:14px"><button class="btn secondary small" data-action="copy-driver-id">${t('copyId')}</button><button class="btn secondary small" data-action="show-id">${t('showId')}</button></div></div></div></section>
+    const verificationNotice=state.driver.verification_status==='active'?'':`<div class="notice warn verification-note">${t('pendingAccessNote')}</div>`;
+    return `${verificationNotice}<div class="grid four" style="margin-bottom:15px"><div class="card"><div class="metric-label">${t('todayRevenue')}</div><div class="metric-value">${money(totals.revenue)}</div><div class="metric-note">${completed} completed rides</div></div><div class="card"><div class="metric-label">${t('vukaFee')}</div><div class="metric-value green">KES 0</div><div class="metric-note">100% of fare goes to driver</div></div><div class="card" style="border-color:#B9E7D4;background:#F2FCF7"><div class="metric-label">${t('savedFromFees')}</div><div class="metric-value green">${money(lost)}</div><div class="metric-note">25% comparison estimate</div></div><div class="card"><div class="metric-label">${t('totalExpenses')}</div><div class="metric-value red">${money(totals.expenses)}</div><div class="metric-note">Today</div></div></div>
+      <div class="grid two"><section class="card"><div class="card-head"><div><h2 class="card-title">${t('qrId')}</h2><p class="card-subtitle">Show this QR to a passenger for verification.</p></div><span class="pill ${state.driver.verification_status==='active'?'green':'amber'}">${state.driver.verification_status==='active'?t('verified'):t('pending')}</span></div><div class="qr-layout"><div class="qr-box">${qr}</div><div><div class="driver-code">${escapeHTML(state.driver.driver_id)}</div><div class="driver-name">${escapeHTML(state.driver.full_name)}</div><div class="driver-meta">${escapeHTML(state.driver.bike_number)} · ${escapeHTML(state.driver.stage_name)}</div><div class="btn-row" style="margin-top:14px"><button class="btn secondary small" data-action="copy-driver-id">${t('copyId')}</button><button class="btn secondary small" data-action="show-id">${t('showId')}</button></div></div></div></section>
       <section class="card"><div class="card-head"><div><h2 class="card-title">${t('startRide')}</h2><p class="card-subtitle">Complete a ride to record revenue automatically.</p></div><span class="pill navy">100% DRIVER</span></div><form data-form="driver-ride"><div class="field-group"><label class="label">${t('fareAmount')}</label><input class="field" name="fare" id="driver-fare" type="number" min="1" step="1" inputmode="numeric" placeholder="200" required></div><div class="quick-amounts">${[100,150,200,300,500].map(v=>`<button type="button" class="btn secondary small" data-action="quick-fill" data-target="driver-fare" data-value="${v}">${v}</button>`).join('')}</div><div class="field-group"><label class="label">${t('paymentMethod')}</label><select class="field" name="payment_method"><option>Cash</option><option>M-Pesa</option></select></div><button class="btn green full" type="submit">${t('completeRecord')}</button></form></section></div>
       <section class="card" style="margin-top:15px"><div class="card-head"><div><h2 class="card-title">${t('incomeProof')}</h2><p class="card-subtitle">${t('basedOn')}</p></div><span class="pill navy">30 DAYS</span></div><button class="btn" data-action="income-proof">${t('generateProof')}</button></section>`;
   }
@@ -463,7 +554,7 @@
     }else if(m.type==='scanner'){
       title=t('scanDriver');body=`<div class="video" id="camera-frame"><video id="qr-video" playsinline muted></video><span id="camera-note">${t('scanHelp')}</span></div><p class="helper" id="scanner-message">${m.message?escapeHTML(m.message):t('scanHelp')}</p><form data-form="scanner-id"><div class="field-group"><label class="label">${t('enterDriverId')}</label><input class="field" name="driver_id" placeholder="VK-NBO-0842" required autocomplete="off"></div><button class="btn full" type="submit">${t('verifyPair')}</button></form><button class="btn secondary full" style="margin-top:9px" data-action="demo-scan">${t('demoScan')}</button>`;
     }else if(m.type==='id-card'){
-      const d=state.driver;title=t('showId');body=`<div class="id-card"><div class="id-top"><div style="display:flex;align-items:center;gap:9px"><img src="./logo.png" alt="VUKA"><strong>VUKA</strong></div><span class="pill green">${t('verified')}</span></div><div class="id-main"><div class="eyebrow">OFFICIAL DRIVER ID</div><div class="id-name">${escapeHTML(d.full_name)}</div><div class="id-no">${escapeHTML(d.driver_id)} · ${escapeHTML(d.bike_number)}</div><div class="id-grid"><div><div class="id-label">Stage</div><div class="id-value">${escapeHTML(d.stage_name)}</div></div><div><div class="id-label">Status</div><div class="id-value">${escapeHTML(d.verification_status.toUpperCase())}</div></div><div><div class="id-label">Incident-free rides</div><div class="id-value">${number(d.incident_free_rides)}</div></div><div><div class="id-label">Issued by</div><div class="id-value">VUKA Network</div></div></div></div></div><button class="btn full" style="margin-top:13px" data-action="print-card">Print / Save PDF</button>`;
+      const d=state.driver;title=t('showId');body=`<div class="id-card"><div class="id-top"><div style="display:flex;align-items:center;gap:9px"><img src="./logo.png" alt="VUKA"><strong>VUKA</strong></div><span class="pill ${d.verification_status==='active'?'green':'amber'}">${d.verification_status==='active'?t('verified'):t('pending')}</span></div><div class="id-main"><div class="eyebrow">OFFICIAL DRIVER ID</div><div class="id-name">${escapeHTML(d.full_name)}</div><div class="id-no">${escapeHTML(d.driver_id)} · ${escapeHTML(d.bike_number)}</div><div class="id-grid"><div><div class="id-label">Stage</div><div class="id-value">${escapeHTML(d.stage_name)}</div></div><div><div class="id-label">Status</div><div class="id-value">${escapeHTML(d.verification_status.toUpperCase())}</div></div><div><div class="id-label">Incident-free rides</div><div class="id-value">${number(d.incident_free_rides)}</div></div><div><div class="id-label">Issued by</div><div class="id-value">VUKA Network</div></div></div></div></div><button class="btn full" style="margin-top:13px" data-action="print-card">Print / Save PDF</button>`;
     }else if(m.type==='income-proof'){
       const p=monthProjection();title=t('incomeCertificate');body=`<div class="id-card"><div class="id-top"><div style="display:flex;align-items:center;gap:9px"><img src="./logo.png" alt="VUKA"><strong>VUKA</strong></div><span class="pill green">CLOUD RECORD</span></div><div class="id-main"><h2 style="text-align:center;color:var(--navy);font-size:20px;margin:8px 0 4px">${t('incomeCertificate')}</h2><p class="helper" style="text-align:center">${escapeHTML(state.driver.full_name)} · ${escapeHTML(state.driver.driver_id)} · ${escapeHTML(state.driver.bike_number)}</p><div class="grid two" style="margin-top:18px"><div class="notice"><div class="label">${t('estimatedMonthly')}</div><strong>${money(p.revenue)}</strong></div><div class="notice"><div class="label">${t('monthlyNet')}</div><strong class="${p.net>=0?'positive':'negative'}">${money(p.net)}</strong></div><div class="notice"><div class="label">${t('stability')}</div><strong>${p.stability.toFixed(0)}%</strong></div><div class="notice"><div class="label">Active days</div><strong>${p.activeDays} / 30</strong></div></div><div class="helper" style="margin-top:14px">${t('basedOn')}</div></div></div><button class="btn full" style="margin-top:12px" data-action="print-proof">Print / Save PDF</button>`;
     }
@@ -475,6 +566,7 @@
     const normalized=String(driverId||'').trim().toUpperCase().replace(/^VUKA[:|\s]+/,'');
     if(!/^VK-[A-Z]{3}-[0-9]{4}$/.test(normalized)){toast('Invalid VUKA Driver ID.');return;}
     try{
+      await ensurePassengerSession();
       const d=await selectOne('vuka_public_driver_registry',{select:'driver_id,full_name,bike_number,stage_name,incident_free_rides,verification_status',driver_id:`eq.${normalized}`,verification_status:'eq.active'});
       if(!d){toast(t('notVerified'));return;}
       const fare=fareEstimate();
@@ -527,13 +619,18 @@
     const kind=form.dataset.form;const data=Object.fromEntries(new FormData(form).entries());
     const submit=$('button[type="submit"]',form);if(submit){submit.disabled=true;submit.dataset.oldText=submit.textContent;submit.textContent='Saving…';}
     try{
-      if(kind==='signup')await authSignUp(form);
-      else if(kind==='signin')await authSignIn(form);
-      else if(kind==='driver-register'){
-        await rpc('vuka_register_driver',{p_bike_number:data.bike_number,p_stage_invite_code:data.stage_invite_code});
+      if(kind==='quick-driver'){
+        await startAnonymousSession('driver',data);
+        toast(t('driverRegistered'));
+      }else if(kind==='quick-chairman'){
+        await startAnonymousSession('chairman',data);
+      }else if(kind==='driver-quick-register'){
+        const driverId=/^VK-[A-Z]{3}-[0-9]{4}$/i.test(String(data.phone_or_driver_id||''))?String(data.phone_or_driver_id).toUpperCase():null;
+        await rpc('vuka_quick_register_driver',{p_bike_number:data.bike_number,p_is_demo:false,p_driver_id:driverId});
         await refreshCloud();toast(t('driverRegistered'));
       }else if(kind==='create-stage'){
-        await rpc('vuka_create_stage',{p_stage_name:data.stage_name,p_invite_code:data.invite_code});
+        const inviteCode=newInviteCode();
+        await rpc('vuka_create_stage_quick',{p_stage_name:data.stage_name,p_invite_code:inviteCode,p_seed_demo:false});
         await refreshCloud();toast(t('stageCreated'));
       }else if(kind==='add-member'){
         await rpc('vuka_add_stage_member',{p_full_name:data.full_name,p_bike_number:data.bike_number});
@@ -565,8 +662,17 @@
     const button=event.target.closest('[data-action]');if(!button)return;
     const action=button.dataset.action;
     try{
-      if(action==='auth-mode'){state.authMode=button.dataset.value;state.authError='';render();}
-      else if(action==='retry-cloud'){await ensureFreshSession();await afterLogin();}
+      if(action==='enter-role'){
+        const role=button.dataset.role;
+        if(role==='passenger'){
+          state.screen='passenger';state.entryRole=null;state.guest=true;state.mode='passenger';state.passengerRide=null;state.passengerDriver=null;render();
+        }else{state.screen='role-entry';state.entryRole=role;state.authError='';render();}
+      }else if(action==='back-home')await signOut();
+      else if(action==='demo-login'){
+        const role=button.dataset.role;
+        if(role==='driver')await startAnonymousSession('driver',{full_name:'David Kamau',phone_or_driver_id:'+254700000001',bike_number:'KMFA 482X'},{demo:true});
+        else if(role==='chairman')await startAnonymousSession('chairman',{full_name:'Grace Wanjiku',phone_or_driver_id:'+254700000002',stage_name:'Westlands Main Stage · DEMO'},{demo:true});
+      }else if(action==='retry-cloud'){await ensureFreshSession();await afterLogin();}
       else if(action==='logout')await signOut();
       else if(action==='mode'){state.mode=button.dataset.mode;render();}
       else if(action==='driver-tab'){state.driverTab=button.dataset.value;render();}
@@ -594,8 +700,11 @@
       }else if(action==='print-card'||action==='print-proof')window.print();
       else if(action==='language'){
         const nextLocale=state.locale==='en'?'sw':'en';
-        await rpc('vuka_update_settings',{p_language:nextLocale,p_eco_mode:state.eco});
-        state.locale=nextLocale;state.profile.language=nextLocale;render();
+        if(state.session?.user?.id && state.profile){
+          await rpc('vuka_update_settings',{p_language:nextLocale,p_eco_mode:state.eco});
+          state.profile.language=nextLocale;
+        }
+        state.locale=nextLocale;render();
       }else if(action==='install')await installApp();
     }catch(error){toast(error.message||'Action failed.');}
   }
@@ -606,30 +715,36 @@
     if(event.target.id==='eco-toggle'){
       const requested=event.target.checked;
       try{
-        await rpc('vuka_update_settings',{p_language:state.locale,p_eco_mode:requested});
-        state.eco=requested;state.profile.eco_mode=requested;render();
+        if(state.session?.user?.id && state.profile){
+          await rpc('vuka_update_settings',{p_language:state.locale,p_eco_mode:requested});
+          state.profile.eco_mode=requested;
+        }
+        state.eco=requested;render();
       }catch(error){event.target.checked=state.eco;toast(error.message||'Could not save Eco Mode.');}
     }
   });
 
   async function installApp(){
-    if(state.installPrompt){const prompt=state.installPrompt;state.installPrompt=null;await prompt.prompt();await prompt.userChoice;$('#install-app').hidden=true;return;}
+    if(state.installPrompt){const prompt=state.installPrompt;state.installPrompt=null;await prompt.prompt();await prompt.userChoice;if(state.screen==='home')render();return;}
     if(/iphone|ipad|ipod/i.test(navigator.userAgent)){alert(t('iosInstall'));return;}
     toast('Use your browser menu and choose Install app.');
   }
-  window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();state.installPrompt=event;$('#install-app').hidden=false;});
-  window.addEventListener('appinstalled',()=>{$('#install-app').hidden=true;toast('VUKA installed.');});
-  if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)$('#install-app').hidden=true;
-  else if(/iphone|ipad|ipod/i.test(navigator.userAgent))$('#install-app').hidden=false;
+  window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();state.installPrompt=event;if(state.screen==='home')render();});
+  window.addEventListener('appinstalled',()=>{state.installPrompt=null;if(state.screen==='home')render();toast('VUKA installed.');});
+  
 
   async function boot(){
     setConnection(navigator.onLine);
     const restored=readSession();
     if(restored){
       writeSession(restored);
+      state.guest=!!restored.user?.is_anonymous && restored.user?.user_metadata?.role==='passenger';
       try{await ensureFreshSession();await afterLogin();}
-      catch(error){state.loading=false;state.cloudError=error.message||'Could not connect to VUKA Cloud.';render();}
-    }else render();
+      catch(error){writeSession(null);state.session=null;state.user=null;state.profile=null;state.guest=false;state.screen='home';state.cloudError='';render();}
+    }else{
+      state.screen='home';
+      render();
+    }
     if('serviceWorker' in navigator && window.isSecureContext){
       window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(error=>console.error('VUKA Service Worker registration:',error)),{once:true});
     }

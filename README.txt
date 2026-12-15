@@ -86,3 +86,13 @@ PAYMENTS
 --------
 No M-Pesa API or payment gateway is connected. The app records the payment
 method the passenger/driver confirms (Cash or M-Pesa direct payment).
+
+
+Ver.1.0.1 role separation update:
+- Passenger bottom navigation contains Ride and Safety & Trips only.
+- Driver bottom navigation contains Operations, Ledger, and ID & Proof only.
+- Chairman has a dedicated Stage navigation item.
+- Open ?mode=driver or ?mode=chairman to launch that workspace directly. The preferred workspace is remembered.
+- Tap the VUKA logo five times or long-press it to open the workspace switcher.
+- Offline development badge/toasts removed from passenger map; sample ledger notes use realistic descriptions.
+- Only the preferred workspace label is stored in localStorage; operational records remain in Supabase / existing auth storage.

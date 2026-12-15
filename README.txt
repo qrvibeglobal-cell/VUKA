@@ -1,83 +1,88 @@
-VUKA PASSENGER EXPERIENCE — NAIROBI SEARCH & SAFETY
-===================================================
+VUKA VER.1.0 FINAL — DEPLOYMENT GUIDE
+=====================================
 
 PACKAGE CONTENTS
-- index.html: deployable complete VUKA app (inline CSS and JavaScript)
-- VUKA_PASSENGER_EXPERIENCE.html: same complete source
-- VUKA_PASSENGER_MAP.html: compatibility copy of the complete source
-- PASSENGER_EXPERIENCE_MIGRATION.sql: adds emergency WhatsApp and route coordinates
-- SUPABASE_SETUP.sql: original database setup
-- ENTRY_FLOW_MIGRATION.sql: passwordless role-first entry migration
-- manifest.webmanifest, sw.js, logo.png, icons/: PWA shell assets
+----------------
+index.html                         Main application entry point
+VUKA_V1_FINAL.html                 Same full, standalone application source
+manifest.webmanifest               PWA install metadata
+sw.js                              Versioned app-shell service worker (v1.0 final)
+logo.png and icons/                 Brand and app icons
+SUPABASE_SETUP.sql                 Initial database schema (run only on a new project)
+ENTRY_FLOW_MIGRATION.sql           Passwordless/anonymous entry migration
+PASSENGER_EXPERIENCE_MIGRATION.sql Passenger safety contact and trip coordinates
+VUKA_V1_FINAL_MIGRATION.sql        Version 1.0 driver demo and seven-day ledger migration
 
-PASSENGER EXPERIENCE
-- Preserves the full-screen Leaflet map, white bottom sheet and fixed 4-tab navigation.
-- From / To are text search fields, not static selects.
-- Photon autocomplete searches around Nairobi (max 5 candidates, 380 ms debounce,
-  AbortController cancellation, Nairobi bounding filter).
-- Empty fields show six quick places: JKIA Airport, CBD, Westlands, Yaya Centre,
-  Sarit Centre, and University of Nairobi Main Campus.
-- Selecting a place positions the relevant pin and recalculates the fair-fare estimate.
-- Tapping within the Nairobi map area pins To, then Photon reverse lookup supplies a label;
-  if reverse lookup is unavailable, the coordinate label remains usable.
-- GPS sets From to the device location when it is in Kenya. Outside Kenya, denied,
-  unavailable, or timed-out GPS falls back to Westlands and displays
-  “Demo Location (Nairobi)”.
-- Scan Bike QR remains available before a destination is selected. After pairing,
-  the user can select a destination and the active action becomes Start ride.
-- Safety & Trips shows the count of completed rides rated Good, an estimated savings
-  figure, recent trips and an emergency family WhatsApp contact field.
-- Savings shown are a model estimate using 20% of recorded completed fares, not a
-  guaranteed or measured overcharge saving.
-
-FARE AND ROUTE LIMITATIONS
-- Fare is a VUKA estimate using the configured base fare, per-kilometre rate,
-  Haversine distance and 1.35 road factor. “Official Fair Fare” is the in-app VUKA
-  reference label; it is not a government-issued tariff.
-- The map route is a straight line between selected coordinates. It is not
-  road-snapped navigation, traffic-aware routing or an ETA guarantee.
-- The six moving bike markers are demonstration markers, not live GPS vehicles.
-
-MAP SERVICES
-- Leaflet 1.9.4 is loaded from jsDelivr CDN.
-- CARTO Positron tiles use the configured public browser key already embedded in HTML.
-- Photon is called at https://photon.komoot.io/api/ and /reverse. It is a public
-  geocoding service; requests are debounced and limited to five results. It may
-  throttle high-volume traffic and does not provide a guaranteed production SLA.
-- OpenStreetMap and CARTO attribution remains visible on the map.
-- No Google Maps API or paid mapping service is used.
-
-SUPABASE AND OFFLINE BEHAVIOUR
-- Supabase remains the cloud source of truth for account profile, ride history,
-  emergency contact, driver business ledger, savings, and stage roster.
-- This release adds profile.emergency_whatsapp and route coordinate columns to rides.
-- If the Supabase connection fails, app interactions can continue as a temporary
-  in-memory demo for the current open page. That offline data is not persistent,
-  not synced later, and disappears when the page is closed.
-- No business data is written to localStorage or sessionStorage. IndexedDB is used
-  only for the Supabase authentication session tokens.
-- Service Worker caches only the app shell, not user records, routes, phone numbers,
-  business ledger entries or Supabase responses.
-- Cash and direct M-Pesa confirmation remain manual records; no payment API is used.
-
-DATABASE MIGRATION ORDER
-For an existing VUKA project that already ran both base migrations, run only:
-1. PASSENGER_EXPERIENCE_MIGRATION.sql
-
-The expected prior migrations are:
-1. SUPABASE_SETUP.sql
-2. ENTRY_FLOW_MIGRATION.sql
-3. PASSENGER_EXPERIENCE_MIGRATION.sql (this release)
-
-DEPLOY
+DEPLOY TO VERCEL
+----------------
 1. Extract this ZIP.
-2. Upload every file and folder inside vuka-passenger-map-pwa to the root of the
-   GitHub repository used by Vercel.
-3. Confirm index.html, manifest.webmanifest, sw.js, logo.png, icons/ exist at root.
-4. Run the SQL migration above in Supabase SQL Editor.
-5. Redeploy on Vercel over HTTPS.
-6. Reload/reopen the installed PWA so Service Worker cache v9 takes over.
+2. Upload ALL extracted files and folders to the ROOT of the VUKA GitHub repository.
+   Do not upload only the ZIP file. Keep index.html at the repository root.
+3. Let Vercel deploy the updated repository.
+4. Open the HTTPS deployment URL on a phone.
+5. For an installed PWA, close/reopen it after deployment. The service worker cache
+   is versioned as vuka-ver-1-0-final and should replace earlier app-shell versions.
 
-No real production Photon or Supabase request was performed in this build environment.
-Static JavaScript syntax and package integrity checks were run; real service connectivity
-must be checked after deployment.
+SUPABASE SQL ORDER
+------------------
+If this is a brand-new Supabase project, run the SQL files in this order:
+  1. SUPABASE_SETUP.sql
+  2. ENTRY_FLOW_MIGRATION.sql
+  3. PASSENGER_EXPERIENCE_MIGRATION.sql
+  4. VUKA_V1_FINAL_MIGRATION.sql
+
+If the first three SQL files were already run for the existing VUKA project,
+run ONLY VUKA_V1_FINAL_MIGRATION.sql.
+
+Supabase Authentication must have Anonymous Sign-Ins enabled for the app's
+passwordless demo and passenger guest sessions. The browser uses the project's
+public/publishable key; table access is controlled by RLS and RPC permissions.
+Do not place a Supabase service_role key in the HTML.
+
+VUKA VER.1.0 FEATURES
+--------------------
+- First launch opens the Passenger full-screen map directly.
+- Fixed bottom workspace tabs: Ride / Driver / Chairman.
+- Last active workspace is remembered with IndexedDB; there is no localStorage
+  or sessionStorage usage. IndexedDB stores only Supabase Auth sessions and the
+  last active workspace preference, not business/ride/ledger records.
+- Driver tabs: Operations / Ledger / ID & Proof.
+- Demo driver uses Westlands Sarit Stage and a green VERIFIED badge.
+- Six preceding days plus today are seeded in the demo ledger: daily revenue
+  KES 1,800–2,600 and expenses KES 1,100–1,500.
+- Reset Demo removes the demo workspace's demo rides/ledger entries and reseeds
+  the sample data. It is intended only for profiles flagged is_demo = true.
+- Passenger camera QR scanner uses html5-qrcode from jsDelivr CDN.
+- Camera access requires HTTPS (or localhost during development) and permission.
+- Manual Driver ID and Demo Scan remain available when the camera library or
+  camera permission is unavailable.
+- A4 QR sticker printing produces six stickers per A4 portrait sheet. Driver
+  prints six copies of their QR; Chairman prints up to six stage member QR labels.
+  Choose Print / Save PDF in the browser print dialog to save as PDF.
+
+DEMO AND VERIFICATION NOTE
+--------------------------
+The demo driver profile is sample data for testing the product flow. Its green
+VERIFIED badge is a DEMO state, not a real-world identity, licence, insurance,
+police or regulatory verification. Real drivers registering through the normal
+path remain PENDING until a stage administrator verifies them.
+
+OFFLINE BEHAVIOUR
+-----------------
+The Service Worker caches only the static app shell. It does not cache operational
+records. If the database cannot be reached, the app offers a temporary in-memory
+fallback for basic demo actions. Those offline fallback records disappear when
+the page is closed and are NOT synced later. A displayed offline demo must not
+be represented as a live, cloud-verified driver.
+
+THIRD-PARTY SERVICES
+--------------------
+Leaflet and html5-qrcode are loaded from jsDelivr CDN. CartoDB Positron map tiles
+are requested with the configured CARTO public key. Photon is used for place
+search/reverse-geocoding. These network services are not included in offline
+cache. Respect each provider's usage limits and terms.
+
+PAYMENTS
+--------
+No M-Pesa API or payment gateway is connected. The app records the payment
+method the passenger/driver confirms (Cash or M-Pesa direct payment).

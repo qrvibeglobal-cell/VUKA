@@ -1,7 +1,7 @@
-/* VUKA app-shell only. Operational data is never cached by this service worker.
-   External Leaflet/CARTO resources are not cached; CARTO tile caching is left to
-   the provider/browser policy and is not retained in Cache Storage. */
-const CACHE_NAME = 'vuka-passenger-experience-v9';
+/* VUKA Ver.1.0 Final — app-shell cache only.
+   Operational records are never stored in Cache Storage or browser local storage.
+   Only the static app shell is cached for offline launch. */
+const CACHE_NAME = 'vuka-ver-1-0-final';
 const APP_SHELL = [
   './',
   './index.html',

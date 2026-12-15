@@ -53,6 +53,8 @@ VUKA VER.1.0 FEATURES
 - Reset Demo removes the demo workspace's demo rides/ledger entries and reseeds
   the sample data. It is intended only for profiles flagged is_demo = true.
 - Passenger camera QR scanner uses html5-qrcode from jsDelivr CDN.
+- Ride keeps Scan Bike QR as its always-available primary action; ride lifecycle actions remain in the secondary action row.
+- Safety & Trips uses extra top/bottom spacing so the savings explanation remains fully visible above the map boundary.
 - Camera access requires HTTPS (or localhost during development) and permission.
 - Manual Driver ID and Demo Scan remain available when the camera library or
   camera permission is unavailable.
@@ -96,3 +98,11 @@ Ver.1.0.1 role separation update:
 - Tap the VUKA logo five times or long-press it to open the workspace switcher.
 - Offline development badge/toasts removed from passenger map; sample ledger notes use realistic descriptions.
 - Only the preferred workspace label is stored in localStorage; operational records remain in Supabase / existing auth storage.
+
+
+VUKA Ver.1.0.3 — Safety & Ride polish
+- Driver pairing badge displays VERIFIED.
+- Safety & Trips shows the verified rider line and has increased top/bottom sheet spacing to prevent clipping.
+- Ride primary action is always labelled Scan Bike QR and opens the camera scanner without requiring a destination.
+- No duplicate Safety & Trips text link appears below the Ride primary action; the passenger bottom navigation remains the entry point.
+- Updated the offline verification toast wording without suggesting offline verification is complete.

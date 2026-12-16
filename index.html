@@ -1588,7 +1588,7 @@ input,select,textarea{font-size:16px!important;}
     const statusLine=ride
       ? `<div class="sheet-status-line">${complete?t('tripComplete'):t('riding')} · ${escapeHTML(ride.pickup_name||'Current location')}${isSmartMeterRide(ride)?' · Smart meter':` → ${escapeHTML(ride.destination_name||'')}`} · ${money(ride.fare_kes)}</div>`
       : driver?`<div class="sheet-status-line">Driver paired · ${hasDestination?'Your selected route is ready.':'Scan completed. A street ride starts automatically with the smart meter.'}</div>`:'';
-    return `<div class="sheet-handle" aria-hidden="true"></div>
+    return `<div class="sheet-handle" role="button" tabindex="0" aria-label="Swipe down to show more map" aria-expanded="true"><span class="sheet-handle-bar"></span><span class="sheet-handle-label">SWIPE DOWN FOR MORE MAP</span></div>
       <div class="sheet-route-row" aria-label="Trip route">
         <div class="sheet-route-track" aria-hidden="true"><span class="sheet-route-origin"></span><span class="sheet-route-destination"></span></div>
         <div class="sheet-route-fields">
@@ -1621,7 +1621,7 @@ input,select,textarea{font-size:16px!important;}
     const history=(state.rides||[]).slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,8).map(item=>`<div class="safety-trip-row"><div class="safety-trip-main"><strong>${escapeHTML(item.pickup_name||'Ride')} → ${escapeHTML(item.destination_name||'')}</strong><span>${dateTime(item.created_at)} · ${money(item.fare_kes)} · ${escapeHTML(item.status||'')}</span></div><span class="pill ${item.status==='completed'?'green':'navy'}">${escapeHTML(item.status||'')}</span></div>`).join('');
     const contact=state.profile?.emergency_whatsapp||state.emergencyContact||'';
     const driver=state.passengerDriver;
-    return `<div class="sheet-handle" aria-hidden="true"></div>
+    return `<div class="sheet-handle" role="button" tabindex="0" aria-label="Swipe down to show more map" aria-expanded="true"><span class="sheet-handle-bar"></span><span class="sheet-handle-label">SWIPE DOWN FOR MORE MAP</span></div>
       <div class="safety-panel-head"><div><h2 class="sheet-view-title">Safety & Trips</h2><p class="sheet-view-subtitle">Your ride record and trusted contact.</p><button type="button" class="sheet-text-action" data-action="passenger-tab" data-tab="ride">← Back to ride</button></div><span class="safety-shield">✓</span></div>
       <div class="passenger-stat-grid">
         <div class="passenger-stat"><span>${t('safeRides')}</span><strong>${stats.rides.toLocaleString('en-KE')}</strong></div>
@@ -1634,7 +1634,7 @@ input,select,textarea{font-size:16px!important;}
       <div class="passenger-trip-history">${history||`<div class="passenger-empty-history">${t('noTripsYet')}</div>`}</div>`;
   }
   function renderPassengerRolesPanel(){
-    return `<div class="sheet-handle" aria-hidden="true"></div><h2 class="sheet-view-title">${t('chooseWorkspace')}</h2><p class="sheet-view-subtitle">${state.localFallback?t('offlineSession'):'Open a separate VUKA workspace.'}</p>
+    return `<div class="sheet-handle" role="button" tabindex="0" aria-label="Swipe down to show more map" aria-expanded="true"><span class="sheet-handle-bar"></span><span class="sheet-handle-label">SWIPE DOWN FOR MORE MAP</span></div><h2 class="sheet-view-title">${t('chooseWorkspace')}</h2><p class="sheet-view-subtitle">${state.localFallback?t('offlineSession'):'Open a separate VUKA workspace.'}</p>
       <button class="workspace-choice" type="button" data-action="passenger-open-role" data-role="driver"><span><strong>${t('driverWorkspace')}</strong><span>Operations · Ledger · Savings · QR ID</span></span><b>→</b></button>
       <button class="workspace-choice" type="button" data-action="passenger-open-role" data-role="chairman"><span><strong>${t('leadWorkspace')}</strong><span>Stage roster · Verification · Invite code</span></span><b>→</b></button>`;
   }
@@ -1865,48 +1865,83 @@ input,select,textarea{font-size:16px!important;}
       @media screen{body{background:#F4F4F5;padding:10mm}.sheet{margin:0 auto;background:#fff;box-shadow:0 8px 40px #0001}.printbar{position:sticky;top:0;margin:0 auto 8mm;width:max-content;display:flex;gap:8px;background:#fff;padding:8px;border-radius:10px}.printbar button{border:0;border-radius:8px;background:#0A192F;color:white;padding:10px 18px;font-weight:800}.printbar button.secondary{background:#E4E4E7;color:#0A192F}}
       @media print{.printbar{display:none}.sheet{margin:0;box-shadow:none}}
     
-/* VUKA 1.0.8 — draggable map-first sheet and clearer QR viewfinder */
+/* VUKA 1.0.9 — map-first draggable sheet, touch-safe interactions, QR framing */
 .passenger-bottom-sheet{
   max-height:min(44svh,390px)!important;
-  transition:max-height .24s cubic-bezier(.2,.75,.25,1),padding .24s ease;
-  touch-action:pan-y;
+  overflow-x:hidden!important;
+  overflow-y:auto;
+  transition:max-height .24s cubic-bezier(.2,.75,.25,1),padding .24s ease,transform .18s ease;
+  will-change:max-height;
 }
 .passenger-bottom-sheet .sheet-handle{
-  height:5px;width:42px;background:#A1A1AA;border-radius:99px;
-  margin:0 auto 12px;position:relative;cursor:grab;touch-action:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:5px;min-height:42px;height:42px;width:100%;margin:0 auto 7px;
+  padding:0;border:0;background:transparent;color:#A1A1AA;
+  cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;
+  -webkit-tap-highlight-color:transparent;position:relative;z-index:5;
 }
-.passenger-bottom-sheet .sheet-handle:after{
-  content:"";position:absolute;inset:-10px -28px;
-}
+.sheet-handle-bar{display:block;width:44px;height:5px;flex:none;border-radius:99px;background:#B8BAC2;margin-top:1px;}
+.sheet-handle-label{display:block;font-size:8px;line-height:11px;font-weight:750;letter-spacing:.11em;color:#A1A1AA;pointer-events:none;}
+.passenger-bottom-sheet.is-dragging{transition:none!important;overflow:hidden!important;user-select:none;-webkit-user-select:none;}
+.passenger-bottom-sheet.is-dragging .sheet-handle{cursor:grabbing;}
 .passenger-bottom-sheet.is-collapsed{
-  max-height:174px!important;overflow:hidden!important;
-  padding-bottom:calc(8px + env(safe-area-inset-bottom))!important;
+  max-height:136px!important;min-height:0!important;
+  overflow:hidden!important;
+  padding:7px 14px calc(7px + env(safe-area-inset-bottom))!important;
+  border-radius:18px 18px 0 0;
 }
+.passenger-bottom-sheet.is-collapsed.has-ride-action{max-height:172px!important;}
+.passenger-bottom-sheet.is-collapsed .sheet-handle{height:28px;min-height:28px;margin-bottom:2px;gap:0;}
+.passenger-bottom-sheet.is-collapsed .sheet-handle-label{display:none;}
+.passenger-bottom-sheet.is-collapsed .sheet-route-row{
+  min-height:37px!important;padding:0 5px!important;margin:0!important;
+  grid-template-columns:minmax(0,1fr)!important;background:transparent!important;gap:0!important;
+}
+.passenger-bottom-sheet.is-collapsed .sheet-route-track,
+.passenger-bottom-sheet.is-collapsed .sheet-route-fields>.sheet-route-field:last-child,
+.passenger-bottom-sheet.is-collapsed .sheet-route-divider,
+.passenger-bottom-sheet.is-collapsed .sheet-swap{display:none!important;}
+.passenger-bottom-sheet.is-collapsed .sheet-route-field:first-child{min-height:36px!important;}
+.passenger-bottom-sheet.is-collapsed .sheet-route-field:first-child label{min-width:48px;}
 .passenger-bottom-sheet.is-collapsed .quick-destination-block,
+.passenger-bottom-sheet.is-collapsed .destination-chips,
+.passenger-bottom-sheet.is-collapsed .destination-prompt,
 .passenger-bottom-sheet.is-collapsed .map-tap-hint,
-.passenger-bottom-sheet.is-collapsed .pickup-hint{display:none!important;}
-.passenger-bottom-sheet.is-collapsed .sheet-handle{margin-bottom:7px;}
-.passenger-bottom-sheet.is-collapsed .sheet-route-row{min-height:76px;}
-.passenger-bottom-sheet.is-dragging{transition:none!important;user-select:none;}
+.passenger-bottom-sheet.is-collapsed .pickup-hint,
+.passenger-bottom-sheet.is-collapsed .sheet-status-line{display:none!important;}
+.passenger-bottom-sheet.is-collapsed .sheet-fare-action{margin-top:3px!important;gap:0!important;grid-template-columns:minmax(0,1fr)!important;}
+.passenger-bottom-sheet.is-collapsed .sheet-fare-copy{display:none!important;}
+.passenger-bottom-sheet.is-collapsed .sheet-primary-button{height:43px!important;min-height:43px!important;border-radius:11px!important;}
+.passenger-bottom-sheet.is-collapsed .sheet-meter-live{padding:0!important;margin:0!important;display:flex!important;align-items:center!important;}
+.passenger-bottom-sheet.is-collapsed .sheet-meter-primary{display:flex!important;align-items:center;justify-content:space-between;width:100%;}
+.passenger-bottom-sheet.is-collapsed .sheet-meter-stats,
+.passenger-bottom-sheet.is-collapsed .sheet-meter-gps,
+.passenger-bottom-sheet.is-collapsed .sheet-meter-rate{display:none!important;}
+.passenger-bottom-sheet.is-collapsed .sheet-secondary-row{display:flex!important;margin-top:4px!important;}
+.passenger-bottom-sheet.is-collapsed:not(.has-ride-action) .sheet-secondary-row{display:none!important;}
+.passenger-bottom-sheet.is-collapsed .sheet-secondary-row [data-action="share-trip"]{display:none!important;}
 @media(max-width:420px){
- .passenger-bottom-sheet{max-height:min(43svh,370px)!important;}
- .passenger-bottom-sheet.is-collapsed{max-height:166px!important;}
+  .passenger-bottom-sheet{max-height:min(44svh,390px)!important;}
+  .passenger-bottom-sheet.is-collapsed{max-height:132px!important;}
+  .passenger-bottom-sheet.is-collapsed.has-ride-action{max-height:168px!important;}
+  .passenger-bottom-sheet.is-collapsed .sheet-primary-button{font-size:12px!important;}
 }
+/* QR camera: preserve the full camera frame and center the guide on the actual reader. */
 .qr-camera-shell{position:relative;background:#070B12;border-radius:18px;padding:8px;overflow:hidden;}
-#qr-reader{min-height:280px!important;aspect-ratio:1/1;max-height: min(68vw,360px);background:#070B12!important;border-radius:13px!important;overflow:hidden;position:relative;}
-#qr-reader video{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;border-radius:13px!important;}
-#qr-reader__scan_region{min-height:260px!important;}
-#qr-reader__scan_region video{object-fit:cover!important;}
+#qr-reader{width:100%!important;min-height:260px!important;aspect-ratio:1/1;max-height:min(78vw,390px);background:#070B12!important;border:0!important;border-radius:13px!important;overflow:hidden;position:relative;}
+#qr-reader video{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;background:#070B12!important;border-radius:13px!important;}
+#qr-reader__scan_region{min-height:240px!important;position:relative!important;}
+#qr-reader__scan_region video{object-fit:contain!important;}
 #qr-reader__dashboard{padding:10px 6px 4px!important;background:#070B12!important;color:#fff!important;}
 #qr-reader__dashboard_section_csr span{color:#fff!important;}
-.qr-camera-shell:after{
- content:"";position:absolute;z-index:5;pointer-events:none;
- width:min(62vw,230px);height:min(62vw,230px);max-height:230px;
- left:50%;top:calc(8px + min(34vw,180px));transform:translate(-50%,-50%);
- border:2px solid rgba(255,255,255,.9);border-radius:22px;
- box-shadow:0 0 0 999px rgba(0,0,0,.20),0 0 22px rgba(255,255,255,.12);
+#qr-reader::after{
+  content:"";position:absolute;z-index:6;pointer-events:none;
+  width:min(66vw,238px);aspect-ratio:1/1;height:auto;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  border:2px solid rgba(255,255,255,.95);border-radius:22px;
+  box-shadow:0 0 0 999px rgba(0,0,0,.22),0 0 24px rgba(255,255,255,.12);
 }
-.qr-camera-note{text-align:center;font-size:12px;font-weight:650;color:#475569;margin:10px 0 8px;}
+.qr-camera-note{text-align:center;font-size:12px;font-weight:700;color:#475569;margin:10px 0 8px;}
 </style></head><body><div class="printbar"><button onclick="window.print()">Print / Save PDF</button><button class="secondary" onclick="window.close()">Close</button></div><main class="sheet">${cards}</main><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),450));<\/script></body></html>`;
     win.document.open();win.document.write(html);win.document.close();
   }
@@ -2472,7 +2507,7 @@ input,select,textarea{font-size:16px!important;}
       }
     }
     if('serviceWorker' in navigator && window.isSecureContext){
-      window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(error=>console.error('VUKA Service Worker registration:',error)),{once:true});
+      window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(registration=>registration.update().catch(()=>{})).catch(error=>console.error('VUKA Service Worker registration:',error)),{once:true});
     }
   }
 
@@ -2487,30 +2522,107 @@ input,select,textarea{font-size:16px!important;}
 
 <script>
 (()=> {
-  const getSheet=()=>document.getElementById('passenger-bottom-sheet');
-  let startY=0,lastY=0,dragging=false;
-  document.addEventListener('pointerdown',e=>{
-    const handle=e.target.closest('#passenger-bottom-sheet .sheet-handle');
-    if(!handle)return;
-    const sheet=getSheet(); if(!sheet)return;
-    startY=e.clientY;lastY=startY;dragging=true;
-    sheet.classList.add('is-dragging');
-    try{handle.setPointerCapture(e.pointerId);}catch(_){}
-  },{passive:true});
-  document.addEventListener('pointermove',e=>{
-    if(!dragging)return;
-    lastY=e.clientY;
-  },{passive:true});
-  const finish=()=>{
-    if(!dragging)return;dragging=false;
-    const sheet=getSheet();if(!sheet)return;
-    sheet.classList.remove('is-dragging');
-    const delta=lastY-startY;
-    if(delta>28)sheet.classList.add('is-collapsed');
-    else if(delta< -28)sheet.classList.remove('is-collapsed');
+  const SELECTOR = '#passenger-bottom-sheet';
+  let drag = null;
+  let ignoreClickUntil = 0;
+  const getSheet = () => document.querySelector(SELECTOR);
+  const isElement = value => value && value.nodeType === 1;
+  const findHandle = target => isElement(target) ? target.closest(SELECTOR + ' .sheet-handle') : null;
+  const syncState = (sheet, collapsed) => {
+    const hasRideAction = !!sheet.querySelector('[data-action="complete-passenger"], [data-action="new-passenger-trip"]');
+    sheet.classList.toggle('has-ride-action', hasRideAction);
+    sheet.classList.toggle('is-collapsed', collapsed);
+    const handle = sheet.querySelector('.sheet-handle');
+    if (handle) {
+      handle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      handle.setAttribute('aria-label', collapsed ? 'Swipe up to expand ride details' : 'Swipe down to show more map');
+    }
   };
-  document.addEventListener('pointerup',finish,{passive:true});
-  document.addEventListener('pointercancel',finish,{passive:true});
+  const begin = (sheet, y, kind, id) => {
+    if (!sheet) return;
+    const handle = sheet.querySelector('.sheet-handle');
+    if (!handle) return;
+    drag = { sheet, startY:y, lastY:y, kind, id, moved:false };
+    sheet.classList.add('is-dragging');
+    sheet.style.transform = 'translate3d(0,0,0)';
+  };
+  const move = (y, event) => {
+    if (!drag) return;
+    const delta = y - drag.startY;
+    drag.lastY = y;
+    if (Math.abs(delta) > 3) drag.moved = true;
+    const limited = Math.max(-70, Math.min(240, delta));
+    drag.sheet.style.transform = `translate3d(0,${limited}px,0)`;
+    if (event && event.cancelable && drag.moved) event.preventDefault();
+  };
+  const finish = () => {
+    if (!drag) return;
+    const current = drag;
+    const delta = current.lastY - current.startY;
+    const sheet = current.sheet;
+    const wasCollapsed = sheet.classList.contains('is-collapsed');
+    sheet.classList.remove('is-dragging');
+    sheet.style.transform = '';
+    if (delta > 42) syncState(sheet, true);
+    else if (delta < -42) syncState(sheet, false);
+    else syncState(sheet, wasCollapsed);
+    if (current.moved) ignoreClickUntil = Date.now() + 450;
+    drag = null;
+  };
+
+  // iPhone / iPad: native touch events are used directly; no pointer capture dependency.
+  document.addEventListener('touchstart', event => {
+    const handle = findHandle(event.target);
+    if (!handle) return;
+    const sheet = getSheet();
+    const touch = event.changedTouches && event.changedTouches[0];
+    if (!touch) return;
+    begin(sheet, touch.clientY, 'touch', touch.identifier);
+  }, {capture:true, passive:true});
+  document.addEventListener('touchmove', event => {
+    if (!drag || drag.kind !== 'touch') return;
+    const touch = Array.from(event.changedTouches || []).find(item => item.identifier === drag.id);
+    if (touch) move(touch.clientY, event);
+  }, {capture:true, passive:false});
+  document.addEventListener('touchend', event => {
+    if (!drag || drag.kind !== 'touch') return;
+    const ended = Array.from(event.changedTouches || []).some(item => item.identifier === drag.id);
+    if (ended) finish();
+  }, {capture:true, passive:true});
+  document.addEventListener('touchcancel', () => { if (drag && drag.kind === 'touch') finish(); }, {capture:true, passive:true});
+
+  // Desktop / mouse fallback.
+  document.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') return;
+    const handle = findHandle(event.target);
+    if (!handle) return;
+    begin(getSheet(), event.clientY, 'pointer', event.pointerId);
+    try { handle.setPointerCapture(event.pointerId); } catch (_) {}
+  }, {capture:true, passive:true});
+  document.addEventListener('pointermove', event => {
+    if (!drag || drag.kind !== 'pointer' || event.pointerId !== drag.id) return;
+    move(event.clientY, event);
+  }, {capture:true, passive:true});
+  document.addEventListener('pointerup', event => {
+    if (drag && drag.kind === 'pointer' && event.pointerId === drag.id) finish();
+  }, {capture:true, passive:true});
+  document.addEventListener('pointercancel', () => { if (drag && drag.kind === 'pointer') finish(); }, {capture:true, passive:true});
+
+  // Keyboard accessibility and visible handle tap fallback.
+  document.addEventListener('click', event => {
+    const handle = findHandle(event.target);
+    if (!handle) return;
+    if (Date.now() < ignoreClickUntil) { event.preventDefault(); event.stopImmediatePropagation(); return; }
+    const sheet = getSheet();
+    if (sheet) syncState(sheet, !sheet.classList.contains('is-collapsed'));
+  }, true);
+  document.addEventListener('keydown', event => {
+    const handle = findHandle(event.target);
+    if (!handle || !['Enter',' '].includes(event.key)) return;
+    event.preventDefault();
+    const sheet = getSheet();
+    if (sheet) syncState(sheet, !sheet.classList.contains('is-collapsed'));
+  });
 })();
 </script>
 </body>

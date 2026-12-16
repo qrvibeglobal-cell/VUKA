@@ -152,3 +152,5 @@ V1.0.7 MAP BALANCE UPDATE: Passenger bottom sheet reduced to a compact map-first
 
 
 VUKA v1.0.8 update: draggable passenger bottom sheet (swipe down to collapse, swipe up to expand), map-first layout and clearer QR camera viewfinder overlay. Existing Supabase schema and smart-meter SQL are unchanged.
+
+V1.0.9 update: touch-driven bottom-sheet dragging on iOS, direct-manipulation feedback while dragging, compact map-first state, corrected collapsed-state selectors, keyboard/tap handle fallback, QR camera framing recentered on the reader, and camera video fit changed to contain to avoid cropping QR edges. Service-worker cache name bumped to force shell refresh.

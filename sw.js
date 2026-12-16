@@ -1,7 +1,7 @@
 /* VUKA Ver.1.0 Final — app-shell cache only.
    Operational records are never stored in Cache Storage or browser local storage.
    Only the static app shell is cached for offline launch. */
-const CACHE_NAME = 'vuka-ver-1-0-3-safety-ride-polish';
+const CACHE_NAME = 'vuka-ver-1-0-4-qr-id-brand';
 const APP_SHELL = [
   './',
   './index.html',

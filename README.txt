@@ -163,3 +163,11 @@ VUKA Ver.1.0.10 UI FIX
 - Bumped service-worker cache version to vuka-ver-1-0-10-drag-handle-fix.
 
 VUKA Ver.1.0.11: Swipe the handle down to close all destination and fare controls, leaving only the map, small handle, and bottom nav. Passenger nav is Ride | QR | Safety & Trips; QR opens the scanner.
+
+
+VUKA Ver.1.0.12 UI update:
+- Compact Ride destination sheet to increase visible map area.
+- Horizontal quick-destination chips.
+- Removed duplicate Scan Bike QR action from Ride sheet.
+- Central rounded Scan Bike QR primary navigation button.
+- Fare estimate explicitly labelled indicative and not compulsory.

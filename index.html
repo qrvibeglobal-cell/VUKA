@@ -1568,7 +1568,6 @@ input,select,textarea{font-size:16px!important;}
     const active=ride?.status==='in_progress';const complete=ride?.status==='completed';
     const meterActive=active&&isSmartMeterRide(ride);
     const hasDestination=!!state.destination&&fare.fare!=null;
-    const nextAction=active||complete?'':`<button class="sheet-primary-button" type="button" data-action="scan" aria-label="Scan Bike QR"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 8h2v2H8zM14 8h2M14 12h2M8 14h2v2H8z" fill="currentColor"/></svg>Scan Bike QR</button>`;
     const rideAction=active
       ? `<button class="sheet-text-action" type="button" data-action="complete-passenger">${t('completeRide')}</button>`
       : complete
@@ -1579,8 +1578,8 @@ input,select,textarea{font-size:16px!important;}
     const fareBlock=meterActive
       ? `<div class="sheet-meter-live"><div class="sheet-meter-primary"><span>Current fair fare</span><strong id="meter-current-fare">${money(ride.fare_kes||50)}</strong></div><div class="sheet-meter-stats"><span>Distance travelled <strong id="meter-distance-value">${Number(ride.distance_km||0).toFixed(2)} km</strong></span><span>Elapsed time <strong id="meter-time-value">${formatMeterTime(state.meterElapsedSeconds||0)}</strong></span></div><div class="sheet-meter-gps" id="meter-gps-status">${escapeHTML(state.meterGpsStatus||'Waiting for GPS')}</div><div class="sheet-meter-rate">KES 50 base · KES 35/km · KES 2/min</div></div>`
       : hasDestination
-        ? `<div class="sheet-fare-copy"><div class="sheet-fare-price">${money(fare.fare)}</div><div class="sheet-fare-official">${t('officialFairFare')}</div><div class="sheet-fare-meta">${fare.km.toFixed(1)} km · ${fare.mins} min</div></div>`
-        : `<div class="sheet-fare-copy"><div class="sheet-fare-price">—</div><div class="sheet-fare-official">${t('officialFairFare')}</div><div class="sheet-fare-meta">Choose a quick destination or scan a bike to start the meter</div></div>`;
+        ? `<div class="sheet-fare-copy"><div class="sheet-fare-price">${money(fare.fare)}</div><div class="sheet-fare-details"><div class="sheet-fare-official">Fare guide · Not fixed</div><div class="sheet-fare-meta">${fare.km.toFixed(1)} km · ${fare.mins} min</div><div class="sheet-fare-disclaimer">Indicative only, not compulsory. Agree the fare with your driver.</div></div></div>`
+        : `<div class="sheet-fare-copy"><div class="sheet-fare-price">—</div><div class="sheet-fare-details"><div class="sheet-fare-official">Fare guide · Not fixed</div><div class="sheet-fare-meta">Choose a destination for an estimate, or ride without one.</div><div class="sheet-fare-disclaimer">Indicative only, not compulsory. Agree the fare with your driver.</div></div></div>`;
     const destinationField=meterActive
       ? `<div class="sheet-route-field"><label>TO</label><div class="sheet-place-static">Automatic meter · no destination needed</div></div>`
       : `<div class="sheet-route-field sheet-place-field"><label for="destination-search">${t('toLabel')}</label><div class="sheet-place-input-line"><input id="destination-search" type="text" value="${escapeHTML(state.destination)}" placeholder="${t('searchPlace')}" autocomplete="off" autocapitalize="words" spellcheck="false"></div><div id="destination-suggestions" class="place-suggestions" hidden></div></div>`;
@@ -1605,7 +1604,7 @@ input,select,textarea{font-size:16px!important;}
       ${quickChips}
       ${state.pickupHint?`<div class="pickup-hint">${escapeHTML(state.pickupHint)}</div>`:''}
       ${!meterActive?`<div class="map-tap-hint">${t('tapMapToSet')}</div>`:''}
-      <div class="sheet-fare-action">${fareBlock}${nextAction}</div>
+      <div class="sheet-fare-action">${fareBlock}</div>
       ${driver?`<div class="sheet-driver-row"><div class="sheet-driver-avatar">${initials(driver.full_name)}</div><div class="sheet-driver-copy"><strong>${escapeHTML(driver.full_name)}</strong><span>${escapeHTML(driver.bike_number)} · ${escapeHTML(driver.stage_name||'VUKA Stage')}</span></div><span class="sheet-driver-state">VERIFIED</span></div>`:''}
       ${statusLine}
       <div class="sheet-secondary-row">${rideAction}<button class="sheet-text-action" data-action="share-trip">${t('shareViaWhatsApp')}</button></div>`;
@@ -1643,7 +1642,7 @@ input,select,textarea{font-size:16px!important;}
     if(active==='passenger'){
       items=[
         {value:'ride',label:'Ride',icon:'<path d="M3 11.5 12 4l9 7.5M5.5 10v9h13v-9M9 19v-5h6v5"/>',action:'passenger-tab',tab:'ride'},
-        {value:'scan',label:'QR',icon:'<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 8h2v2H8zM14 8h2M14 12h2M8 14h2v2H8z"/>',action:'passenger-tab',tab:'scan'},
+        {value:'scan',label:'Scan Bike QR',icon:'<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 8h2v2H8zM14 8h2M14 12h2M8 14h2v2H8z"/>',action:'passenger-tab',tab:'scan'},
         {value:'safety',label:'Safety & Trips',icon:'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>',action:'passenger-tab',tab:'safety'}
       ];
     }else if(active==='driver'){
@@ -1656,7 +1655,7 @@ input,select,textarea{font-size:16px!important;}
       items=[{value:'chairman',label:'Stage',icon:'<path d="M4 20V8l8-4 8 4v12M8 20v-6h8v6"/>',action:'chairman-home'}];
     }
     const current=active==='passenger'?(state.passengerTab||'ride'):active==='driver'?(state.driverTab||'operations'):'chairman';
-    return `<nav class="workspace-tabbar ${active==='passenger'?'passenger-only-tabs':''}" style="grid-template-columns:repeat(${items.length},minmax(0,1fr))" aria-label="${active==='passenger'?'Passenger navigation':active==='driver'?'Driver navigation':'Stage navigation'}">${items.map(item=>`<button class="workspace-tab ${current===item.value?'active':''} ${item.tab==='scan'?'qr-nav-tab':''}" type="button" data-action="${item.action}" ${item.tab?`data-tab="${item.tab}"`:''} ${item.tab==='scan'?'aria-label="Scan Bike QR" title="Scan Bike QR"':''} ${item.action==='driver-tab'?`data-value="${item.value}"`:''} aria-current="${current===item.value?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true">${item.icon}</svg><span>${item.label}</span></button>`).join('')}</nav>`;
+    return `<nav class="workspace-tabbar ${active==='passenger'?'passenger-only-tabs':''}" style="grid-template-columns:repeat(${items.length},minmax(0,1fr))" aria-label="${active==='passenger'?'Passenger navigation':active==='driver'?'Driver navigation':'Stage navigation'}">${items.map(item=>`<button class="workspace-tab ${current===item.value?'active':''} ${item.tab==='scan'?'qr-nav-tab':''}" type="button" data-action="${item.action}" ${item.tab?`data-tab="${item.tab}"`:''} ${item.tab==='scan'?'aria-label="Scan Bike QR" title="Open bike QR scanner"':''} ${item.action==='driver-tab'?`data-value="${item.value}"`:''} aria-current="${current===item.value?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true">${item.icon}</svg><span>${item.label}</span></button>`).join('')}</nav>`;
   }
 
   function renderPassenger(){
@@ -1976,7 +1975,7 @@ input,select,textarea{font-size:16px!important;}
 }
 
 
-/* VUKA 1.0.11 — true map-only collapse + dedicated QR navigation. */
+/* VUKA 1.0.12 — compact destination controls + single primary QR action. */
 #passenger-bottom-sheet {
   box-sizing:border-box!important;
   transition:height .24s ease, max-height .24s ease, border-radius .24s ease!important;
@@ -2026,6 +2025,108 @@ input,select,textarea{font-size:16px!important;}
 @media(max-width:420px){
   .workspace-tabbar.passenger-only-tabs{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr)!important;padding-left:7px!important;padding-right:7px!important;}
   .workspace-tabbar .qr-nav-tab{width:52px!important;height:47px!important;}
+}
+
+
+/* VUKA 1.0.12 — compact destination controls + single primary QR action. */
+@media (max-width: 680px) {
+  .passenger-app-shell { overflow:hidden!important; }
+  #passenger-map, .passenger-map-lite { inset:0 0 calc(66px + env(safe-area-inset-bottom)) 0!important; }
+  .passenger-bottom-sheet {
+    bottom:calc(66px + env(safe-area-inset-bottom))!important;
+    width:100%!important; max-width:none!important;
+    max-height:218px!important;
+    padding:5px 12px 8px!important;
+    overflow-x:hidden!important; overflow-y:auto!important;
+    border-radius:17px 17px 0 0!important;
+    box-shadow:0 -4px 20px rgba(10,25,47,.10)!important;
+  }
+  .passenger-bottom-sheet .sheet-handle {
+    height:20px!important; min-height:20px!important; flex:0 0 20px!important;
+    width:100%!important; margin:0 0 4px!important;
+    touch-action:none!important; cursor:grab!important;
+  }
+  .passenger-bottom-sheet .sheet-handle .sheet-handle-bar { width:42px!important;height:4px!important;background:#C4C7CE!important; }
+  .passenger-bottom-sheet .sheet-route-row {
+    min-height:66px!important; padding:4px 8px!important; gap:6px!important;
+    border-radius:11px!important; grid-template-columns:15px minmax(0,1fr) 29px!important;
+  }
+  .passenger-bottom-sheet .sheet-route-track { padding:4px 0!important; }
+  .passenger-bottom-sheet .sheet-route-field { min-height:26px!important; gap:5px!important; }
+  .passenger-bottom-sheet .sheet-route-field label { min-width:39px!important; font-size:9px!important; }
+  .passenger-bottom-sheet .sheet-place-input-line input { height:27px!important; min-height:27px!important; font-size:16px!important; }
+  .passenger-bottom-sheet .gps-button,.passenger-bottom-sheet .sheet-swap { width:27px!important;height:27px!important; }
+  .passenger-bottom-sheet .quick-destination-block { margin:5px 0 0!important;padding:0!important; }
+  .passenger-bottom-sheet .quick-destination-heading { font-size:9px!important;line-height:11px!important;margin:0 0 4px!important;letter-spacing:.06em!important; }
+  .passenger-bottom-sheet .quick-destination-grid {
+    display:flex!important; flex-wrap:nowrap!important; gap:6px!important;
+    overflow-x:auto!important; overflow-y:hidden!important;
+    padding:0 1px 3px!important; margin:0!important;
+    scrollbar-width:none!important; -webkit-overflow-scrolling:touch!important;
+  }
+  .passenger-bottom-sheet .quick-destination-grid::-webkit-scrollbar {display:none!important;}
+  .passenger-bottom-sheet .quick-destination-chip {
+    flex:0 0 auto!important; min-width:76px!important; min-height:29px!important;
+    height:29px!important; padding:4px 9px!important; border-radius:999px!important;
+    font-size:10px!important; white-space:nowrap!important;
+  }
+  .passenger-bottom-sheet .map-tap-hint,.passenger-bottom-sheet .pickup-hint { display:none!important; }
+  .passenger-bottom-sheet .sheet-fare-action {
+    display:flex!important; align-items:center!important; justify-content:flex-start!important;
+    min-height:40px!important; margin:4px 0 0!important; gap:8px!important;
+  }
+  .passenger-bottom-sheet .sheet-fare-copy {
+    display:grid!important; grid-template-columns:auto minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important; column-gap:9px!important; row-gap:1px!important;
+    align-items:center!important; min-width:0!important;
+  }
+  .passenger-bottom-sheet .sheet-fare-price { grid-row:1 / span 2!important;font-size:25px!important;line-height:1!important; }
+  .passenger-bottom-sheet .sheet-fare-details { min-width:0!important;display:flex!important;flex-direction:column!important;gap:1px!important; }
+  .passenger-bottom-sheet .sheet-fare-official { color:#52525B!important;font-size:9px!important;font-weight:800!important; }
+  .passenger-bottom-sheet .sheet-fare-meta { font-size:9px!important;line-height:1.2!important;white-space:normal!important; }
+  .passenger-bottom-sheet .sheet-fare-disclaimer { color:#A1A1AA!important;font-size:8px!important;line-height:1.2!important; }
+  .passenger-bottom-sheet .sheet-secondary-row { margin-top:2px!important; }
+  .passenger-bottom-sheet.is-collapsed {
+    height:48px!important;min-height:48px!important;max-height:48px!important;
+    overflow:hidden!important;padding:0!important;border-radius:15px 15px 0 0!important;
+  }
+  .passenger-bottom-sheet.is-collapsed > :not(.sheet-handle) {display:none!important;}
+  .passenger-bottom-sheet.is-collapsed .sheet-handle {
+    display:flex!important;height:48px!important;min-height:48px!important;flex:0 0 48px!important;
+    margin:0!important;padding:0!important;
+  }
+  .workspace-tabbar.passenger-only-tabs {
+    grid-template-columns:minmax(0,1fr) 132px minmax(0,1fr)!important;
+    height:calc(66px + env(safe-area-inset-bottom))!important;
+    padding:5px 10px calc(6px + env(safe-area-inset-bottom))!important;
+    align-items:center!important;
+  }
+  .workspace-tabbar.passenger-only-tabs .workspace-tab:not(.qr-nav-tab) {
+    font-size:11px!important; gap:4px!important; border-radius:12px!important;
+  }
+  .workspace-tabbar .qr-nav-tab {
+    width:122px!important;height:54px!important;min-height:54px!important;
+    justify-self:center!important;align-self:center!important;
+    display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;
+    gap:8px!important;padding:0 13px!important;
+    border-radius:18px!important;background:#0A192F!important;color:#fff!important;
+    font-size:11px!important;font-weight:850!important;letter-spacing:.01em!important;
+    box-shadow:0 5px 15px rgba(10,25,47,.24)!important;
+  }
+  .workspace-tabbar .qr-nav-tab svg {width:22px!important;height:22px!important;stroke:#fff!important;stroke-width:2!important;flex:none!important;}
+  .workspace-tabbar .qr-nav-tab span {color:#fff!important;font-size:11px!important;line-height:1!important;white-space:nowrap!important;}
+}
+@media (max-width:380px) {
+  .workspace-tabbar.passenger-only-tabs {grid-template-columns:minmax(0,1fr) 116px minmax(0,1fr)!important;}
+  .workspace-tabbar .qr-nav-tab {width:108px!important;padding:0 8px!important;gap:6px!important;font-size:10px!important;}
+  .workspace-tabbar .qr-nav-tab span {font-size:10px!important;}
+  .passenger-bottom-sheet {max-height:224px!important;}
+}
+@media (min-width:681px) {
+  .passenger-bottom-sheet {max-height:230px!important;}
+  .passenger-bottom-sheet .quick-destination-grid {display:flex!important;flex-wrap:wrap!important;}
+  .workspace-tabbar.passenger-only-tabs {grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr)!important;}
+  .workspace-tabbar .qr-nav-tab {width:136px!important;height:54px!important;border-radius:18px!important;}
 }
 
 </style></head><body><div class="printbar"><button onclick="window.print()">Print / Save PDF</button><button class="secondary" onclick="window.close()">Close</button></div><main class="sheet">${cards}</main><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),450));<\/script></body></html>`;

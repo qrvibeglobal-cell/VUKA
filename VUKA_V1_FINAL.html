@@ -1588,7 +1588,7 @@ input,select,textarea{font-size:16px!important;}
     const statusLine=ride
       ? `<div class="sheet-status-line">${complete?t('tripComplete'):t('riding')} · ${escapeHTML(ride.pickup_name||'Current location')}${isSmartMeterRide(ride)?' · Smart meter':` → ${escapeHTML(ride.destination_name||'')}`} · ${money(ride.fare_kes)}</div>`
       : driver?`<div class="sheet-status-line">Driver paired · ${hasDestination?'Your selected route is ready.':'Scan completed. A street ride starts automatically with the smart meter.'}</div>`:'';
-    return `<div class="sheet-handle" role="button" tabindex="0" aria-label="Swipe down to show more map" aria-expanded="true"><span class="sheet-handle-bar"></span><span class="sheet-handle-label">SWIPE DOWN FOR MORE MAP</span></div>
+    return `<button class="sheet-handle" type="button" aria-label="Collapse ride panel to show more map" aria-expanded="true"><span class="sheet-handle-bar" aria-hidden="true"></span></button>
       <div class="sheet-route-row" aria-label="Trip route">
         <div class="sheet-route-track" aria-hidden="true"><span class="sheet-route-origin"></span><span class="sheet-route-destination"></span></div>
         <div class="sheet-route-fields">
@@ -1621,7 +1621,7 @@ input,select,textarea{font-size:16px!important;}
     const history=(state.rides||[]).slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,8).map(item=>`<div class="safety-trip-row"><div class="safety-trip-main"><strong>${escapeHTML(item.pickup_name||'Ride')} → ${escapeHTML(item.destination_name||'')}</strong><span>${dateTime(item.created_at)} · ${money(item.fare_kes)} · ${escapeHTML(item.status||'')}</span></div><span class="pill ${item.status==='completed'?'green':'navy'}">${escapeHTML(item.status||'')}</span></div>`).join('');
     const contact=state.profile?.emergency_whatsapp||state.emergencyContact||'';
     const driver=state.passengerDriver;
-    return `<div class="sheet-handle" role="button" tabindex="0" aria-label="Swipe down to show more map" aria-expanded="true"><span class="sheet-handle-bar"></span><span class="sheet-handle-label">SWIPE DOWN FOR MORE MAP</span></div>
+    return `<button class="sheet-handle" type="button" aria-label="Collapse ride panel to show more map" aria-expanded="true"><span class="sheet-handle-bar" aria-hidden="true"></span></button>
       <div class="safety-panel-head"><div><h2 class="sheet-view-title">Safety & Trips</h2><p class="sheet-view-subtitle">Your ride record and trusted contact.</p><button type="button" class="sheet-text-action" data-action="passenger-tab" data-tab="ride">← Back to ride</button></div><span class="safety-shield">✓</span></div>
       <div class="passenger-stat-grid">
         <div class="passenger-stat"><span>${t('safeRides')}</span><strong>${stats.rides.toLocaleString('en-KE')}</strong></div>
@@ -1634,7 +1634,7 @@ input,select,textarea{font-size:16px!important;}
       <div class="passenger-trip-history">${history||`<div class="passenger-empty-history">${t('noTripsYet')}</div>`}</div>`;
   }
   function renderPassengerRolesPanel(){
-    return `<div class="sheet-handle" role="button" tabindex="0" aria-label="Swipe down to show more map" aria-expanded="true"><span class="sheet-handle-bar"></span><span class="sheet-handle-label">SWIPE DOWN FOR MORE MAP</span></div><h2 class="sheet-view-title">${t('chooseWorkspace')}</h2><p class="sheet-view-subtitle">${state.localFallback?t('offlineSession'):'Open a separate VUKA workspace.'}</p>
+    return `<button class="sheet-handle" type="button" aria-label="Collapse ride panel to show more map" aria-expanded="true"><span class="sheet-handle-bar" aria-hidden="true"></span></button><h2 class="sheet-view-title">${t('chooseWorkspace')}</h2><p class="sheet-view-subtitle">${state.localFallback?t('offlineSession'):'Open a separate VUKA workspace.'}</p>
       <button class="workspace-choice" type="button" data-action="passenger-open-role" data-role="driver"><span><strong>${t('driverWorkspace')}</strong><span>Operations · Ledger · Savings · QR ID</span></span><b>→</b></button>
       <button class="workspace-choice" type="button" data-action="passenger-open-role" data-role="chairman"><span><strong>${t('leadWorkspace')}</strong><span>Stage roster · Verification · Invite code</span></span><b>→</b></button>`;
   }
@@ -1865,7 +1865,7 @@ input,select,textarea{font-size:16px!important;}
       @media screen{body{background:#F4F4F5;padding:10mm}.sheet{margin:0 auto;background:#fff;box-shadow:0 8px 40px #0001}.printbar{position:sticky;top:0;margin:0 auto 8mm;width:max-content;display:flex;gap:8px;background:#fff;padding:8px;border-radius:10px}.printbar button{border:0;border-radius:8px;background:#0A192F;color:white;padding:10px 18px;font-weight:800}.printbar button.secondary{background:#E4E4E7;color:#0A192F}}
       @media print{.printbar{display:none}.sheet{margin:0;box-shadow:none}}
     
-/* VUKA 1.0.9 — map-first draggable sheet, touch-safe interactions, QR framing */
+/* VUKA 1.0.10 — map-first draggable sheet, touch-safe interactions, QR framing */
 .passenger-bottom-sheet{
   max-height:min(44svh,390px)!important;
   overflow-x:hidden!important;
@@ -1942,6 +1942,38 @@ input,select,textarea{font-size:16px!important;}
   box-shadow:0 0 0 999px rgba(0,0,0,.22),0 0 24px rgba(255,255,255,.12);
 }
 .qr-camera-note{text-align:center;font-size:12px;font-weight:700;color:#475569;margin:10px 0 8px;}
+
+/* VUKA 1.0.10 — clean, full-width drag target; no visible instructional text. */
+#passenger-bottom-sheet .sheet-handle {
+  appearance:none!important;-webkit-appearance:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;width:100%!important;height:44px!important;min-height:44px!important;
+  flex:0 0 44px!important;margin:0 0 7px!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  color:inherit!important;box-shadow:none!important;
+  cursor:grab!important;touch-action:none!important;
+  -webkit-user-select:none!important;user-select:none!important;
+  -webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent!important;
+  position:relative!important;z-index:8!important;
+}
+#passenger-bottom-sheet .sheet-handle:focus-visible {outline:2px solid #64748B!important;outline-offset:-4px!important;border-radius:9px!important;}
+#passenger-bottom-sheet .sheet-handle .sheet-handle-bar {
+  display:block!important;flex:none!important;width:52px!important;height:5px!important;
+  margin:0!important;border-radius:999px!important;background:#B8BAC2!important;
+}
+#passenger-bottom-sheet .sheet-handle-label {display:none!important;}
+#passenger-bottom-sheet.is-dragging {transition:none!important;overflow:hidden!important;will-change:transform!important;}
+#passenger-bottom-sheet.is-dragging .sheet-handle {cursor:grabbing!important;}
+#passenger-bottom-sheet.is-collapsed .sheet-handle {
+  height:30px!important;min-height:30px!important;flex-basis:30px!important;margin-bottom:3px!important;
+}
+#passenger-bottom-sheet.is-collapsed {max-height:136px!important;}
+#passenger-bottom-sheet.is-collapsed.has-ride-action {max-height:172px!important;}
+@media(max-width:420px) {
+  #passenger-bottom-sheet .sheet-handle {height:42px!important;min-height:42px!important;flex-basis:42px!important;}
+  #passenger-bottom-sheet.is-collapsed .sheet-handle {height:29px!important;min-height:29px!important;flex-basis:29px!important;}
+}
+
 </style></head><body><div class="printbar"><button onclick="window.print()">Print / Save PDF</button><button class="secondary" onclick="window.close()">Close</button></div><main class="sheet">${cards}</main><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),450));<\/script></body></html>`;
     win.document.open();win.document.write(html);win.document.close();
   }
@@ -2522,106 +2554,112 @@ input,select,textarea{font-size:16px!important;}
 
 <script>
 (()=> {
-  const SELECTOR = '#passenger-bottom-sheet';
+  'use strict';
+  const SHEET = '#passenger-bottom-sheet';
+  const getSheet = () => document.querySelector(SHEET);
+  const getHandle = target => target && target.closest ? target.closest(SHEET + ' .sheet-handle') : null;
   let drag = null;
   let ignoreClickUntil = 0;
-  const getSheet = () => document.querySelector(SELECTOR);
-  const isElement = value => value && value.nodeType === 1;
-  const findHandle = target => isElement(target) ? target.closest(SELECTOR + ' .sheet-handle') : null;
-  const syncState = (sheet, collapsed) => {
-    const hasRideAction = !!sheet.querySelector('[data-action="complete-passenger"], [data-action="new-passenger-trip"]');
-    sheet.classList.toggle('has-ride-action', hasRideAction);
-    sheet.classList.toggle('is-collapsed', collapsed);
+
+  const setCollapsed = (sheet, collapsed) => {
+    if (!sheet) return;
+    sheet.classList.toggle('is-collapsed', !!collapsed);
     const handle = sheet.querySelector('.sheet-handle');
     if (handle) {
       handle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-      handle.setAttribute('aria-label', collapsed ? 'Swipe up to expand ride details' : 'Swipe down to show more map');
+      handle.setAttribute('aria-label', collapsed ? 'Expand ride details' : 'Collapse ride panel to show more map');
     }
   };
-  const begin = (sheet, y, kind, id) => {
-    if (!sheet) return;
-    const handle = sheet.querySelector('.sheet-handle');
-    if (!handle) return;
-    drag = { sheet, startY:y, lastY:y, kind, id, moved:false };
+
+  const begin = (handle, y, pointerId) => {
+    const sheet = getSheet();
+    if (!sheet || !handle || !sheet.contains(handle)) return;
+    drag = { sheet, handle, startY:y, lastY:y, pointerId, moved:false };
     sheet.classList.add('is-dragging');
     sheet.style.transform = 'translate3d(0,0,0)';
   };
+
   const move = (y, event) => {
     if (!drag) return;
     const delta = y - drag.startY;
     drag.lastY = y;
-    if (Math.abs(delta) > 3) drag.moved = true;
-    const limited = Math.max(-70, Math.min(240, delta));
+    if (Math.abs(delta) > 4) drag.moved = true;
+    const limited = Math.max(-120, Math.min(260, delta));
     drag.sheet.style.transform = `translate3d(0,${limited}px,0)`;
-    if (event && event.cancelable && drag.moved) event.preventDefault();
+    if (drag.moved && event && event.cancelable) event.preventDefault();
   };
+
   const finish = () => {
     if (!drag) return;
     const current = drag;
     const delta = current.lastY - current.startY;
-    const sheet = current.sheet;
-    const wasCollapsed = sheet.classList.contains('is-collapsed');
-    sheet.classList.remove('is-dragging');
-    sheet.style.transform = '';
-    if (delta > 42) syncState(sheet, true);
-    else if (delta < -42) syncState(sheet, false);
-    else syncState(sheet, wasCollapsed);
-    if (current.moved) ignoreClickUntil = Date.now() + 450;
+    current.sheet.classList.remove('is-dragging');
+    current.sheet.style.transform = '';
+    if (delta > 38) setCollapsed(current.sheet, true);
+    else if (delta < -38) setCollapsed(current.sheet, false);
+    if (current.moved) ignoreClickUntil = Date.now() + 500;
     drag = null;
   };
 
-  // iPhone / iPad: native touch events are used directly; no pointer capture dependency.
-  document.addEventListener('touchstart', event => {
-    const handle = findHandle(event.target);
-    if (!handle) return;
-    const sheet = getSheet();
-    const touch = event.changedTouches && event.changedTouches[0];
-    if (!touch) return;
-    begin(sheet, touch.clientY, 'touch', touch.identifier);
-  }, {capture:true, passive:true});
-  document.addEventListener('touchmove', event => {
-    if (!drag || drag.kind !== 'touch') return;
-    const touch = Array.from(event.changedTouches || []).find(item => item.identifier === drag.id);
-    if (touch) move(touch.clientY, event);
-  }, {capture:true, passive:false});
-  document.addEventListener('touchend', event => {
-    if (!drag || drag.kind !== 'touch') return;
-    const ended = Array.from(event.changedTouches || []).some(item => item.identifier === drag.id);
-    if (ended) finish();
-  }, {capture:true, passive:true});
-  document.addEventListener('touchcancel', () => { if (drag && drag.kind === 'touch') finish(); }, {capture:true, passive:true});
-
-  // Desktop / mouse fallback.
+  // Pointer Events cover modern iPhone Safari, iPad, Android and desktop.
   document.addEventListener('pointerdown', event => {
-    if (event.pointerType === 'touch') return;
-    const handle = findHandle(event.target);
-    if (!handle) return;
-    begin(getSheet(), event.clientY, 'pointer', event.pointerId);
+    const handle = getHandle(event.target);
+    if (!handle || (event.button !== undefined && event.button !== 0)) return;
+    begin(handle, event.clientY, event.pointerId);
+    if (!drag) return;
     try { handle.setPointerCapture(event.pointerId); } catch (_) {}
   }, {capture:true, passive:true});
-  document.addEventListener('pointermove', event => {
-    if (!drag || drag.kind !== 'pointer' || event.pointerId !== drag.id) return;
-    move(event.clientY, event);
-  }, {capture:true, passive:true});
-  document.addEventListener('pointerup', event => {
-    if (drag && drag.kind === 'pointer' && event.pointerId === drag.id) finish();
-  }, {capture:true, passive:true});
-  document.addEventListener('pointercancel', () => { if (drag && drag.kind === 'pointer') finish(); }, {capture:true, passive:true});
 
-  // Keyboard accessibility and visible handle tap fallback.
+  document.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    move(event.clientY, event);
+  }, {capture:true, passive:false});
+
+  document.addEventListener('pointerup', event => {
+    if (drag && event.pointerId === drag.pointerId) finish();
+  }, {capture:true, passive:true});
+
+  document.addEventListener('pointercancel', event => {
+    if (drag && event.pointerId === drag.pointerId) finish();
+  }, {capture:true, passive:true});
+
+  // Fallback for older iOS WebViews without Pointer Events.
+  if (!('PointerEvent' in window)) {
+    document.addEventListener('touchstart', event => {
+      const handle = getHandle(event.target);
+      const touch = event.changedTouches && event.changedTouches[0];
+      if (handle && touch) begin(handle, touch.clientY, touch.identifier);
+    }, {capture:true, passive:true});
+    document.addEventListener('touchmove', event => {
+      if (!drag) return;
+      const touch = Array.from(event.changedTouches || []).find(item => item.identifier === drag.pointerId);
+      if (touch) move(touch.clientY, event);
+    }, {capture:true, passive:false});
+    document.addEventListener('touchend', event => {
+      if (drag && Array.from(event.changedTouches || []).some(item => item.identifier === drag.pointerId)) finish();
+    }, {capture:true, passive:true});
+    document.addEventListener('touchcancel', finish, {capture:true, passive:true});
+  }
+
+  // Tapping the wide grab area toggles the sheet when there was no drag.
   document.addEventListener('click', event => {
-    const handle = findHandle(event.target);
+    const handle = getHandle(event.target);
     if (!handle) return;
-    if (Date.now() < ignoreClickUntil) { event.preventDefault(); event.stopImmediatePropagation(); return; }
-    const sheet = getSheet();
-    if (sheet) syncState(sheet, !sheet.classList.contains('is-collapsed'));
+    if (Date.now() < ignoreClickUntil) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+    event.preventDefault();
+    setCollapsed(getSheet(), !getSheet()?.classList.contains('is-collapsed'));
   }, true);
+
   document.addEventListener('keydown', event => {
-    const handle = findHandle(event.target);
+    const handle = getHandle(event.target);
     if (!handle || !['Enter',' '].includes(event.key)) return;
     event.preventDefault();
     const sheet = getSheet();
-    if (sheet) syncState(sheet, !sheet.classList.contains('is-collapsed'));
+    setCollapsed(sheet, !sheet?.classList.contains('is-collapsed'));
   });
 })();
 </script>

@@ -1,7 +1,7 @@
-/* VUKA Ver.1.0.10 — black primary brand; app-shell cache only.
+/* VUKA Ver.1.0.11 — true map-only collapse and QR bottom navigation; app-shell cache only.
    Operational records are never stored in Cache Storage or browser local storage.
    Only the static app shell is cached for offline launch. */
-const CACHE_NAME = 'vuka-ver-1-0-10-drag-handle-fix';
+const CACHE_NAME = 'vuka-ver-1-0-11-map-only-qr-nav';
 const APP_SHELL = [
   './',
   './index.html',

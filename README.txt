@@ -161,3 +161,5 @@ VUKA Ver.1.0.10 UI FIX
 - Replaced the narrow handle with a full-width 42px grab area.
 - Simplified delegated Pointer Events drag controller with touch fallback.
 - Bumped service-worker cache version to vuka-ver-1-0-10-drag-handle-fix.
+
+VUKA Ver.1.0.11: Swipe the handle down to close all destination and fare controls, leaving only the map, small handle, and bottom nav. Passenger nav is Ride | QR | Safety & Trips; QR opens the scanner.

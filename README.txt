@@ -149,3 +149,6 @@ VER.1.0.6 — SMART METER / iOS / FAST SHELL
 
 
 V1.0.7 MAP BALANCE UPDATE: Passenger bottom sheet reduced to a compact map-first height. Quick destination chips and fare controls remain available; sheet scrolls internally on short screens.
+
+
+VUKA v1.0.8 update: draggable passenger bottom sheet (swipe down to collapse, swipe up to expand), map-first layout and clearer QR camera viewfinder overlay. Existing Supabase schema and smart-meter SQL are unchanged.

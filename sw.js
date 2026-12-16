@@ -1,7 +1,7 @@
 /* VUKA Ver.1.0.5 — black primary brand; app-shell cache only.
    Operational records are never stored in Cache Storage or browser local storage.
    Only the static app shell is cached for offline launch. */
-const CACHE_NAME = 'vuka-ver-1-0-7-map-balance';
+const CACHE_NAME = 'vuka-ver-1-0-8-draggable-map-qr';
 const APP_SHELL = [
   './',
   './index.html',

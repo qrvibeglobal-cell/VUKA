@@ -171,3 +171,12 @@ VUKA Ver.1.0.12 UI update:
 - Removed duplicate Scan Bike QR action from Ride sheet.
 - Central rounded Scan Bike QR primary navigation button.
 - Fare estimate explicitly labelled indicative and not compulsory.
+
+
+Ver.1.0.13 map-first layout update:
+- Removed the six quick destination chips to reserve vertical space for the map.
+- Reduced the standard Ride sheet to a compact 136px panel; map remains full-screen behind it.
+- Destination text search and map-based destination selection remain available.
+- Fare guidance and disclaimer are compact and clearly advisory, not compulsory.
+- Central bottom navigation button is the single, prominent Scan Bike QR action.
+- Service Worker cache key updated to vuka-ver-1-0-13-map-first-qr-primary.

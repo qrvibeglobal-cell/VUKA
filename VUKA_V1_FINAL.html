@@ -626,6 +626,159 @@ input,select,textarea{font-size:16px!important;}
   .quick-destination-chip{min-height:34px;padding-top:5px;padding-bottom:5px;}
 }
 
+
+/* VUKA Ver.1.0.13 — hard map-first layout. Destination chips removed. */
+body.passenger-map-app,
+body.passenger-map-app #main.main,
+body.passenger-map-app .passenger-app-shell {
+  width:100%!important;max-width:none!important;overflow:hidden!important;
+}
+body.passenger-map-app #main.main {height:100svh!important;min-height:100svh!important;}
+body.passenger-map-app .passenger-app-shell {height:100svh!important;min-height:100svh!important;}
+body.passenger-map-app #passenger-map {position:absolute!important;inset:0!important;width:100%!important;height:100%!important;}
+
+/* The ordinary Ride panel is physically limited to a short strip. */
+body.passenger-map-app #passenger-bottom-sheet:not(.safety-view) {
+  position:absolute!important;left:0!important;right:0!important;
+  bottom:calc(74px + env(safe-area-inset-bottom))!important;
+  width:100%!important;max-width:660px!important;
+  height:136px!important;min-height:0!important;max-height:136px!important;
+  box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;
+  padding:4px 12px 5px!important;margin:0 auto!important;
+  border-radius:18px 18px 0 0!important;background:#fff!important;
+  box-shadow:0 -4px 22px rgba(10,25,47,.10)!important;
+  scrollbar-width:none!important;overscroll-behavior:contain!important;
+}
+body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scrollbar {display:none!important;}
+
+/* Minimal grab handle; no instructions or extra label. */
+#passenger-bottom-sheet:not(.safety-view) .sheet-handle {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:19px!important;min-height:19px!important;flex:0 0 19px!important;
+  margin:0 0 2px!important;padding:0!important;border:0!important;background:transparent!important;
+  touch-action:none!important;cursor:grab!important;-webkit-tap-highlight-color:transparent!important;
+}
+#passenger-bottom-sheet:not(.safety-view) .sheet-handle .sheet-handle-bar {
+  width:44px!important;height:4px!important;border-radius:999px!important;background:#C4C7CE!important;
+}
+#passenger-bottom-sheet:not(.safety-view) .sheet-handle-label {display:none!important;}
+
+/* Destination search remains available, but route controls are compressed. */
+#passenger-bottom-sheet:not(.safety-view) .sheet-route-row {
+  display:grid!important;grid-template-columns:0 minmax(0,1fr) 0!important;
+  min-height:58px!important;height:58px!important;padding:3px 7px!important;
+  gap:0!important;background:#F4F4F5!important;border-radius:10px!important;overflow:visible!important;
+}
+#passenger-bottom-sheet:not(.safety-view) .sheet-route-track,
+#passenger-bottom-sheet:not(.safety-view) .sheet-swap {display:none!important;}
+#passenger-bottom-sheet:not(.safety-view) .sheet-route-fields {
+  min-width:0!important;height:100%!important;display:flex!important;flex-direction:column!important;
+  justify-content:space-between!important;gap:0!important;
+}
+#passenger-bottom-sheet:not(.safety-view) .sheet-route-field {
+  min-height:24px!important;height:24px!important;display:flex!important;align-items:center!important;
+  justify-content:flex-start!important;gap:6px!important;padding:0!important;
+}
+#passenger-bottom-sheet:not(.safety-view) .sheet-route-field label {
+  min-width:27px!important;width:27px!important;font-size:8px!important;line-height:1!important;
+  font-weight:750!important;color:#71717A!important;margin:0!important;
+}
+#passenger-bottom-sheet:not(.safety-view) .sheet-route-divider {height:1px!important;min-height:1px!important;margin:0!important;background:#E4E4E7!important;}
+#passenger-bottom-sheet:not(.safety-view) .sheet-place-input-line {
+  min-height:24px!important;height:24px!important;display:flex!important;align-items:center!important;gap:5px!important;
+}
+#passenger-bottom-sheet:not(.safety-view) .sheet-place-input-line input {
+  min-width:0!important;width:100%!important;height:24px!important;min-height:24px!important;
+  padding:0!important;font-size:16px!important;line-height:20px!important;font-weight:650!important;
+}
+#passenger-bottom-sheet:not(.safety-view) .sheet-place-input-line input::placeholder {font-size:11px!important;}
+#passenger-bottom-sheet:not(.safety-view) .gps-button {width:24px!important;height:24px!important;flex:0 0 24px!important;}
+#passenger-bottom-sheet:not(.safety-view) .place-suggestions {z-index:1000!important;max-height:170px!important;}
+
+/* No quick destination chips or map instruction paragraphs in the primary sheet. */
+#passenger-bottom-sheet:not(.safety-view) .quick-destination-block,
+#passenger-bottom-sheet:not(.safety-view) .quick-destination-grid,
+#passenger-bottom-sheet:not(.safety-view) .destination-chips,
+#passenger-bottom-sheet:not(.safety-view) .map-tap-hint,
+#passenger-bottom-sheet:not(.safety-view) .pickup-hint {display:none!important;}
+
+/* Compact, low-emphasis fare guidance. The destination field still drives estimates. */
+#passenger-bottom-sheet:not(.safety-view) .sheet-fare-action {
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  min-height:30px!important;height:auto!important;margin:2px 0 0!important;padding:0!important;gap:7px!important;
+}
+#passenger-bottom-sheet:not(.safety-view) .sheet-fare-copy {
+  display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;
+}
+#passenger-bottom-sheet:not(.safety-view) .sheet-fare-price {
+  font-size:21px!important;line-height:1!important;letter-spacing:-.05em!important;flex:none!important;
+}
+#passenger-bottom-sheet:not(.safety-view) .sheet-fare-details {
+  min-width:0!important;display:flex!important;flex-direction:column!important;gap:1px!important;
+}
+#passenger-bottom-sheet:not(.safety-view) .sheet-fare-official {font-size:8px!important;line-height:1.1!important;font-weight:800!important;}
+#passenger-bottom-sheet:not(.safety-view) .sheet-fare-meta {font-size:8px!important;line-height:1.1!important;white-space:normal!important;}
+#passenger-bottom-sheet:not(.safety-view) .sheet-fare-disclaimer {font-size:7px!important;line-height:1.1!important;color:#A1A1AA!important;}
+#passenger-bottom-sheet:not(.safety-view) .sheet-secondary-row {padding:1px 0 0!important;margin:0!important;gap:10px!important;min-height:13px!important;}
+#passenger-bottom-sheet:not(.safety-view) .sheet-text-action {font-size:8px!important;padding:0!important;line-height:1.1!important;}
+#passenger-bottom-sheet:not(.safety-view) .sheet-status-line {padding:2px 0 0!important;font-size:8px!important;line-height:1.15!important;}
+#passenger-bottom-sheet:not(.safety-view) .sheet-driver-row {display:none!important;}
+
+/* Smart meter stays readable; scroll within the 136px strip if necessary. */
+#passenger-bottom-sheet:not(.safety-view) .sheet-meter-primary>span {font-size:8px!important;}
+#passenger-bottom-sheet:not(.safety-view) .sheet-meter-primary>strong {font-size:22px!important;}
+#passenger-bottom-sheet:not(.safety-view) .sheet-meter-stats {font-size:8px!important;gap:10px!important;}
+#passenger-bottom-sheet:not(.safety-view) .sheet-meter-stats strong {font-size:11px!important;}
+#passenger-bottom-sheet:not(.safety-view) .sheet-meter-gps,
+#passenger-bottom-sheet:not(.safety-view) .sheet-meter-rate {font-size:7px!important;}
+
+/* Collapsed state is a handle-only strip: the map takes almost the entire screen. */
+#passenger-bottom-sheet:not(.safety-view).is-collapsed {
+  height:34px!important;min-height:34px!important;max-height:34px!important;
+  padding:0!important;overflow:hidden!important;border-radius:14px 14px 0 0!important;
+}
+#passenger-bottom-sheet:not(.safety-view).is-collapsed > :not(.sheet-handle) {display:none!important;}
+#passenger-bottom-sheet:not(.safety-view).is-collapsed .sheet-handle {
+  height:34px!important;min-height:34px!important;flex:0 0 34px!important;margin:0!important;
+}
+#passenger-bottom-sheet:not(.safety-view).is-dragging {transition:none!important;}
+
+/* Primary QR action in the center of the bottom navigation. */
+.workspace-tabbar.passenger-only-tabs {
+  position:absolute!important;z-index:950!important;left:0!important;right:0!important;bottom:0!important;
+  height:calc(74px + env(safe-area-inset-bottom))!important;
+  padding:5px 12px calc(5px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;
+  grid-template-columns:minmax(0,1fr) 154px minmax(0,1fr)!important;
+  align-items:center!important;background:rgba(255,255,255,.985)!important;
+  border-top:1px solid #E4E4E7!important;
+}
+.workspace-tabbar.passenger-only-tabs .workspace-tab:not(.qr-nav-tab) {
+  min-width:0!important;height:48px!important;display:flex!important;flex-direction:column!important;
+  justify-content:center!important;align-items:center!important;gap:3px!important;
+  border-radius:12px!important;font-size:10px!important;color:#71717A!important;
+}
+.workspace-tabbar.passenger-only-tabs .workspace-tab:not(.qr-nav-tab) svg {width:18px!important;height:18px!important;}
+.workspace-tabbar.passenger-only-tabs .qr-nav-tab {
+  width:146px!important;height:56px!important;min-height:56px!important;
+  display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;
+  gap:9px!important;padding:0 14px!important;border:0!important;border-radius:19px!important;
+  background:#0A192F!important;color:#fff!important;box-shadow:0 5px 15px rgba(10,25,47,.23)!important;
+  font-size:12px!important;font-weight:850!important;letter-spacing:.005em!important;
+}
+.workspace-tabbar.passenger-only-tabs .qr-nav-tab svg {width:23px!important;height:23px!important;stroke:#fff!important;stroke-width:2.1!important;flex:none!important;}
+.workspace-tabbar.passenger-only-tabs .qr-nav-tab span {font-size:12px!important;line-height:1!important;color:#fff!important;white-space:nowrap!important;}
+@media(max-width:380px){
+  .workspace-tabbar.passenger-only-tabs {grid-template-columns:minmax(0,1fr) 136px minmax(0,1fr)!important;padding-left:7px!important;padding-right:7px!important;}
+  .workspace-tabbar.passenger-only-tabs .qr-nav-tab {width:130px!important;height:54px!important;gap:7px!important;padding:0 9px!important;}
+  .workspace-tabbar.passenger-only-tabs .qr-nav-tab span {font-size:11px!important;}
+}
+@media(min-width:681px){
+  body.passenger-map-app #passenger-bottom-sheet:not(.safety-view){max-width:660px!important;}
+  .workspace-tabbar.passenger-only-tabs {grid-template-columns:minmax(0,1fr) 164px minmax(0,1fr)!important;}
+  .workspace-tabbar.passenger-only-tabs .qr-nav-tab {width:154px!important;}
+}
+
 </style>
 </head>
 <body>
@@ -1578,12 +1731,12 @@ input,select,textarea{font-size:16px!important;}
     const fareBlock=meterActive
       ? `<div class="sheet-meter-live"><div class="sheet-meter-primary"><span>Current fair fare</span><strong id="meter-current-fare">${money(ride.fare_kes||50)}</strong></div><div class="sheet-meter-stats"><span>Distance travelled <strong id="meter-distance-value">${Number(ride.distance_km||0).toFixed(2)} km</strong></span><span>Elapsed time <strong id="meter-time-value">${formatMeterTime(state.meterElapsedSeconds||0)}</strong></span></div><div class="sheet-meter-gps" id="meter-gps-status">${escapeHTML(state.meterGpsStatus||'Waiting for GPS')}</div><div class="sheet-meter-rate">KES 50 base · KES 35/km · KES 2/min</div></div>`
       : hasDestination
-        ? `<div class="sheet-fare-copy"><div class="sheet-fare-price">${money(fare.fare)}</div><div class="sheet-fare-details"><div class="sheet-fare-official">Fare guide · Not fixed</div><div class="sheet-fare-meta">${fare.km.toFixed(1)} km · ${fare.mins} min</div><div class="sheet-fare-disclaimer">Indicative only, not compulsory. Agree the fare with your driver.</div></div></div>`
-        : `<div class="sheet-fare-copy"><div class="sheet-fare-price">—</div><div class="sheet-fare-details"><div class="sheet-fare-official">Fare guide · Not fixed</div><div class="sheet-fare-meta">Choose a destination for an estimate, or ride without one.</div><div class="sheet-fare-disclaimer">Indicative only, not compulsory. Agree the fare with your driver.</div></div></div>`;
+        ? `<div class="sheet-fare-copy"><div class="sheet-fare-price">${money(fare.fare)}</div><div class="sheet-fare-details"><div class="sheet-fare-official">Fare guide · Not fixed</div><div class="sheet-fare-meta">${fare.km.toFixed(1)} km · ${fare.mins} min</div><div class="sheet-fare-disclaimer">Estimate only · agree the fare with your driver.</div></div></div>`
+        : `<div class="sheet-fare-copy"><div class="sheet-fare-price">—</div><div class="sheet-fare-details"><div class="sheet-fare-official">Fare guide · Not fixed</div><div class="sheet-fare-meta">Select a destination for an estimate · optional.</div><div class="sheet-fare-disclaimer">Estimate only · agree the fare with your driver.</div></div></div>`;
     const destinationField=meterActive
       ? `<div class="sheet-route-field"><label>TO</label><div class="sheet-place-static">Automatic meter · no destination needed</div></div>`
       : `<div class="sheet-route-field sheet-place-field"><label for="destination-search">${t('toLabel')}</label><div class="sheet-place-input-line"><input id="destination-search" type="text" value="${escapeHTML(state.destination)}" placeholder="${t('searchPlace')}" autocomplete="off" autocapitalize="words" spellcheck="false"></div><div id="destination-suggestions" class="place-suggestions" hidden></div></div>`;
-    const quickChips=!ride?`<div class="quick-destination-block"><div class="quick-destination-heading">Quick destinations</div><div class="quick-destination-grid">${QUICK_DESTINATION_CHIPS.map(item=>`<button class="quick-destination-chip ${state.destination===item.place.label?'selected':''}" type="button" data-action="quick-destination" data-value="${escapeHTML(item.label)}">${escapeHTML(item.label)}</button>`).join('')}</div></div>`:'';
+    const quickChips=''; // Quick destination chips removed to give the map more screen area.
     const statusLine=ride
       ? `<div class="sheet-status-line">${complete?t('tripComplete'):t('riding')} · ${escapeHTML(ride.pickup_name||'Current location')}${isSmartMeterRide(ride)?' · Smart meter':` → ${escapeHTML(ride.destination_name||'')}`} · ${money(ride.fare_kes)}</div>`
       : driver?`<div class="sheet-status-line">Driver paired · ${hasDestination?'Your selected route is ready.':'Scan completed. A street ride starts automatically with the smart meter.'}</div>`:'';

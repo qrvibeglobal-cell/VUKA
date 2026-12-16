@@ -598,6 +598,34 @@ input,select,textarea{font-size:16px!important;}
 }
 @media(max-height:700px){.passenger-bottom-sheet{max-height:58svh!important;}}
 
+
+/* VUKA 1.0.7 — map-first passenger layout balance.
+   Keep the map as the dominant canvas; the sheet scrolls internally when needed. */
+.passenger-bottom-sheet{
+  max-height:min(44svh,380px)!important;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom))!important;
+  border-radius:20px 20px 0 0;
+  box-shadow:0 -5px 24px rgba(10,25,47,.10);
+}
+.sheet-handle{
+  width:42px;height:5px;margin:0 auto 9px;
+  background:#C4C4CC;border-radius:99px;
+}
+.quick-destination-block{margin:6px 0 0;padding:0 0 5px;}
+.quick-destination-heading{margin-bottom:7px;}
+.quick-destination-chip{min-height:38px;padding:7px 6px;}
+.sheet-fare-action{margin-top:8px;}
+@media(max-width:420px){
+  .passenger-bottom-sheet{max-height:min(46svh,390px)!important;padding-left:13px!important;padding-right:13px!important;}
+  .quick-destination-grid{gap:6px;}
+  .quick-destination-chip{min-height:37px;font-size:11px;padding:6px 4px;}
+}
+@media(max-height:700px){
+  .passenger-bottom-sheet{max-height:50svh!important;padding-top:8px!important;padding-bottom:8px!important;}
+  .sheet-handle{margin-bottom:7px;}
+  .quick-destination-chip{min-height:34px;padding-top:5px;padding-bottom:5px;}
+}
+
 </style>
 </head>
 <body>

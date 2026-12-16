@@ -146,3 +146,6 @@ VER.1.0.6 — SMART METER / iOS / FAST SHELL
 - Server elapsed time for meter fares is derived from the ride created_at timestamp. GPS distance is supplied by the passenger device and should be field-tested for accuracy before commercial launch.
 - Run VUKA_SMART_METER_MIGRATION.sql once in Supabase SQL Editor after existing VUKA schema, entry-flow and passenger-experience migrations. This adds the three smart-meter RPCs and preserves the existing completed-ride ledger trigger.
 - Service Worker cache: vuka-ver-1-0-6-smart-meter.
+
+
+V1.0.7 MAP BALANCE UPDATE: Passenger bottom sheet reduced to a compact map-first height. Quick destination chips and fare controls remain available; sheet scrolls internally on short screens.

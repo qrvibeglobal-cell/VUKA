@@ -108,13 +108,16 @@ VUKA Ver.1.0.3 — Safety & Ride polish
 - Updated the offline verification toast wording without suggesting offline verification is complete.
 
 
-Ver.1.0.4 QR / ID / Brand update:
+Ver.1.0.5 black-primary brand update (includes Ver.1.0.4 QR / ID features):
 - The driver QR is a real, scannable QR containing the canonical Driver ID (for example VK-NBO-0842). Operations My QR, official ID card, and printed QR stickers all encode the identical payload.
 - Passenger scanning uses html5-qrcode and accepts the raw Driver ID, VUKA-prefixed IDs, and URLs containing driver / driver_id / id query parameters.
 - A valid QR is verified against the active VUKA public driver registry. The camera stops before the verified pairing flow continues. If no destination is selected, the driver is paired and the passenger is asked to choose a destination; the app does not falsely mark a trip as in progress. If a destination is already selected, a real ride record is started and the UI shows Riding.
 - Demo Scan buttons are removed from both passenger and scanner screens. Manual verification starts with VK-NBO-0842 prefilled.
 - Scanner helper text is reduced to: Align driver QR within frame.
-- ID & Proof now uses a horizontal graphite payment-card layout, with the actual QR printed on the card. Three VUKA logo treatments (Mono, Art 01, Art 02) can be selected.
-- Updated PWA app icon and Service Worker cache: vuka-ver-1-0-4-qr-id-brand.
+- ID & Proof keeps the horizontal graphite payment-card layout and on-card QR. The black-and-white VUKA logo is now the default primary identity; the discontinued pointillist Art 01 logo has been removed. One alternate Coastal treatment remains optional.
+- Updated PWA app icon and Service Worker cache: vuka-ver-1-0-5-black-primary.
 
 Camera scanning requires HTTPS (or localhost), browser camera permission, the html5-qrcode CDN, and a network connection to the active public driver registry. The sample ID VK-NBO-0842 verifies only while that driver remains Active in the connected Supabase registry.
+
+
+Brand revision: the black rounded-square VUKA wordmark is the default across the app, PWA icon and official ID. The uploaded pointillist logo has been removed from the app and package.

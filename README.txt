@@ -31,8 +31,9 @@ If this is a brand-new Supabase project, run the SQL files in this order:
   3. PASSENGER_EXPERIENCE_MIGRATION.sql
   4. VUKA_V1_FINAL_MIGRATION.sql
 
-If the first three SQL files were already run for the existing VUKA project,
-run ONLY VUKA_V1_FINAL_MIGRATION.sql.
+If the existing VUKA project already has the initial schema and passenger
+migrations, run VUKA_V1_FINAL_MIGRATION.sql only when it has not already been
+applied, then run VUKA_SMART_METER_MIGRATION.sql once.
 
 Supabase Authentication must have Anonymous Sign-Ins enabled for the app's
 passwordless demo and passenger guest sessions. The browser uses the project's
@@ -121,3 +122,27 @@ Camera scanning requires HTTPS (or localhost), browser camera permission, the ht
 
 
 Brand revision: the black rounded-square VUKA wordmark is the default across the app, PWA icon and official ID. The uploaded pointillist logo has been removed from the app and package.
+
+
+VER.1.0.6 SMART METER UPDATE
+- The fixed official black Vuka icon is used in all workspaces and ID/proof cards.
+- The Passenger shell renders before Leaflet, which loads asynchronously over a light-grey map canvas.
+- iOS viewport zoom is disabled and form controls use 16px minimum text.
+- Street rides can start after verified bike QR scan without a destination; GPS distance and elapsed time update the fair meter.
+- Quick destination chips: CBD, Westlands, Kilimani, Sarit Centre, Yaya Centre and JKIA.
+
+SUPABASE ACTION REQUIRED
+Run VUKA_SMART_METER_MIGRATION.sql once in Supabase SQL Editor after your existing VUKA migrations and before publishing this app version.
+Fare formula shown in the app: KES 50 base + KES 35/km + KES 2/min, rounded up to the next KES 10. GPS permission is needed for distance measurement; without GPS the time-based meter still runs and the app indicates GPS status.
+
+
+VER.1.0.6 — SMART METER / iOS / FAST SHELL
+- The black rounded-square Vuka icon is fixed as the only official logo across Passenger, Driver, Chairman, the ID card and the PWA.
+- The exact iOS viewport setting disables user zoom; input, select and textarea controls use at least 16px text. Horizontal overflow is locked.
+- Passenger first paint renders the map sheet and controls immediately. Leaflet CSS/JS are injected asynchronously after the first render; the map canvas is light grey while loading.
+- Scanning a verified driver QR with no destination starts a street meter ride. GPS distance and elapsed time are displayed live. The UI fare is KES 50 base + KES 35/km + KES 2/min, rounded up to the next KES 10.
+- GPS start coordinates are nullable until a real GPS fix is acquired, preventing the Nairobi map fallback coordinate from being counted as passenger travel.
+- Quick destination chips are CBD, Westlands, Kilimani, Sarit Centre, Yaya Centre and JKIA. Choosing one before scanning retains the fixed destination fare workflow.
+- Server elapsed time for meter fares is derived from the ride created_at timestamp. GPS distance is supplied by the passenger device and should be field-tested for accuracy before commercial launch.
+- Run VUKA_SMART_METER_MIGRATION.sql once in Supabase SQL Editor after existing VUKA schema, entry-flow and passenger-experience migrations. This adds the three smart-meter RPCs and preserves the existing completed-ride ledger trigger.
+- Service Worker cache: vuka-ver-1-0-6-smart-meter.

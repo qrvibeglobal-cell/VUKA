@@ -190,3 +190,13 @@ VUKA VER.1.0.14 — WALLET QR / NO MAP
 - Fare is explicitly labelled as a non-binding estimate.
 - Hardware Back closes the active QR / ID modal before navigating away.
 - Existing Driver ledger, ID card, Chairman roster/ledger, A4 sticker printing and Smart Meter RPCs are retained.
+
+
+VUKA VER.1.0.15 — WALLET QR LITE
+- Leaflet/map library and map container are absent from the passenger build.
+- QR library is loaded on demand when the scanner is opened.
+- Blur/backdrop filters and box shadows are disabled throughout the app for low-cost devices.
+- All form inputs/selects enforce a 16px minimum font size; viewport and 100dvh shell are locked.
+- Offline sample driver VK-NBO-0842 runs a clearly labelled simulated meter with auto-counting distance/time. No demo ride is uploaded or treated as a live verification/payment.
+- Live driver QR verification and meter rides continue to use the Supabase registry/RPCs.
+- Service worker cache: vuka-ver-1-0-15-wallet-qr-lite.

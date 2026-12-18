@@ -2,7 +2,7 @@
   "id": "./",
   "name": "VUKA — Mobility. Money. Safety.",
   "short_name": "VUKA",
-  "description": "Cloud-powered mobility, safety and business tools for Nairobi boda boda drivers and passengers.",
+  "description": "VUKA — lightweight QR ride verification, fare estimation, safety and business tools for Nairobi.",
   "lang": "en-KE",
   "start_url": "./",
   "scope": "./",

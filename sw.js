@@ -1,7 +1,7 @@
-/* VUKA Ver.1.0.13 — compact map-first destination panel and primary QR navigation; app-shell cache only.
+/* VUKA Ver.1.0.14 — lightweight Wallet-style QR-first passenger app; no map assets; app-shell cache only.
    Operational records are never stored in Cache Storage or browser local storage.
    Only the static app shell is cached for offline launch. */
-const CACHE_NAME = 'vuka-ver-1-0-13-map-first-qr-primary';
+const CACHE_NAME = 'vuka-ver-1-0-14-wallet-qr-no-map';
 const APP_SHELL = [
   './',
   './index.html',

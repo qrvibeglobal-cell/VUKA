@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#F4F4F5">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="color-scheme" content="light">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -271,514 +271,99 @@
     }
 
 
-    /* ------------------------------------------------------------------
-       VUKA PASSENGER MAP APP — full-screen map, floating controls,
-       compact bottom sheet and persistent mobile tab bar.
-       ------------------------------------------------------------------ */
-    body.passenger-map-app{background:#fff;overflow:hidden;min-height:100dvh}
-    body.passenger-map-app>.topbar,
-    body.passenger-map-app>#mode-nav,
-    body.passenger-map-app>.footer{display:none!important}
-    body.passenger-map-app>#main.main{position:fixed;inset:0;width:100%;height:100dvh;height:100svh;max-width:none;margin:0;padding:0;overflow:hidden;background:#F4F4F5;z-index:1}
-    .passenger-app-shell{position:relative;width:100%;height:100%;min-height:100dvh;overflow:hidden;background:#F4F4F5;isolation:isolate}
-    #passenger-map{position:absolute;inset:0;z-index:0;background:#ECEDEF}
-    #passenger-map.hidden{display:none!important}
-    .passenger-map-lite{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;background:#F4F4F5;color:#0A192F;padding:100px 28px 330px;text-align:center}
-    .passenger-map-lite[hidden],.passenger-map-fallback[hidden]{display:none!important}
-    .passenger-map-lite-inner{max-width:300px}
-    .passenger-map-lite-mark{width:54px;height:54px;margin:0 auto 16px;border-radius:50%;background:#0A192F;color:#fff;display:grid;place-items:center;font-size:23px;font-weight:700}
-    .passenger-map-lite-title{font-size:17px;font-weight:760;letter-spacing:-.035em;margin-bottom:6px}
-    .passenger-map-lite-copy{font-size:12px;line-height:1.5;color:#71717A}
-    .passenger-map-fallback{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 30px 330px;color:#71717A;font-size:12px;line-height:1.5;pointer-events:none}
-    .passenger-map-header{position:absolute;z-index:500;top:calc(env(safe-area-inset-top) + 11px);left:13px;right:13px;display:flex;align-items:center;justify-content:space-between;gap:9px;pointer-events:none}
-    .passenger-map-brand,.passenger-map-actions{display:flex;align-items:center;gap:8px;pointer-events:auto}
-    .map-brand-pill,.map-control-pill{height:43px;border:1px solid rgba(228,228,231,.9);border-radius:14px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 3px 16px rgba(10,25,47,.08);display:flex;align-items:center}
-    .map-brand-pill{padding:0 13px 0 10px;gap:8px}
-    .map-brand-pill img{height:26px;width:auto;max-width:38px;object-fit:contain}
-    .map-brand-pill strong{font-size:14px;letter-spacing:.1em;color:#0A192F;font-weight:850}
-    .map-control-pill{border:0;padding:0 12px;color:#0A192F;font-size:11px;font-weight:750;gap:7px}
-    .map-control-pill:active{transform:scale(.98)}
-    .map-language{gap:8px;min-width:78px;justify-content:center}
-    .map-language .on{color:#0A192F}
-    .map-language span:not(.on){color:#A1A1AA}
-    .map-eco{min-width:72px;justify-content:center}
-    .map-eco.active{background:#0A192F;color:#fff}
-    .passenger-bottom-sheet{position:absolute;z-index:550;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom));margin:0 auto;width:100%;max-width:660px;max-height:min(48dvh,440px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:21px 21px 0 0;padding:9px 18px 15px;box-shadow:0 -5px 28px rgba(10,25,47,.11);scrollbar-width:thin;scrollbar-color:#D4D4D8 transparent}
-    .sheet-handle{height:4px;width:36px;border-radius:99px;background:#D4D4D8;margin:0 auto 13px}
-    .sheet-route-row{display:grid;grid-template-columns:22px minmax(0,1fr) 32px;align-items:stretch;gap:9px;background:#F4F4F5;border-radius:13px;padding:8px 10px;min-height:88px}
-    .sheet-route-track{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:7px 0}
-    .sheet-route-track:before{content:"";position:absolute;top:20px;bottom:20px;width:1px;background:#A1A1AA}
-    .sheet-route-origin,.sheet-route-destination{position:relative;z-index:1;display:block;width:9px;height:9px}
-    .sheet-route-origin{border:2px solid #0A192F;background:#fff;border-radius:50%}
-    .sheet-route-destination{width:8px;height:8px;background:#0A192F;border-radius:1px}
-    .sheet-route-fields{min-width:0;display:flex;flex-direction:column;justify-content:space-between}
-    .sheet-route-field{min-height:35px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-    .sheet-route-field label{font-size:10px;color:#71717A;font-weight:650;min-width:68px}
-    .sheet-route-field select{min-width:0;max-width:100%;width:100%;height:33px;border:0;outline:0;background:transparent;appearance:none;-webkit-appearance:none;color:#18181B;font-size:14px;font-weight:700;text-align:right;padding:0 18px 0 4px;background-image:linear-gradient(45deg,transparent 50%,#71717A 50%),linear-gradient(135deg,#71717A 50%,transparent 50%);background-position:calc(100% - 5px) 14px,calc(100% - 1px) 14px;background-size:4px 4px,4px 4px;background-repeat:no-repeat}
-    .sheet-route-divider{height:1px;background:#E4E4E7;margin-left:0}
-    .sheet-swap{align-self:center;width:31px;height:31px;border:0;border-radius:50%;background:#fff;color:#0A192F;font-size:17px;display:grid;place-items:center}
-    .destination-chips{display:flex;align-items:center;gap:7px;margin:9px 0 0 30px;overflow-x:auto;scrollbar-width:none}
-    .destination-chips::-webkit-scrollbar{display:none}
-    .destination-chip{border:0;border-radius:999px;background:#F4F4F5;color:#52525B;padding:7px 12px;font-size:10px;font-weight:700;white-space:nowrap}
-    .destination-chip.active{background:#E7EBF0;color:#0A192F}
-    .destination-prompt{margin:11px 0 1px 30px;color:#A1A1AA;font-size:11px}
-    .sheet-fare-action{display:grid;grid-template-columns:minmax(0,1fr) minmax(152px,48%);align-items:center;gap:12px;margin-top:12px}
-    .sheet-fare-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
-    .sheet-fare-price{color:#0A192F;font-size:clamp(27px,7vw,34px);line-height:1;font-weight:820;letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap}
-    .sheet-fare-meta{color:#71717A;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-    .sheet-primary-button{width:100%;height:50px;min-height:50px;border:0;border-radius:12px;background:#0A192F;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:750;padding:0 11px;white-space:nowrap}
-    .sheet-primary-button:disabled{background:#A1A1AA;color:#fff;opacity:1}
-    .sheet-primary-button svg{width:17px;height:17px;flex:none}
-    .sheet-driver-row{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 0;border-top:1px solid #E4E4E7}
-    .sheet-driver-avatar{width:35px;height:35px;border-radius:50%;background:#F4F4F5;color:#0A192F;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
-    .sheet-driver-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-    .sheet-driver-copy strong{font-size:12px;color:#18181B;font-weight:720}
-    .sheet-driver-copy span{font-size:10px;color:#71717A}
-    .sheet-driver-state{font-size:9px;font-weight:800;color:#059669;white-space:nowrap}
-    .sheet-secondary-row{display:flex;align-items:center;justify-content:center;gap:20px;padding:10px 0 0}
-    .sheet-text-action{border:0;background:transparent;color:#71717A;padding:4px 2px;font-size:11px;font-weight:650}
-    .sheet-text-action:active{color:#0A192F}
-    .sheet-status-line{padding:10px 0 0;color:#059669;font-size:11px;font-weight:700}
-    .sheet-view-title{font-size:17px;letter-spacing:-.035em;font-weight:780;color:#0A192F;margin:0 0 11px}
-    .sheet-view-subtitle{font-size:11px;color:#71717A;margin:0 0 12px}
-    .safety-trip-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #E4E4E7}
-    .safety-trip-main{min-width:0;flex:1}
-    .safety-trip-main strong{display:block;font-size:12px;color:#18181B;font-weight:700}
-    .safety-trip-main span{display:block;font-size:10px;color:#71717A;margin-top:4px}
-    .safety-share-button{width:100%;height:48px;background:#0A192F;border:0;border-radius:12px;color:#fff;font-size:12px;font-weight:750;margin-top:10px}
-    .workspace-choice{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px;border:0;border-top:1px solid #E4E4E7;background:#fff;text-align:left;color:#18181B}
-    .workspace-choice strong{display:block;font-size:14px;font-weight:720}
-    .workspace-choice span{display:block;font-size:10px;color:#71717A;margin-top:4px}
-    .workspace-choice b{font-size:19px;font-weight:400;color:#A1A1AA}
-    .passenger-tabbar{position:absolute;z-index:600;left:0;right:0;bottom:0;height:calc(68px + env(safe-area-inset-bottom));padding:7px 5px calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(255,255,255,.98);border-top:1px solid #E4E4E7;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-    .passenger-tab{border:0;background:transparent;color:#A1A1AA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:9px;font-weight:700;min-width:0;padding:3px 0}
-    .passenger-tab svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
-    .passenger-tab.active{color:#0A192F}
-    .passenger-tab.active span{font-weight:800}
-    .passenger-tab:active{transform:scale(.97)}
-    .passenger-map-app .leaflet-container{font-family:Inter,ui-sans-serif,system-ui,sans-serif;outline:0}
-    .passenger-map-app .leaflet-control-attribution{margin:0!important;padding:2px 5px!important;background:rgba(255,255,255,.88)!important;border-radius:5px 0 0 5px!important;font-size:9px!important;color:#52525B!important}
-    .passenger-map-app .leaflet-bottom.leaflet-right{top:62px;right:7px;bottom:auto;left:auto}
-    .passenger-map-app .leaflet-control-attribution a{color:#0A192F!important;text-decoration:underline}
-    .passenger-map-app .leaflet-control-zoom{border:0!important;box-shadow:0 2px 12px rgba(10,25,47,.12)!important;border-radius:10px!important;overflow:hidden}
-    .passenger-map-app .leaflet-control-zoom a{color:#0A192F!important;border:0!important}
-    .vuka-leaflet-pin{background:transparent;border:0}
-    .vuka-pickup-pin{width:24px;height:24px;background:#0A192F;border:4px solid #fff;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);box-shadow:0 2px 9px rgba(10,25,47,.28);position:relative}
-    .vuka-pickup-pin:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;left:5px;top:5px}
-    .vuka-destination-pin{width:22px;height:22px;background:#059669;border:4px solid #fff;border-radius:5px;box-shadow:0 2px 9px rgba(10,25,47,.22);transform:rotate(45deg)}
-    .vuka-bike-pin{width:24px;height:24px;border-radius:50%;background:#0A192F;border:2px solid rgba(255,255,255,.98);box-shadow:0 2px 8px rgba(10,25,47,.2);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800}
-    .vuka-bike-pin:before{content:"";display:block;width:5px;height:5px;border-radius:50%;background:#fff}
-    .vuka-route-tooltip{font-size:10px;font-weight:700;color:#0A192F}
-    .passenger-map-app .modal-root{z-index:1200}
-    .passenger-map-app #toast-root{z-index:1400}
-    body.eco-mode .passenger-map-app .passenger-map-header .map-control-pill{box-shadow:none}
-    body.eco-mode .passenger-app-shell .passenger-bottom-sheet{box-shadow:none;border:1px solid #D4D4D8}
-    @media(min-width:700px){
-      .passenger-bottom-sheet{bottom:calc(74px + env(safe-area-inset-bottom));max-width:590px;border-radius:21px 21px 0 0}
-      .passenger-map-header{left:max(18px,calc((100vw - 1080px)/2));right:max(18px,calc((100vw - 1080px)/2))}
-    }
-    @media(max-width:420px){
-      .passenger-map-header{left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px)}
-      .map-brand-pill,.map-control-pill{height:40px;border-radius:12px}
-      .map-brand-pill{padding:0 10px 0 8px;gap:6px}
-      .map-brand-pill img{height:24px;max-width:33px}
-      .map-brand-pill strong{font-size:13px}
-      .map-control-pill{font-size:10px;padding:0 9px}
-      .map-eco{min-width:65px}
-      .passenger-bottom-sheet{padding-left:14px;padding-right:14px;max-height:49dvh}
-      .sheet-fare-action{grid-template-columns:minmax(0,1fr) minmax(145px,49%);gap:8px}
-      .sheet-fare-price{font-size:29px}
-      .sheet-primary-button{font-size:11px;padding:0 8px}
-      .destination-chips{margin-left:27px}
-    }
-    @media(max-height:720px){
-      .passenger-bottom-sheet{max-height:52dvh;padding-top:7px;padding-bottom:10px}
-      .sheet-handle{margin-bottom:9px}
-      .sheet-route-row{min-height:80px}
-      .sheet-route-field{min-height:31px}
-      .sheet-fare-action{margin-top:8px}
-      .passenger-tabbar{height:calc(62px + env(safe-area-inset-bottom));padding-bottom:calc(5px + env(safe-area-inset-bottom))}
-      .passenger-bottom-sheet{bottom:calc(62px + env(safe-area-inset-bottom))}
-    }
-
-  
-    /* Passenger place search + recurring rider safety experience */
-    .sheet-route-fields{overflow:visible;}
-    .sheet-route-row{overflow:visible;}
-    .sheet-place-field{position:relative;z-index:5;display:block;padding:4px 0;}
-    .sheet-place-field:focus-within{z-index:30;}
-    .sheet-place-field label{display:block;font-size:10px;color:#71717A;font-weight:700;margin:0 0 2px;}
-    .sheet-place-input-line{display:flex;align-items:center;gap:8px;min-height:32px;}
-    .sheet-place-input-line input{display:block;flex:1;min-width:0;height:31px;padding:0;border:0;outline:0;background:transparent;color:#18181B;font-size:14px;font-weight:680;text-overflow:ellipsis;}
-    .sheet-place-input-line input::placeholder{color:#A1A1AA;font-weight:520;font-size:12px;}
-    .gps-button{width:31px;height:31px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:#0A192F;}
-    .gps-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
-    .place-suggestions{position:absolute;z-index:80;top:calc(100% + 6px);left:-8px;right:-8px;max-height:220px;overflow:auto;border:1px solid #E4E4E7;border-radius:13px;background:rgba(255,255,255,.99);box-shadow:0 12px 32px rgba(10,25,47,.15);padding:6px;}
-    .place-suggestions[hidden]{display:none!important;}
-    .place-suggestion-heading{padding:7px 9px 5px;color:#A1A1AA;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;}
-    .place-suggestion{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:9px;padding:9px;background:#fff;color:#18181B;}
-    .place-suggestion:active,.place-suggestion:hover{background:#F4F4F5;}
-    .place-suggestion-icon{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:#F4F4F5;color:#0A192F;font-size:14px;}
-    .place-suggestion-copy{display:block;min-width:0;flex:1;}
-    .place-suggestion-copy strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#18181B;font-size:12px;font-weight:700;}
-    .place-suggestion-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px;color:#A1A1AA;font-size:10px;}
-    .place-suggestion-empty{padding:13px 10px;color:#71717A;font-size:11px;}
-    .pickup-hint{margin:6px 0 0 31px;color:#A16207;font-size:10px;font-weight:650;}
-    .map-tap-hint{margin:8px 0 0 31px;color:#A1A1AA;font-size:10px;}
-    .sheet-fare-official{color:#059669;font-size:9px;font-weight:800;letter-spacing:.015em;}
-    .safety-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 12px;}
-    .safety-panel-head .sheet-view-title{margin:0;}
-    .safety-panel-head .sheet-view-subtitle{margin:4px 0 0;}
-    .safety-shield{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:#ECFDF5;color:#059669;font-size:15px;font-weight:850;}
-    .passenger-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:15px 0 16px;border-top:1px solid #E4E4E7;border-bottom:1px solid #E4E4E7;}
-    .passenger-stat{display:flex;flex-direction:column;gap:5px;min-width:0;}
-    .passenger-stat>span{color:#71717A;font-size:10px;font-weight:650;}
-    .passenger-stat>strong{color:#0A192F;font-size:25px;line-height:1.05;font-weight:790;letter-spacing:-.055em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
-    .passenger-stat>small{font-size:9px;line-height:1.35;color:#A1A1AA;}
-    .emergency-contact-form{padding:17px 0 14px;border-bottom:1px solid #E4E4E7;}
-    .emergency-form-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px;}
-    .emergency-form-label strong{color:#18181B;font-size:13px;font-weight:750;}
-    .emergency-form-label span{color:#A1A1AA;font-size:10px;}
-    .emergency-input-row{display:flex;gap:8px;align-items:center;}
-    .emergency-input-row .field{min-width:0;flex:1;height:43px;min-height:43px;border:0;border-radius:9px;background:#F4F4F5;padding:0 12px;font-size:13px;}
-    .emergency-save{height:43px;padding:0 17px;border:0;border-radius:10px;background:#0A192F;color:white;font-size:11px;font-weight:750;}
-    .emergency-note{margin:7px 0 0;color:#A1A1AA;font-size:9px;}
-    .passenger-history-head{display:flex;align-items:center;justify-content:space-between;padding:15px 0 7px;}
-    .passenger-history-head strong{font-size:13px;color:#18181B;font-weight:750;}
-    .passenger-history-head span{font-size:10px;color:#A1A1AA;font-variant-numeric:tabular-nums;}
-    .passenger-trip-history{max-height:210px;overflow:auto;}
-    .passenger-empty-history{padding:18px 0;color:#A1A1AA;font-size:11px;}
-    /* Safety & Trips sheet: keep the savings explanation clear of the map edge. */
-    .passenger-bottom-sheet.safety-view{
-      padding:28px 20px 28px;
-      max-height:min(68dvh,620px);
-      scroll-padding-top:28px;
-    }
-    .passenger-bottom-sheet.safety-view .passenger-stat>small{
-      display:block;
-      line-height:1.55;
-      padding-top:2px;
-      overflow:visible;
-      white-space:normal;
-      overflow-wrap:anywhere;
-    }
-    @media(max-width:420px){
-      .passenger-bottom-sheet.safety-view{padding:24px 15px 28px;max-height:min(68dvh,620px);}
-      .place-suggestions{max-height:205px;}
-      .passenger-stat>strong{font-size:23px;}
-      .emergency-form-label{align-items:flex-start;flex-direction:column;gap:3px;}
-    }
-
-
-/* VUKA Ver.1.0 workspace navigation and production utilities */
-.workspace-tabbar{position:fixed;z-index:950;left:0;right:0;bottom:0;height:calc(66px + env(safe-area-inset-bottom));padding:7px 8px calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:rgba(255,255,255,.97);border-top:1px solid #E4E4E7;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.workspace-tab{border:0;background:transparent;color:#A1A1AA;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:750;min-width:0;border-radius:12px}
-.workspace-tab svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.workspace-tab.active{color:#0A192F;background:#F4F4F5}
-.workspace-tab.active span{font-weight:900}
-body:not(.passenger-map-app) #main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-body.passenger-map-app .passenger-tabbar{display:none}
-.driver-subtabs-v1{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#F4F4F5;border-radius:12px;padding:4px;margin:0 0 16px;position:sticky;top:54px;z-index:30}
-.driver-subtabs-v1 .subtab{padding:10px 5px;border-radius:9px;text-align:center;font-size:11px}
-.driver-subtabs-v1 .subtab.active{background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.08);color:#0A192F}
-.id-proof-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
-.id-proof-card{max-width:620px;margin:0 auto}
-.id-proof-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.demo-reset-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 92px;padding:12px 0;border-top:1px solid #E4E4E7;color:#8B929C;font-size:11px}
-.demo-reset-row button{border:0;background:transparent;color:#64748B;text-decoration:underline;text-underline-offset:3px;padding:7px;font-weight:750}
-#qr-reader{width:100%;min-height:245px;border:0!important;background:#07172B;border-radius:10px;overflow:hidden}
-#qr-reader video{width:100%!important;max-height:340px;object-fit:cover;border-radius:10px}
-#qr-reader__dashboard{padding:8px!important;background:#fff;color:#0A192F}
-#qr-reader__dashboard_section_csr button,#qr-reader__dashboard_section_swaplink{background:#0A192F!important;color:#fff!important;border:0!important;border-radius:8px!important;padding:9px 12px!important}
-#qr-reader img{display:none!important}
-.qr-camera-shell{background:#0A192F;border-radius:12px;padding:8px;margin-bottom:12px}
-.qr-camera-note{color:#64748B;font-size:11px;line-height:1.5;margin:8px 0 13px}
-.sticker-print-source{display:none}
-@media(max-width:680px){
-  body:not(.passenger-map-app) #main{padding:14px 13px calc(100px + env(safe-area-inset-bottom))}
-  .driver-subtabs-v1{top:48px}
-  .driver-subtabs-v1 .subtab{font-size:10px;padding:10px 2px}
-  .id-proof-actions{grid-template-columns:1fr}
-  .workspace-tab{font-size:11px;gap:5px}
-}
-@media print{
-  .workspace-tabbar,.footer,.topbar,#modal-root{display:none!important}
-}
-
-
-/* VUKA identity card: credit-card proportions, graphite finish, real QR on-card. */
-.brand img,#brand-logo{height:34px;width:34px;max-width:34px;object-fit:cover;border-radius:8px}
-.map-brand-pill img{height:26px;width:26px;max-width:26px;object-fit:cover;border-radius:6px}
-.vuka-id-card{position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:680px;min-height:236px;aspect-ratio:1.586;border:1px solid #5D626B;border-radius:18px;padding:18px 20px 14px;color:#fff;background:radial-gradient(ellipse at 72% 8%,rgba(255,255,255,.16),transparent 34%),linear-gradient(118deg,#08090B 0%,#17191D 48%,#050608 100%);box-shadow:0 16px 34px rgba(2,6,23,.16)}
-.vuka-id-card::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 0 36%,rgba(255,255,255,.035) 36.2%,transparent 36.8% 100%)}
-.vuka-id-wave{position:absolute;z-index:-1;inset:0;width:100%;height:100%;opacity:.82;pointer-events:none}
-.vuka-id-wave path{fill:none;stroke:rgba(230,233,238,.68);stroke-width:1.05;stroke-linecap:round;filter:drop-shadow(0 1px 1px #000)}
-.vuka-id-card-top{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:9px}
-.vuka-id-chip{position:relative;width:48px;height:37px;flex:0 0 48px;border:1px solid rgba(255,255,255,.7);border-radius:7px;background:linear-gradient(135deg,#D8DCE2,#7E858E 52%,#E6E8EB);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
-.vuka-id-chip::before,.vuka-id-chip::after{content:"";position:absolute;background:rgba(32,37,44,.46)}
-.vuka-id-chip::before{left:33%;top:0;bottom:0;width:1px;box-shadow:16px 0 rgba(32,37,44,.46)}
-.vuka-id-chip::after{top:33%;left:0;right:0;height:1px;box-shadow:0 12px rgba(32,37,44,.46)}
-.vuka-id-brand{display:flex;align-items:center;gap:8px;text-align:right;margin-left:auto}
-.vuka-id-brand img{width:52px;height:52px;object-fit:cover;border:1px solid rgba(255,255,255,.3);border-radius:9px;background:#fff}
-.vuka-id-brand-copy{display:flex;flex-direction:column;gap:3px;align-items:flex-end}
-.vuka-id-brand-copy strong{font-size:16px;line-height:1;letter-spacing:.12em;font-weight:950}
-.vuka-id-brand-copy span{font-size:8px;letter-spacing:.14em;color:rgba(255,255,255,.72);font-weight:750}
-.vuka-id-card-main{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:end;gap:12px}
-.vuka-id-card-info{min-width:0;padding-bottom:2px}
-.vuka-id-eyebrow{font-size:8px;line-height:1.3;letter-spacing:.18em;color:rgba(255,255,255,.68);font-weight:850;text-transform:uppercase}
-.vuka-id-name{margin:5px 0 4px;font-size:clamp(17px,3.6vw,24px);line-height:1.02;letter-spacing:.045em;font-weight:650;color:#F8FAFC;white-space:normal;overflow-wrap:anywhere}
-.vuka-id-number{font-size:11px;letter-spacing:.12em;color:#E5E7EB;font-weight:850;overflow-wrap:anywhere}
-.vuka-id-meta{display:flex;flex-wrap:wrap;gap:8px 13px;margin-top:10px}
-.vuka-id-meta-item{min-width:0;display:flex;flex-direction:column;gap:2px}
-.vuka-id-meta-item span{font-size:7px;letter-spacing:.13em;color:rgba(255,255,255,.54);text-transform:uppercase;font-weight:800}
-.vuka-id-meta-item strong{max-width:190px;font-size:9px;line-height:1.25;color:#F3F4F6;font-weight:750;overflow-wrap:anywhere}
-.vuka-id-qr-panel{width:112px;justify-self:end;display:flex;flex-direction:column;align-items:center;gap:5px}
-.vuka-id-qr-paper{width:104px;height:104px;padding:6px;border-radius:7px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.vuka-id-qr-paper .qr-grid{width:92px;height:92px;display:grid;grid-template-columns:repeat(29,1fr);grid-template-rows:repeat(29,1fr)}
-.vuka-id-qr-paper .qr-cell{background:#fff}.vuka-id-qr-paper .qr-cell.on{background:#08090B}
-.vuka-id-qr-caption{font-size:7px;line-height:1.1;letter-spacing:.14em;color:rgba(255,255,255,.82);font-weight:850;text-align:center}
-.vuka-id-card-footer{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:7px;border-top:1px solid rgba(255,255,255,.22);font-size:7px;letter-spacing:.15em;color:rgba(255,255,255,.64);font-weight:850}
-.vuka-id-card-footer .status{color:#A7F3D0}
-.vuka-logo-picker{margin-top:15px}
-.vuka-logo-picker-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#71717A;font-weight:850;margin-bottom:8px}
-.vuka-logo-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.vuka-logo-option{display:flex;align-items:center;gap:8px;min-width:0;padding:8px;border:1px solid #E4E4E7;border-radius:10px;background:#fff;color:#3F3F46;text-align:left}
-.vuka-logo-option.active{border-color:#0A192F;box-shadow:inset 0 0 0 1px #0A192F;background:#FAFAFA}
-.vuka-logo-option img{width:38px;height:38px;flex:0 0 38px;border-radius:7px;object-fit:cover}
-.vuka-logo-option span{font-size:10px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.scanner-message:empty{display:none}.scanner-message{margin:8px 0 10px;color:#B45309;font-size:11px;line-height:1.45}
-@media(max-width:520px){
-  .vuka-id-card{min-height:220px;padding:14px 14px 11px;border-radius:15px}
-  .vuka-id-chip{width:41px;height:32px;flex-basis:41px}
-  .vuka-id-brand img{width:44px;height:44px}
-  .vuka-id-brand-copy strong{font-size:13px}.vuka-id-brand-copy span{font-size:7px}
-  .vuka-id-card-main{grid-template-columns:minmax(0,1fr) 94px;gap:7px}
-  .vuka-id-qr-panel{width:94px}.vuka-id-qr-paper{width:90px;height:90px;padding:5px}
-  .vuka-id-qr-paper .qr-grid{width:80px;height:80px}
-  .vuka-id-name{font-size:18px}.vuka-id-number{font-size:10px}.vuka-id-meta{gap:6px 8px;margin-top:8px}
-  .vuka-id-meta-item strong{font-size:8px;max-width:128px}.vuka-id-card-footer{margin-top:7px;padding-top:6px;font-size:6px}
-  .vuka-logo-options{gap:5px}.vuka-logo-option{flex-direction:column;align-items:flex-start;padding:7px;gap:5px}.vuka-logo-option img{width:100%;height:auto;aspect-ratio:1}.vuka-logo-option span{font-size:9px}
-}
-
-
-/* VUKA Ver.1.0.6 — iPhone layout lock, quick destinations and smart meter */
-html,body{width:100%;max-width:100%;overflow-x:hidden!important;overscroll-behavior-x:none;-webkit-text-size-adjust:100%;}
-body{overflow-x:hidden!important;}
+    
+/* VUKA Ver.1.0.14 — lightweight Wallet-style passenger experience. */
+html,body{width:100%;max-width:100%;height:100%;overflow-x:hidden!important;overscroll-behavior-x:none;-webkit-text-size-adjust:100%;}
+body.passenger-wallet-app{margin:0;background:#fff;overflow:hidden!important;height:100dvh;min-height:100dvh;}
+body.passenger-wallet-app>.topbar,body.passenger-wallet-app>#mode-nav,body.passenger-wallet-app>.footer{display:none!important;}
+body.passenger-wallet-app>#main.main{position:fixed;inset:0;width:100%;height:100dvh;min-height:100dvh;max-width:none;margin:0;padding:0;overflow:hidden;background:#fff;z-index:1;}
+.passenger-wallet-shell{box-sizing:border-box;width:100%;height:100dvh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#0F172A;padding-top:env(safe-area-inset-top);}
+.wallet-header{height:54px;min-height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #E2E8F0;background:#fff;}
+.wallet-brand{display:flex;align-items:center;gap:9px;min-width:0;}
+.wallet-brand img{display:block;width:30px;height:30px;object-fit:cover;border-radius:8px;border:1px solid #E2E8F0;}
+.wallet-brand strong{font-size:14px;letter-spacing:.12em;font-weight:850;color:#0F172A;}
+.wallet-language{height:30px;padding:0 11px;border:1px solid #E2E8F0;border-radius:999px;background:#fff;color:#475569;font-size:10px;font-weight:750;display:flex;align-items:center;gap:7px;}
+.wallet-language .on{color:#0A192F;font-weight:900;}
+.wallet-main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:16px 18px 12px;display:flex;flex-direction:column;gap:13px;background:#fff;}
+.wallet-ready-card{background:#0A192F;color:#fff;border:1px solid #0A192F;border-radius:22px;padding:19px 18px 18px;display:flex;flex-direction:column;gap:15px;}
+.wallet-ready-kicker{font-size:9px;line-height:1.2;font-weight:850;letter-spacing:.16em;color:#CAD5E3;text-transform:uppercase;}
+.wallet-ready-title{margin:0;font-size:22px;line-height:1.1;letter-spacing:-.04em;font-weight:850;color:#fff;}
+.wallet-ready-subtitle{margin:0;color:#D2DAE5;font-size:11px;line-height:1.4;font-weight:500;}
+.wallet-scan-button{width:100%;min-height:58px;border:0;border-radius:15px;background:#fff;color:#0A192F;display:flex;align-items:center;justify-content:center;gap:11px;font-size:16px;line-height:1.1;font-weight:850;letter-spacing:-.01em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.wallet-scan-button:active{background:#EAF0F7;}
+.wallet-scan-button svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.wallet-share-link{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:2px 1px;border:0;background:transparent;color:#0A192F;font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.wallet-share-link svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.wallet-fare-card{border:1px solid #E2E8F0;border-radius:17px;background:#fff;padding:13px 13px 12px;display:flex;flex-direction:column;gap:10px;}
+.wallet-fare-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.wallet-fare-title{margin:0;font-size:12px;font-weight:850;color:#0F172A;letter-spacing:.02em;}
+.wallet-fare-note{font-size:9px;color:#64748B;white-space:nowrap;}
+.wallet-area-row{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:8px;min-width:0;}
+.wallet-area-label{font-size:9px;letter-spacing:.11em;color:#64748B;font-weight:850;}
+.wallet-area-options{display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;padding:1px 1px 3px;min-width:0;}
+.wallet-area-options::-webkit-scrollbar{display:none;}
+.wallet-area-chip{flex:0 0 auto;min-height:30px;padding:0 10px;border:1px solid #E2E8F0;border-radius:999px;background:#fff;color:#334155;font-size:10px;font-weight:700;white-space:nowrap;}
+.wallet-area-chip.selected{background:#0A192F;border-color:#0A192F;color:#fff;}
+.wallet-fare-result{border-top:1px solid #E2E8F0;padding-top:9px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.wallet-fare-result-copy{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.wallet-fare-result-label{font-size:9px;font-weight:850;color:#64748B;letter-spacing:.08em;text-transform:uppercase;}
+.wallet-fare-result-note{font-size:9px;line-height:1.3;color:#94A3B8;}
+.wallet-fare-amount{font-size:22px;line-height:1;font-weight:850;letter-spacing:-.045em;color:#0A192F;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.wallet-disclaimer{flex:0 0 auto;padding:4px 14px 5px;text-align:center;font-size:8px;line-height:1.25;color:#94A3B8;background:#fff;}
+.workspace-tabbar.passenger-only-tabs{position:relative;z-index:20;flex:0 0 auto;height:56px;min-height:56px;display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0;padding:3px 10px calc(3px + env(safe-area-inset-bottom));border-top:1px solid #E2E8F0;background:#fff;box-shadow:none;}
+.workspace-tabbar.passenger-only-tabs .workspace-tab{min-width:0;border:0;border-radius:12px;background:transparent;color:#64748B;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;font-size:11px;font-weight:650;}
+.workspace-tabbar.passenger-only-tabs .workspace-tab svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.workspace-tabbar.passenger-only-tabs .workspace-tab.active{color:#0A192F;background:#F1F5F9;font-weight:850;}
+.wallet-meter-box{display:flex;flex-direction:column;gap:12px;}
+.wallet-meter-total{display:flex;flex-direction:column;gap:4px;}
+.wallet-meter-total span{font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:#C7D2E0;font-weight:800;}
+.wallet-meter-total strong{font-size:34px;line-height:1.05;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:#fff;}
+.wallet-meter-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.wallet-meter-stat{padding:9px;border:1px solid #33445C;border-radius:11px;display:flex;flex-direction:column;gap:3px;}
+.wallet-meter-stat span{font-size:9px;color:#C7D2E0;}
+.wallet-meter-stat strong{font-size:15px;color:#fff;font-variant-numeric:tabular-nums;}
+.wallet-meter-status{font-size:9px;color:#B9D6CA;}
+.wallet-meter-complete{width:100%;height:43px;border:1px solid #E2E8F0;border-radius:12px;background:#fff;color:#0A192F;font-size:13px;font-weight:850;}
+.wallet-safety-card{border:1px solid #E2E8F0;border-radius:17px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:14px;}
+.wallet-safety-card .sheet-handle{display:none!important;}
+.wallet-safety-card .safety-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.wallet-safety-card .sheet-view-title{margin:0;font-size:19px;color:#0F172A;font-weight:850;}
+.wallet-safety-card .sheet-view-subtitle{margin:4px 0 8px;font-size:11px;color:#64748B;}
+.wallet-safety-card .passenger-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.wallet-safety-card .passenger-stat{padding:11px;border:1px solid #E2E8F0;border-radius:12px;display:flex;flex-direction:column;gap:4px;}
+.wallet-safety-card .passenger-stat>span{font-size:10px;color:#64748B;}
+.wallet-safety-card .passenger-stat>strong{font-size:20px;color:#0A192F;}
+.wallet-safety-card .passenger-stat>small{font-size:9px;line-height:1.35;color:#94A3B8;}
+.wallet-safety-card .safety-share-button{min-height:42px;border:1px solid #E2E8F0;border-radius:12px;background:#fff;color:#0A192F;font-size:12px;font-weight:800;}
+.wallet-safety-card .emergency-contact-form{border:1px solid #E2E8F0;border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:8px;}
+.wallet-safety-card .emergency-form-label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#334155;}
+.wallet-safety-card .emergency-form-label span,.wallet-safety-card .emergency-note{font-size:9px;color:#94A3B8;}
+.wallet-safety-card .emergency-input-row{display:flex;gap:7px;}
+.wallet-safety-card .emergency-input-row .field{min-width:0;flex:1;height:40px;font-size:16px!important;}
+.wallet-safety-card .emergency-save{padding:0 12px;border:1px solid #E2E8F0;border-radius:10px;background:#0A192F;color:#fff;font-size:11px;font-weight:800;}
+.wallet-safety-card .passenger-history-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#334155;}
+.wallet-safety-card .passenger-history-head span{font-size:9px;color:#94A3B8;}
+.wallet-safety-card .passenger-trip-history{display:flex;flex-direction:column;gap:8px;}
+.wallet-safety-card .safety-trip-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid #E2E8F0;}
+.wallet-safety-card .safety-trip-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;}
+.wallet-safety-card .safety-trip-main strong{font-size:11px;color:#0F172A;}
+.wallet-safety-card .safety-trip-main span{font-size:9px;color:#64748B;}
+.wallet-safety-card .safety-shield{width:30px;height:30px;border:1px solid #E2E8F0;border-radius:50%;display:grid;place-items:center;color:#059669;font-size:13px;font-weight:850;}
+.wallet-safety-card .sheet-text-action{font-size:10px;color:#0A192F;background:none;border:0;text-decoration:underline;padding:0;}
+.qr-camera-shell{position:relative;background:#0B1220;border:1px solid #E2E8F0;border-radius:16px;padding:8px;overflow:hidden;}
+#qr-reader{width:100%!important;min-height:260px!important;aspect-ratio:1/1;max-height:min(76vw,390px);background:#0B1220!important;border:0!important;border-radius:12px!important;overflow:hidden;position:relative;}
+#qr-reader video{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;background:#0B1220!important;border-radius:12px!important;}
+#qr-reader__scan_region{min-height:240px!important;position:relative!important;}
+#qr-reader__scan_region video{object-fit:contain!important;}
+#qr-reader__dashboard{padding:10px 6px 4px!important;background:#0B1220!important;color:#fff!important;}
+#qr-reader__dashboard_section_csr span{color:#fff!important;}
+#qr-reader::after{content:"";position:absolute;z-index:6;pointer-events:none;width:min(66vw,238px);aspect-ratio:1/1;top:50%;left:50%;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.95);border-radius:22px;}
+.qr-camera-note{text-align:center;font-size:12px;font-weight:700;color:#475569;margin:10px 0 8px;}
+/* Low-cost rendering: no blur filters or heavy shadows in passenger UI. */
+.passenger-wallet-app *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;}
 input,select,textarea{font-size:16px!important;}
-.passenger-app-shell,#main,.passenger-bottom-sheet{max-width:100vw;}
-.passenger-map-loading{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#F4F4F5;pointer-events:none;transition:opacity .18s ease;}
-.passenger-map-loading[hidden]{display:none!important;}
-.map-loading-mark{width:38px;height:38px;border-radius:11px;background:#0A0A0A;display:block;position:relative;box-shadow:0 4px 16px rgba(0,0,0,.08);}
-.map-loading-mark:after{content:'V';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:23px;font-weight:850;letter-spacing:-.08em;}
-#passenger-map{background:#F4F4F5!important;}
-.passenger-bottom-sheet{max-height:min(68svh,620px)!important;padding:15px 18px calc(18px + env(safe-area-inset-bottom))!important;}
-.quick-destination-block{margin:10px 0 2px;padding:2px 0 8px;}
-.quick-destination-heading{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#71717A;margin:0 0 9px;}
-.quick-destination-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
-.quick-destination-chip{min-width:0;min-height:42px;padding:8px 7px;border:1px solid #E4E4E7;border-radius:11px;background:#F4F4F5;color:#18181B;font-size:12px;font-weight:750;line-height:1.15;white-space:normal;overflow-wrap:anywhere;}
-.quick-destination-chip:active{transform:scale(.98);}
-.quick-destination-chip.selected{border-color:#0A192F;background:#0A192F;color:#fff;}
-.sheet-place-static{min-height:34px;display:flex;align-items:center;color:#52525B;font-size:13px;font-weight:650;}
-.sheet-meter-live{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;padding:3px 0;}
-.sheet-meter-primary{display:flex;flex-direction:column;gap:2px;}
-.sheet-meter-primary>span{font-size:10px;font-weight:750;color:#71717A;letter-spacing:.04em;text-transform:uppercase;}
-.sheet-meter-primary>strong{font-size:27px;line-height:1.05;letter-spacing:-.045em;color:#0A192F;font-variant-numeric:tabular-nums;}
-.sheet-meter-stats{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#71717A;}
-.sheet-meter-stats span{display:flex;flex-direction:column;gap:2px;}
-.sheet-meter-stats strong{font-size:14px;color:#18181B;font-weight:800;font-variant-numeric:tabular-nums;}
-.sheet-meter-gps{font-size:10px;color:#059669;font-weight:700;}
-.sheet-meter-rate{font-size:9px;color:#A1A1AA;line-height:1.35;}
-.sheet-fare-action:has(.sheet-meter-live){align-items:flex-start;}
-.sheet-fare-action:has(.sheet-meter-live) .sheet-primary-button{align-self:center;}
-@media(max-width:420px){
-  .passenger-bottom-sheet{max-height:min(70svh,650px)!important;padding-left:14px!important;padding-right:14px!important;}
-  .quick-destination-grid{gap:7px;}
-  .quick-destination-chip{min-height:44px;font-size:11px;padding:8px 5px;}
-  .sheet-meter-primary>strong{font-size:25px;}
-}
-@media(max-height:700px){.passenger-bottom-sheet{max-height:58svh!important;}}
-
-
-/* VUKA 1.0.7 — map-first passenger layout balance.
-   Keep the map as the dominant canvas; the sheet scrolls internally when needed. */
-.passenger-bottom-sheet{
-  max-height:min(44svh,380px)!important;
-  padding:10px 16px calc(10px + env(safe-area-inset-bottom))!important;
-  border-radius:20px 20px 0 0;
-  box-shadow:0 -5px 24px rgba(10,25,47,.10);
-}
-.sheet-handle{
-  width:42px;height:5px;margin:0 auto 9px;
-  background:#C4C4CC;border-radius:99px;
-}
-.quick-destination-block{margin:6px 0 0;padding:0 0 5px;}
-.quick-destination-heading{margin-bottom:7px;}
-.quick-destination-chip{min-height:38px;padding:7px 6px;}
-.sheet-fare-action{margin-top:8px;}
-@media(max-width:420px){
-  .passenger-bottom-sheet{max-height:min(46svh,390px)!important;padding-left:13px!important;padding-right:13px!important;}
-  .quick-destination-grid{gap:6px;}
-  .quick-destination-chip{min-height:37px;font-size:11px;padding:6px 4px;}
-}
-@media(max-height:700px){
-  .passenger-bottom-sheet{max-height:50svh!important;padding-top:8px!important;padding-bottom:8px!important;}
-  .sheet-handle{margin-bottom:7px;}
-  .quick-destination-chip{min-height:34px;padding-top:5px;padding-bottom:5px;}
-}
-
-
-/* VUKA Ver.1.0.13 — hard map-first layout. Destination chips removed. */
-body.passenger-map-app,
-body.passenger-map-app #main.main,
-body.passenger-map-app .passenger-app-shell {
-  width:100%!important;max-width:none!important;overflow:hidden!important;
-}
-body.passenger-map-app #main.main {height:100svh!important;min-height:100svh!important;}
-body.passenger-map-app .passenger-app-shell {height:100svh!important;min-height:100svh!important;}
-body.passenger-map-app #passenger-map {position:absolute!important;inset:0!important;width:100%!important;height:100%!important;}
-
-/* The ordinary Ride panel is physically limited to a short strip. */
-body.passenger-map-app #passenger-bottom-sheet:not(.safety-view) {
-  position:absolute!important;left:0!important;right:0!important;
-  bottom:calc(74px + env(safe-area-inset-bottom))!important;
-  width:100%!important;max-width:660px!important;
-  height:136px!important;min-height:0!important;max-height:136px!important;
-  box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;
-  padding:4px 12px 5px!important;margin:0 auto!important;
-  border-radius:18px 18px 0 0!important;background:#fff!important;
-  box-shadow:0 -4px 22px rgba(10,25,47,.10)!important;
-  scrollbar-width:none!important;overscroll-behavior:contain!important;
-}
-body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scrollbar {display:none!important;}
-
-/* Minimal grab handle; no instructions or extra label. */
-#passenger-bottom-sheet:not(.safety-view) .sheet-handle {
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  width:100%!important;height:19px!important;min-height:19px!important;flex:0 0 19px!important;
-  margin:0 0 2px!important;padding:0!important;border:0!important;background:transparent!important;
-  touch-action:none!important;cursor:grab!important;-webkit-tap-highlight-color:transparent!important;
-}
-#passenger-bottom-sheet:not(.safety-view) .sheet-handle .sheet-handle-bar {
-  width:44px!important;height:4px!important;border-radius:999px!important;background:#C4C7CE!important;
-}
-#passenger-bottom-sheet:not(.safety-view) .sheet-handle-label {display:none!important;}
-
-/* Destination search remains available, but route controls are compressed. */
-#passenger-bottom-sheet:not(.safety-view) .sheet-route-row {
-  display:grid!important;grid-template-columns:0 minmax(0,1fr) 0!important;
-  min-height:58px!important;height:58px!important;padding:3px 7px!important;
-  gap:0!important;background:#F4F4F5!important;border-radius:10px!important;overflow:visible!important;
-}
-#passenger-bottom-sheet:not(.safety-view) .sheet-route-track,
-#passenger-bottom-sheet:not(.safety-view) .sheet-swap {display:none!important;}
-#passenger-bottom-sheet:not(.safety-view) .sheet-route-fields {
-  min-width:0!important;height:100%!important;display:flex!important;flex-direction:column!important;
-  justify-content:space-between!important;gap:0!important;
-}
-#passenger-bottom-sheet:not(.safety-view) .sheet-route-field {
-  min-height:24px!important;height:24px!important;display:flex!important;align-items:center!important;
-  justify-content:flex-start!important;gap:6px!important;padding:0!important;
-}
-#passenger-bottom-sheet:not(.safety-view) .sheet-route-field label {
-  min-width:27px!important;width:27px!important;font-size:8px!important;line-height:1!important;
-  font-weight:750!important;color:#71717A!important;margin:0!important;
-}
-#passenger-bottom-sheet:not(.safety-view) .sheet-route-divider {height:1px!important;min-height:1px!important;margin:0!important;background:#E4E4E7!important;}
-#passenger-bottom-sheet:not(.safety-view) .sheet-place-input-line {
-  min-height:24px!important;height:24px!important;display:flex!important;align-items:center!important;gap:5px!important;
-}
-#passenger-bottom-sheet:not(.safety-view) .sheet-place-input-line input {
-  min-width:0!important;width:100%!important;height:24px!important;min-height:24px!important;
-  padding:0!important;font-size:16px!important;line-height:20px!important;font-weight:650!important;
-}
-#passenger-bottom-sheet:not(.safety-view) .sheet-place-input-line input::placeholder {font-size:11px!important;}
-#passenger-bottom-sheet:not(.safety-view) .gps-button {width:24px!important;height:24px!important;flex:0 0 24px!important;}
-#passenger-bottom-sheet:not(.safety-view) .place-suggestions {z-index:1000!important;max-height:170px!important;}
-
-/* No quick destination chips or map instruction paragraphs in the primary sheet. */
-#passenger-bottom-sheet:not(.safety-view) .quick-destination-block,
-#passenger-bottom-sheet:not(.safety-view) .quick-destination-grid,
-#passenger-bottom-sheet:not(.safety-view) .destination-chips,
-#passenger-bottom-sheet:not(.safety-view) .map-tap-hint,
-#passenger-bottom-sheet:not(.safety-view) .pickup-hint {display:none!important;}
-
-/* Compact, low-emphasis fare guidance. The destination field still drives estimates. */
-#passenger-bottom-sheet:not(.safety-view) .sheet-fare-action {
-  display:flex!important;align-items:center!important;justify-content:flex-start!important;
-  min-height:30px!important;height:auto!important;margin:2px 0 0!important;padding:0!important;gap:7px!important;
-}
-#passenger-bottom-sheet:not(.safety-view) .sheet-fare-copy {
-  display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;
-}
-#passenger-bottom-sheet:not(.safety-view) .sheet-fare-price {
-  font-size:21px!important;line-height:1!important;letter-spacing:-.05em!important;flex:none!important;
-}
-#passenger-bottom-sheet:not(.safety-view) .sheet-fare-details {
-  min-width:0!important;display:flex!important;flex-direction:column!important;gap:1px!important;
-}
-#passenger-bottom-sheet:not(.safety-view) .sheet-fare-official {font-size:8px!important;line-height:1.1!important;font-weight:800!important;}
-#passenger-bottom-sheet:not(.safety-view) .sheet-fare-meta {font-size:8px!important;line-height:1.1!important;white-space:normal!important;}
-#passenger-bottom-sheet:not(.safety-view) .sheet-fare-disclaimer {font-size:7px!important;line-height:1.1!important;color:#A1A1AA!important;}
-#passenger-bottom-sheet:not(.safety-view) .sheet-secondary-row {padding:1px 0 0!important;margin:0!important;gap:10px!important;min-height:13px!important;}
-#passenger-bottom-sheet:not(.safety-view) .sheet-text-action {font-size:8px!important;padding:0!important;line-height:1.1!important;}
-#passenger-bottom-sheet:not(.safety-view) .sheet-status-line {padding:2px 0 0!important;font-size:8px!important;line-height:1.15!important;}
-#passenger-bottom-sheet:not(.safety-view) .sheet-driver-row {display:none!important;}
-
-/* Smart meter stays readable; scroll within the 136px strip if necessary. */
-#passenger-bottom-sheet:not(.safety-view) .sheet-meter-primary>span {font-size:8px!important;}
-#passenger-bottom-sheet:not(.safety-view) .sheet-meter-primary>strong {font-size:22px!important;}
-#passenger-bottom-sheet:not(.safety-view) .sheet-meter-stats {font-size:8px!important;gap:10px!important;}
-#passenger-bottom-sheet:not(.safety-view) .sheet-meter-stats strong {font-size:11px!important;}
-#passenger-bottom-sheet:not(.safety-view) .sheet-meter-gps,
-#passenger-bottom-sheet:not(.safety-view) .sheet-meter-rate {font-size:7px!important;}
-
-/* Collapsed state is a handle-only strip: the map takes almost the entire screen. */
-#passenger-bottom-sheet:not(.safety-view).is-collapsed {
-  height:34px!important;min-height:34px!important;max-height:34px!important;
-  padding:0!important;overflow:hidden!important;border-radius:14px 14px 0 0!important;
-}
-#passenger-bottom-sheet:not(.safety-view).is-collapsed > :not(.sheet-handle) {display:none!important;}
-#passenger-bottom-sheet:not(.safety-view).is-collapsed .sheet-handle {
-  height:34px!important;min-height:34px!important;flex:0 0 34px!important;margin:0!important;
-}
-#passenger-bottom-sheet:not(.safety-view).is-dragging {transition:none!important;}
-
-/* Primary QR action in the center of the bottom navigation. */
-.workspace-tabbar.passenger-only-tabs {
-  position:absolute!important;z-index:950!important;left:0!important;right:0!important;bottom:0!important;
-  height:calc(74px + env(safe-area-inset-bottom))!important;
-  padding:5px 12px calc(5px + env(safe-area-inset-bottom))!important;
-  box-sizing:border-box!important;
-  grid-template-columns:minmax(0,1fr) 154px minmax(0,1fr)!important;
-  align-items:center!important;background:rgba(255,255,255,.985)!important;
-  border-top:1px solid #E4E4E7!important;
-}
-.workspace-tabbar.passenger-only-tabs .workspace-tab:not(.qr-nav-tab) {
-  min-width:0!important;height:48px!important;display:flex!important;flex-direction:column!important;
-  justify-content:center!important;align-items:center!important;gap:3px!important;
-  border-radius:12px!important;font-size:10px!important;color:#71717A!important;
-}
-.workspace-tabbar.passenger-only-tabs .workspace-tab:not(.qr-nav-tab) svg {width:18px!important;height:18px!important;}
-.workspace-tabbar.passenger-only-tabs .qr-nav-tab {
-  width:146px!important;height:56px!important;min-height:56px!important;
-  display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;
-  gap:9px!important;padding:0 14px!important;border:0!important;border-radius:19px!important;
-  background:#0A192F!important;color:#fff!important;box-shadow:0 5px 15px rgba(10,25,47,.23)!important;
-  font-size:12px!important;font-weight:850!important;letter-spacing:.005em!important;
-}
-.workspace-tabbar.passenger-only-tabs .qr-nav-tab svg {width:23px!important;height:23px!important;stroke:#fff!important;stroke-width:2.1!important;flex:none!important;}
-.workspace-tabbar.passenger-only-tabs .qr-nav-tab span {font-size:12px!important;line-height:1!important;color:#fff!important;white-space:nowrap!important;}
-@media(max-width:380px){
-  .workspace-tabbar.passenger-only-tabs {grid-template-columns:minmax(0,1fr) 136px minmax(0,1fr)!important;padding-left:7px!important;padding-right:7px!important;}
-  .workspace-tabbar.passenger-only-tabs .qr-nav-tab {width:130px!important;height:54px!important;gap:7px!important;padding:0 9px!important;}
-  .workspace-tabbar.passenger-only-tabs .qr-nav-tab span {font-size:11px!important;}
-}
-@media(min-width:681px){
-  body.passenger-map-app #passenger-bottom-sheet:not(.safety-view){max-width:660px!important;}
-  .workspace-tabbar.passenger-only-tabs {grid-template-columns:minmax(0,1fr) 164px minmax(0,1fr)!important;}
-  .workspace-tabbar.passenger-only-tabs .qr-nav-tab {width:154px!important;}
-}
-
+@media(max-width:380px){.wallet-main{padding:12px 12px 9px;gap:10px}.wallet-ready-card{padding:16px 14px;border-radius:18px}.wallet-fare-card{padding:11px}.wallet-area-options{gap:5px}.wallet-area-chip{padding:0 8px;font-size:9px}}
+@media(min-width:700px){.wallet-main{width:min(100%,560px);margin:0 auto}.wallet-header{padding-left:max(18px,calc((100vw - 560px)/2));padding-right:max(18px,calc((100vw - 560px)/2))}.workspace-tabbar.passenger-only-tabs{width:min(100%,560px);margin:0 auto;border-left:1px solid #E2E8F0;border-right:1px solid #E2E8F0}}
 </style>
 </head>
 <body>
@@ -1242,10 +827,6 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
   function initials(value){return String(value||'V').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();}
   function categoryName(id){return ({fuel:t('fuel'),bike_rent:t('bikeRent'),maintenance:t('maintenance'),food_airtime:t('foodAirtime'),other_expense:t('otherExpense'),other_income:t('otherIncome'),ride_income:'Ride fare',bike_savings:'Bike savings'})[id]||id;}
 
-  // Leaflet is only used for map visualization; Carto tiles are requested directly.
-  // CARTO's current free service requires a free key. Keep this empty to use the
-  // requested no-key URL, or paste the free key from carto.com/basemaps/apikey/.
-  const CARTO_API_KEY = 'cb1_5q2c_1_f49e47365db18c052d5181cc';
   const PHOTON_ENDPOINT='https://photon.komoot.io/api/';
   const PHOTON_REVERSE_ENDPOINT='https://photon.komoot.io/reverse';
   const NAIROBI_BOUNDS={south:-1.55,north:-1.05,west:36.55,east:37.15};
@@ -1268,41 +849,6 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
   const searchDebounceTimers={from:null,to:null};
   const searchAbortControllers={from:null,to:null};
   const searchSequence={from:0,to:0};
-  let passengerMap = null;
-  let passengerBikeMarkers = [];
-  let passengerBikeTimer = null;
-  let passengerMapInitSequence = 0;
-  let leafletLoadPromise = null;
-  function destroyPassengerMap(){
-    passengerMapInitSequence++;
-    if(passengerBikeTimer){clearInterval(passengerBikeTimer);passengerBikeTimer=null;}
-    passengerBikeMarkers=[];
-    if(passengerMap){try{passengerMap.off();passengerMap.remove();}catch(_){} passengerMap=null;}
-  }
-  function loadLeafletAssets(){
-    if(window.L)return Promise.resolve(window.L);
-    if(leafletLoadPromise)return leafletLoadPromise;
-    const cssPromise=new Promise(resolve=>{
-      if(document.getElementById('vuka-leaflet-css')){resolve();return;}
-      const link=document.createElement('link');link.id='vuka-leaflet-css';link.rel='stylesheet';
-      link.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
-      link.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';link.crossOrigin='anonymous';
-      link.onload=resolve;link.onerror=resolve;document.head.appendChild(link);
-    });
-    const jsPromise=new Promise((resolve,reject)=>{
-      const existing=document.getElementById('vuka-leaflet-js');
-      if(existing){existing.addEventListener('load',resolve,{once:true});if(window.L)resolve();return;}
-      const script=document.createElement('script');script.id='vuka-leaflet-js';script.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
-      script.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';script.crossOrigin='anonymous';script.async=true;
-      script.onload=resolve;script.onerror=()=>reject(new Error('Map library could not be loaded.'));
-      document.head.appendChild(script);
-    });
-    leafletLoadPromise=Promise.all([cssPromise,jsPromise]).then(()=>{
-      if(!window.L)throw new Error('Map library is unavailable.');
-      return window.L;
-    }).catch(error=>{leafletLoadPromise=null;throw error;});
-    return leafletLoadPromise;
-  }
   function featureLabel(feature){
     const p=feature?.properties||{};
     const title=p.name||p.street||p.locality||p.district||'Selected location';
@@ -1380,17 +926,6 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
     }
     hidePlaceSuggestions();render();
   }
-  async function setDestinationFromMap(lat,lon){
-    if(!isInsideNairobi(Number(lat),Number(lon))){toast('Choose a point within Nairobi.');return;}
-    const point={lat:Number(lat),lon:Number(lon),label:`Pinned location · ${Number(lat).toFixed(5)}, ${Number(lon).toFixed(5)}`,source:'map'};
-    state.destination=point.label;state.destinationLocation=point;state.passengerTab='ride';hidePlaceSuggestions();render();
-    try{
-      const label=await photonReverse(point.lat,point.lon);
-      if(label&&state.destinationLocation?.source==='map'&&state.destinationLocation.lat===point.lat&&state.destinationLocation.lon===point.lon){
-        state.destination=label;state.destinationLocation={...point,label};render();
-      }
-    }catch(_){/* Coordinates remain a valid destination when reverse geocoding is unavailable. */}
-  }
   function useCurrentLocation(){
     const fallback=()=>selectPassengerPlace('from',{label:'Westlands, Nairobi',lat:-1.2673,lon:36.8111,source:'demo'});
     if(!navigator.geolocation){fallback();state.pickupHint=t('demoLocation');render();toast(t('demoLocation'));return;}
@@ -1404,59 +939,6 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
     },()=>{fallback();state.pickupHint=t('demoLocation');render();toast(t('demoLocation'));},{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
   }
   function isKenyaLocation(lat,lon){return lat>=-4.8&&lat<=5.6&&lon>=33.5&&lon<=42.5;}
-
-  function initializePassengerMap(){
-    const mapEl=$('#passenger-map');
-    if(!document.body.classList.contains('passenger-map-app')||!mapEl){destroyPassengerMap();return;}
-    if(state.eco){destroyPassengerMap();return;}
-    destroyPassengerMap();
-    const sequence=passengerMapInitSequence;
-    const fallback=$('#passenger-map-fallback');if(fallback)fallback.hidden=true;
-    const loading=$('#passenger-map-loading');if(loading)loading.hidden=false;
-    mapEl.classList.remove('hidden');
-    // Paint controls and the light-grey map canvas first; load Leaflet afterwards.
-    window.setTimeout(async()=>{
-      if(sequence!==passengerMapInitSequence||mapEl!==$('#passenger-map'))return;
-      try{await loadLeafletAssets();}
-      catch(error){
-        if(sequence!==passengerMapInitSequence)return;
-        if(loading)loading.hidden=true;
-        if(fallback)fallback.hidden=false;
-        return;
-      }
-      if(sequence!==passengerMapInitSequence||mapEl!==$('#passenger-map'))return;
-      const center=[-1.275,36.810];
-      passengerMap=L.map(mapEl,{zoomControl:false,scrollWheelZoom:true,preferCanvas:true}).setView(center,14);
-      const tiles=L.tileLayer(`https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png${CARTO_API_KEY?`?key=${encodeURIComponent(CARTO_API_KEY)}`:''}`,{
-        subdomains:'abcd',maxZoom:19,detectRetina:true,
-        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, &copy; <a href="https://carto.com/attribution/" target="_blank" rel="noopener">CARTO</a>'
-      }).addTo(passengerMap);
-      let loadingHidden=false;
-      const hideMapLoading=()=>{if(loadingHidden)return;loadingHidden=true;if(loading)loading.hidden=true;};
-      tiles.once('load',hideMapLoading);
-      window.setTimeout(hideMapLoading,2200);
-      const pickup=farePoint('from')||{lat:center[0],lon:center[1]};
-      L.marker([pickup.lat,pickup.lon],{icon:passengerMapIcon('pickup'),keyboard:false,interactive:false,title:'From'}).addTo(passengerMap);
-      if(state.destination){
-        const destination=farePoint('to');
-        if(destination){
-          L.marker([destination.lat,destination.lon],{icon:passengerMapIcon('destination'),keyboard:false,interactive:false,title:'To'}).addTo(passengerMap);
-          L.polyline([[pickup.lat,pickup.lon],[destination.lat,destination.lon]],{color:'#0A192F',weight:4,opacity:.86,dashArray:'8 8',lineCap:'round'}).addTo(passengerMap);
-          const bounds=L.latLngBounds([[pickup.lat,pickup.lon],[destination.lat,destination.lon]]);
-          passengerMap.fitBounds(bounds,{paddingTopLeft:[45,120],paddingBottomRight:[45,310],maxZoom:16});
-        }
-      }
-      passengerMap.on('click',event=>setDestinationFromMap(event.latlng.lat,event.latlng.lng));
-      const bikeBases=[[-1.2724,36.8058],[-1.2791,36.8152],[-1.2668,36.8171],[-1.2818,36.8032],[-1.2639,36.8095],[-1.2748,36.8221]];
-      passengerBikeMarkers=bikeBases.map((point,index)=>({base:point,phase:index*.91,marker:L.marker(point,{icon:passengerMapIcon('bike'),keyboard:false,interactive:false,zIndexOffset:120}).addTo(passengerMap)}));
-      passengerBikeTimer=setInterval(()=>{
-        if(!passengerMap||document.hidden)return;const tNow=Date.now()/1000;
-        passengerBikeMarkers.forEach(item=>{const phase=tNow*.42+item.phase;item.marker.setLatLng([item.base[0]+Math.sin(phase)*.00042,item.base[1]+Math.cos(phase*.83)*.00048]);});
-      },3200);
-      setTimeout(()=>{if(passengerMap)passengerMap.invalidateSize({pan:false});},120);
-    },80);
-  }
-  window.addEventListener('resize',()=>{if(passengerMap)setTimeout(()=>passengerMap&&passengerMap.invalidateSize({pan:false}),120);});
 
   // In-memory fallback is intentionally session-only. It never writes operational
   // operational records to browser storage and never labels offline demo drivers verified.
@@ -1630,17 +1112,17 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
     $('#mode-nav').classList.add('hidden');
     const main=$('#main');
     const passengerUI=state.screen==='passenger' || state.profile?.role==='passenger';
-    document.body.classList.toggle('passenger-map-app',passengerUI);
-    if(state.loading&&!passengerUI){destroyPassengerMap();main.innerHTML=`<div class="loading">${t('loading')}</div>`;return;}
+    document.body.classList.toggle('passenger-wallet-app',passengerUI);
+    if(state.loading&&!passengerUI){main.innerHTML=`<div class="loading">${t('loading')}</div>`;return;}
     if((!state.session || !state.profile) && !state.localFallback){
       if(state.screen==='passenger'){
-        main.innerHTML=renderPassenger();initializePassengerMap();
+        main.innerHTML=renderPassenger();
       }else if(state.screen==='driver'){
-        destroyPassengerMap();main.innerHTML=renderDriverSetup();
+        main.innerHTML=renderDriverSetup();
       }else if(state.screen==='chairman'){
-        destroyPassengerMap();main.innerHTML=renderChairmanSetup();
+        main.innerHTML=renderChairmanSetup();
       }else{
-        state.screen='passenger';main.innerHTML=renderPassenger();initializePassengerMap();
+        state.screen='passenger';main.innerHTML=renderPassenger();
       }
       return;
     }
@@ -1649,9 +1131,9 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
     }
     if(state.profile?.role==='passenger'){
       state.guest=true;state.screen='passenger';state.mode='passenger';
-      main.innerHTML=renderPassenger();initializePassengerMap();return;
+      main.innerHTML=renderPassenger();return;
     }
-    destroyPassengerMap();
+    
     if(state.profile?.role==='driver'){
       state.screen='driver';state.mode='driver';
       main.innerHTML=state.driver?renderDriver():renderDriverSetup();return;
@@ -1660,7 +1142,7 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
       state.screen='chairman';state.mode='chairman';
       main.innerHTML=state.stage?renderChairman():renderChairmanSetup();return;
     }
-    state.screen='passenger';main.innerHTML=renderPassenger();initializePassengerMap();
+    state.screen='passenger';main.innerHTML=renderPassenger();
   }
 
 
@@ -1702,11 +1184,6 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
   }
 
 
-  function passengerMapIcon(type){
-    const html=type==='pickup'?'<div class="vuka-pickup-pin"></div>':type==='destination'?'<div class="vuka-destination-pin"></div>':'<div class="vuka-bike-pin"></div>';
-    const size=type==='bike'?24:26;
-    return L.divIcon({className:'vuka-leaflet-pin',html,iconSize:[size,size],iconAnchor:[size/2,size/2]});
-  }
   function mapSvg(name){
     const paths={
       ride:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9M9.5 19v-5h5v5"/>',
@@ -1715,52 +1192,6 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
       driver:'<circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-3.5 3.4-5.5 7.5-5.5s7 2 7.5 5.5"/>'
     };
     return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[name]||paths.ride}</svg>`;
-  }
-  function renderPassengerRidePanel(){
-    const fare=fareEstimate();const ride=state.passengerRide;const driver=state.passengerDriver;
-    const active=ride?.status==='in_progress';const complete=ride?.status==='completed';
-    const meterActive=active&&isSmartMeterRide(ride);
-    const hasDestination=!!state.destination&&fare.fare!=null;
-    const rideAction=active
-      ? `<button class="sheet-text-action" type="button" data-action="complete-passenger">${t('completeRide')}</button>`
-      : complete
-        ? `<button class="sheet-text-action" type="button" data-action="new-passenger-trip">New ride</button>`
-        : driver&&hasDestination
-          ? `<button class="sheet-text-action" type="button" data-action="start-paired-ride">Start ride</button>`
-          : '';
-    const fareBlock=meterActive
-      ? `<div class="sheet-meter-live"><div class="sheet-meter-primary"><span>Current fair fare</span><strong id="meter-current-fare">${money(ride.fare_kes||50)}</strong></div><div class="sheet-meter-stats"><span>Distance travelled <strong id="meter-distance-value">${Number(ride.distance_km||0).toFixed(2)} km</strong></span><span>Elapsed time <strong id="meter-time-value">${formatMeterTime(state.meterElapsedSeconds||0)}</strong></span></div><div class="sheet-meter-gps" id="meter-gps-status">${escapeHTML(state.meterGpsStatus||'Waiting for GPS')}</div><div class="sheet-meter-rate">KES 50 base · KES 35/km · KES 2/min</div></div>`
-      : hasDestination
-        ? `<div class="sheet-fare-copy"><div class="sheet-fare-price">${money(fare.fare)}</div><div class="sheet-fare-details"><div class="sheet-fare-official">Fare guide · Not fixed</div><div class="sheet-fare-meta">${fare.km.toFixed(1)} km · ${fare.mins} min</div><div class="sheet-fare-disclaimer">Estimate only · agree the fare with your driver.</div></div></div>`
-        : `<div class="sheet-fare-copy"><div class="sheet-fare-price">—</div><div class="sheet-fare-details"><div class="sheet-fare-official">Fare guide · Not fixed</div><div class="sheet-fare-meta">Select a destination for an estimate · optional.</div><div class="sheet-fare-disclaimer">Estimate only · agree the fare with your driver.</div></div></div>`;
-    const destinationField=meterActive
-      ? `<div class="sheet-route-field"><label>TO</label><div class="sheet-place-static">Automatic meter · no destination needed</div></div>`
-      : `<div class="sheet-route-field sheet-place-field"><label for="destination-search">${t('toLabel')}</label><div class="sheet-place-input-line"><input id="destination-search" type="text" value="${escapeHTML(state.destination)}" placeholder="${t('searchPlace')}" autocomplete="off" autocapitalize="words" spellcheck="false"></div><div id="destination-suggestions" class="place-suggestions" hidden></div></div>`;
-    const quickChips=''; // Quick destination chips removed to give the map more screen area.
-    const statusLine=ride
-      ? `<div class="sheet-status-line">${complete?t('tripComplete'):t('riding')} · ${escapeHTML(ride.pickup_name||'Current location')}${isSmartMeterRide(ride)?' · Smart meter':` → ${escapeHTML(ride.destination_name||'')}`} · ${money(ride.fare_kes)}</div>`
-      : driver?`<div class="sheet-status-line">Driver paired · ${hasDestination?'Your selected route is ready.':'Scan completed. A street ride starts automatically with the smart meter.'}</div>`:'';
-    return `<button class="sheet-handle" type="button" aria-label="Collapse ride panel to show more map" aria-expanded="true"><span class="sheet-handle-bar" aria-hidden="true"></span></button>
-      <div class="sheet-route-row" aria-label="Trip route">
-        <div class="sheet-route-track" aria-hidden="true"><span class="sheet-route-origin"></span><span class="sheet-route-destination"></span></div>
-        <div class="sheet-route-fields">
-          <div class="sheet-route-field sheet-place-field">
-            <label for="pickup-search">${t('fromLabel')}</label>
-            <div class="sheet-place-input-line"><input id="pickup-search" type="text" value="${escapeHTML(state.pickup)}" placeholder="${t('searchPlace')}" autocomplete="off" autocapitalize="words" spellcheck="false"><button class="gps-button" type="button" data-action="use-gps" aria-label="${t('useMyLocation')}" title="${t('useMyLocation')}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
-            <div id="pickup-suggestions" class="place-suggestions" hidden></div>
-          </div>
-          <div class="sheet-route-divider"></div>
-          ${destinationField}
-        </div>
-        ${!meterActive?`<button class="sheet-swap" type="button" data-action="swap" aria-label="${t('swap')}">⇅</button>`:''}
-      </div>
-      ${quickChips}
-      ${state.pickupHint?`<div class="pickup-hint">${escapeHTML(state.pickupHint)}</div>`:''}
-      ${!meterActive?`<div class="map-tap-hint">${t('tapMapToSet')}</div>`:''}
-      <div class="sheet-fare-action">${fareBlock}</div>
-      ${driver?`<div class="sheet-driver-row"><div class="sheet-driver-avatar">${initials(driver.full_name)}</div><div class="sheet-driver-copy"><strong>${escapeHTML(driver.full_name)}</strong><span>${escapeHTML(driver.bike_number)} · ${escapeHTML(driver.stage_name||'VUKA Stage')}</span></div><span class="sheet-driver-state">VERIFIED</span></div>`:''}
-      ${statusLine}
-      <div class="sheet-secondary-row">${rideAction}<button class="sheet-text-action" data-action="share-trip">${t('shareViaWhatsApp')}</button></div>`;
   }
   function passengerSafetyStats(){
     const completed=(state.rides||[]).filter(item=>item.status==='completed');
@@ -1773,8 +1204,7 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
     const history=(state.rides||[]).slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,8).map(item=>`<div class="safety-trip-row"><div class="safety-trip-main"><strong>${escapeHTML(item.pickup_name||'Ride')} → ${escapeHTML(item.destination_name||'')}</strong><span>${dateTime(item.created_at)} · ${money(item.fare_kes)} · ${escapeHTML(item.status||'')}</span></div><span class="pill ${item.status==='completed'?'green':'navy'}">${escapeHTML(item.status||'')}</span></div>`).join('');
     const contact=state.profile?.emergency_whatsapp||state.emergencyContact||'';
     const driver=state.passengerDriver;
-    return `<button class="sheet-handle" type="button" aria-label="Collapse ride panel to show more map" aria-expanded="true"><span class="sheet-handle-bar" aria-hidden="true"></span></button>
-      <div class="safety-panel-head"><div><h2 class="sheet-view-title">Safety & Trips</h2><p class="sheet-view-subtitle">Your ride record and trusted contact.</p><button type="button" class="sheet-text-action" data-action="passenger-tab" data-tab="ride">← Back to ride</button></div><span class="safety-shield">✓</span></div>
+    return `<div class="safety-panel-head"><div><h2 class="sheet-view-title">Safety & Trips</h2><p class="sheet-view-subtitle">Your ride record and trusted contact.</p><button type="button" class="sheet-text-action" data-action="passenger-tab" data-tab="ride">← Back to ride</button></div><span class="safety-shield">✓</span></div>
       <div class="passenger-stat-grid">
         <div class="passenger-stat"><span>${t('safeRides')}</span><strong>${stats.rides.toLocaleString('en-KE')}</strong></div>
         <div class="passenger-stat"><span>${t('estimatedSaved')}</span><strong>${money(stats.saved)}</strong><small>${t('savingsEstimateNote')}</small></div>
@@ -1795,7 +1225,6 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
     if(active==='passenger'){
       items=[
         {value:'ride',label:'Ride',icon:'<path d="M3 11.5 12 4l9 7.5M5.5 10v9h13v-9M9 19v-5h6v5"/>',action:'passenger-tab',tab:'ride'},
-        {value:'scan',label:'Scan Bike QR',icon:'<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 8h2v2H8zM14 8h2M14 12h2M8 14h2v2H8z"/>',action:'passenger-tab',tab:'scan'},
         {value:'safety',label:'Safety & Trips',icon:'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>',action:'passenger-tab',tab:'safety'}
       ];
     }else if(active==='driver'){
@@ -1811,18 +1240,47 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
     return `<nav class="workspace-tabbar ${active==='passenger'?'passenger-only-tabs':''}" style="grid-template-columns:repeat(${items.length},minmax(0,1fr))" aria-label="${active==='passenger'?'Passenger navigation':active==='driver'?'Driver navigation':'Stage navigation'}">${items.map(item=>`<button class="workspace-tab ${current===item.value?'active':''} ${item.tab==='scan'?'qr-nav-tab':''}" type="button" data-action="${item.action}" ${item.tab?`data-tab="${item.tab}"`:''} ${item.tab==='scan'?'aria-label="Scan Bike QR" title="Open bike QR scanner"':''} ${item.action==='driver-tab'?`data-value="${item.value}"`:''} aria-current="${current===item.value?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true">${item.icon}</svg><span>${item.label}</span></button>`).join('')}</nav>`;
   }
 
+  function walletAreaRows(){
+    const areas=[
+      {label:'Westlands',place:{label:'Westlands, Nairobi',lat:-1.2673,lon:36.8111,source:'quick'}},
+      {label:'CBD',place:{label:'CBD, Nairobi',lat:-1.2864,lon:36.8172,source:'quick'}},
+      {label:'Kilimani',place:{label:'Kilimani, Nairobi',lat:-1.2896,lon:36.7873,source:'quick'}},
+      {label:'Sarit Centre',place:{label:'Sarit Centre, Westlands, Nairobi',lat:-1.2602256,lon:36.8006199,source:'quick'}},
+      {label:'Yaya Centre',place:{label:'Yaya Centre, Nairobi',lat:-1.29250,lon:36.78750,source:'quick'}},
+      {label:'JKIA',place:{label:'JKIA Airport, Nairobi',lat:-1.3192,lon:36.9278,source:'quick'}}
+    ];
+    const matches=(target,area)=>{
+      const point=target==='from'?state.pickupLocation:state.destinationLocation;
+      return !!point&&Math.abs(Number(point.lat)-area.place.lat)<0.004&&Math.abs(Number(point.lon)-area.place.lon)<0.004;
+    };
+    return ['from','to'].map(target=>`<div class="wallet-area-row"><span class="wallet-area-label">${target==='from'?'FROM':'TO'}</span><div class="wallet-area-options" aria-label="Select ${target==='from'?'departure':'destination'} area">${areas.map(area=>`<button type="button" class="wallet-area-chip ${matches(target,area)?'selected':''}" data-action="fare-area" data-target="${target}" data-area="${escapeHTML(area.label)}" aria-pressed="${matches(target,area)}">${escapeHTML(area.label)}</button>`).join('')}</div></div>`).join('');
+  }
+  function renderWalletRide(){
+    const ride=state.passengerRide;
+    const active=ride?.status==='in_progress'&&isSmartMeterRide(ride);
+    const complete=ride?.status==='completed';
+    const fare=fareEstimate();
+    const card=active
+      ? `<section class="wallet-ready-card"><div class="wallet-ready-kicker">VUKA SMART METER · NAIROBI</div><div class="wallet-meter-box"><div class="wallet-meter-total"><span>Current fare estimate</span><strong id="meter-current-fare">${money(ride.fare_kes||50)}</strong></div><div class="wallet-meter-stats"><div class="wallet-meter-stat"><span>Distance travelled</span><strong id="meter-distance-value">${Number(ride.distance_km||0).toFixed(2)} km</strong></div><div class="wallet-meter-stat"><span>Elapsed time</span><strong id="meter-time-value">${formatMeterTime(state.meterElapsedSeconds||0)}</strong></div></div><div class="wallet-meter-status" id="meter-gps-status">${escapeHTML(state.meterGpsStatus||'Waiting for GPS')}</div></div><button class="wallet-meter-complete" type="button" data-action="complete-passenger">Complete ride</button></section>`
+      : complete
+        ? `<section class="wallet-ready-card"><div class="wallet-ready-kicker">TRIP COMPLETED · NAIROBI</div><h1 class="wallet-ready-title">Ride complete</h1><p class="wallet-ready-subtitle">Final recorded fare: ${money(ride.fare_kes)}</p><button class="wallet-scan-button" type="button" data-action="new-passenger-trip">Start another ride</button></section>`
+        : `<section class="wallet-ready-card"><div class="wallet-ready-kicker">READY TO RIDE · NAIROBI</div><h1 class="wallet-ready-title">Your ride starts here.</h1><p class="wallet-ready-subtitle">Scan the VUKA QR displayed by the bike in front of you. No destination is required to start a metered street ride.</p><button class="wallet-scan-button" type="button" data-action="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 8h3v3H8zM14 8h2M14 12h2M8 14h3v3H8zM14 16h2"/></svg><span>Scan Bike QR</span></button></section>`;
+    const fareAmount=fare.fare==null?'—':money(fare.fare);
+    const fareMeta=fare.fare==null?'Select a departure and arrival area for a reference estimate.':`${fare.km.toFixed(1)} km · approx. ${fare.mins} min`;
+    return `${card}
+      <button class="wallet-share-link" type="button" data-action="share-trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m0 0L7 8m5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share Trip via WhatsApp</button>
+      <section class="wallet-fare-card"><div class="wallet-fare-head"><h2 class="wallet-fare-title">Quick fare check</h2><span class="wallet-fare-note">Optional · before riding</span></div>${walletAreaRows()}<div class="wallet-fare-result"><div class="wallet-fare-result-copy"><span class="wallet-fare-result-label">Reference fare · not fixed</span><span class="wallet-fare-result-note">${fareMeta}</span></div><strong class="wallet-fare-amount">${fareAmount}</strong></div><div class="wallet-fare-result-note">Indicative only, not compulsory. Agree the fare with your driver.</div></section>`;
+  }
   function renderPassenger(){
     const tab=state.passengerTab||'ride';
-    const mapLite=state.eco;
-    const body=tab==='safety'?renderPassengerSafetyPanel():renderPassengerRidePanel();
-    return `<section class="passenger-app-shell" aria-label="VUKA passenger app">
-      <div id="passenger-map" ${mapLite?'class="hidden"':''}></div>
-      <div id="passenger-map-loading" class="passenger-map-loading" ${mapLite?'hidden':''} aria-hidden="true"><span class="map-loading-mark"></span></div>
-      <div id="passenger-map-lite" class="passenger-map-lite" ${mapLite?'':'hidden'}><div class="passenger-map-lite-inner"><div class="passenger-map-lite-mark">V</div><div class="passenger-map-lite-title">${escapeHTML(state.pickup)}${state.destination?` → ${escapeHTML(state.destination)}`:''}</div><div class="passenger-map-lite-copy">${t('ecoMode')} · ${t('mapFallbackHelp')}</div></div></div>
-      <div id="passenger-map-fallback" class="passenger-map-fallback" hidden><div><strong>${t('mapUnavailable')}</strong><br>${t('mapFallbackHelp')}</div></div>
-      <div class="passenger-map-header"><div class="passenger-map-brand"><div class="map-brand-pill"><img src="${vukaLogoSource(state.idLogoVariant)}" alt="VUKA"><strong>VUKA</strong></div></div><div class="passenger-map-actions"><button class="map-control-pill map-language" type="button" data-action="language" aria-label="Switch language"><span class="${state.locale==='en'?'on':''}">EN</span><span>|</span><span class="${state.locale==='sw'?'on':''}">SW</span></button><button class="map-control-pill map-eco ${state.eco?'active':''}" type="button" data-action="map-eco" aria-pressed="${state.eco}">◫ ${t('ecoMode')}</button></div></div>
-      <section class="passenger-bottom-sheet ${tab==='safety'?'safety-view':''}" id="passenger-bottom-sheet">${body}</section>
+    const content=tab==='safety'
+      ? `<main class="wallet-main"><section class="wallet-safety-card">${renderPassengerSafetyPanel()}</section></main>`
+      : `<main class="wallet-main">${renderWalletRide()}</main>`;
+    return `<section class="passenger-wallet-shell" aria-label="VUKA passenger app">
+      <header class="wallet-header"><div class="wallet-brand"><img src="${vukaLogoSource()}" alt="Vuka logo"><strong>VUKA</strong></div><button class="wallet-language" type="button" data-action="language" aria-label="Switch language"><span class="${state.locale==='en'?'on':''}">EN</span><span>|</span><span class="${state.locale==='sw'?'on':''}">SW</span></button></header>
+      ${content}
       ${renderWorkspaceTabs('passenger')}
+      <div class="wallet-disclaimer">VUKA is a software utility for fare estimation and record-keeping.</div>
     </section>`;
   }
 
@@ -1986,8 +1444,20 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
       <section class="card"><div class="card-head"><div><h2 class="card-title">${t('inviteCode')}</h2><p class="card-subtitle">Share with drivers who need to join this stage.</p></div></div><div class="stage-code"><strong>${escapeHTML(state.stage.invite_code)}</strong><button class="btn secondary small" data-action="copy-invite">${t('copyCode')}</button></div><button class="btn secondary full" style="margin-top:12px" data-action="print-stage-stickers">Print A4 QR sticker sheet · 6 slots</button></section></div></div>${renderWorkspaceTabs('chairman')}`;
   }
 
-  function openModal(type,data={}){state.modal={type,...data};renderModal();}
-  function closeModal(){void stopCamera();state.modal=null;renderModal();}
+  let modalHistoryArmed=false;
+  function openModal(type,data={}){
+    state.modal={type,...data};
+    if(!modalHistoryArmed){try{history.pushState({vukaModal:true,modal:type},'',window.location.href);modalHistoryArmed=true;}catch(_){}}
+    renderModal();
+  }
+  function closeModal(fromHistory=false){
+    void stopCamera();state.modal=null;renderModal();
+    if(modalHistoryArmed){modalHistoryArmed=false;if(!fromHistory){try{history.back();}catch(_){}}}
+  }
+  window.addEventListener('popstate',()=>{
+    if(state.modal){closeModal(true);return;}
+    modalHistoryArmed=false;
+  });
   function printQrStickerSheet(mode){
     const isChairman=mode==='chairman';
     let members=isChairman?(state.roster||[]).slice(0,6):[state.driver];
@@ -2018,270 +1488,6 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
       @media screen{body{background:#F4F4F5;padding:10mm}.sheet{margin:0 auto;background:#fff;box-shadow:0 8px 40px #0001}.printbar{position:sticky;top:0;margin:0 auto 8mm;width:max-content;display:flex;gap:8px;background:#fff;padding:8px;border-radius:10px}.printbar button{border:0;border-radius:8px;background:#0A192F;color:white;padding:10px 18px;font-weight:800}.printbar button.secondary{background:#E4E4E7;color:#0A192F}}
       @media print{.printbar{display:none}.sheet{margin:0;box-shadow:none}}
     
-/* VUKA 1.0.10 — map-first draggable sheet, touch-safe interactions, QR framing */
-.passenger-bottom-sheet{
-  max-height:min(44svh,390px)!important;
-  overflow-x:hidden!important;
-  overflow-y:auto;
-  transition:max-height .24s cubic-bezier(.2,.75,.25,1),padding .24s ease,transform .18s ease;
-  will-change:max-height;
-}
-.passenger-bottom-sheet .sheet-handle{
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
-  gap:5px;min-height:42px;height:42px;width:100%;margin:0 auto 7px;
-  padding:0;border:0;background:transparent;color:#A1A1AA;
-  cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;
-  -webkit-tap-highlight-color:transparent;position:relative;z-index:5;
-}
-.sheet-handle-bar{display:block;width:44px;height:5px;flex:none;border-radius:99px;background:#B8BAC2;margin-top:1px;}
-.sheet-handle-label{display:block;font-size:8px;line-height:11px;font-weight:750;letter-spacing:.11em;color:#A1A1AA;pointer-events:none;}
-.passenger-bottom-sheet.is-dragging{transition:none!important;overflow:hidden!important;user-select:none;-webkit-user-select:none;}
-.passenger-bottom-sheet.is-dragging .sheet-handle{cursor:grabbing;}
-.passenger-bottom-sheet.is-collapsed{
-  max-height:136px!important;min-height:0!important;
-  overflow:hidden!important;
-  padding:7px 14px calc(7px + env(safe-area-inset-bottom))!important;
-  border-radius:18px 18px 0 0;
-}
-.passenger-bottom-sheet.is-collapsed.has-ride-action{max-height:172px!important;}
-.passenger-bottom-sheet.is-collapsed .sheet-handle{height:28px;min-height:28px;margin-bottom:2px;gap:0;}
-.passenger-bottom-sheet.is-collapsed .sheet-handle-label{display:none;}
-.passenger-bottom-sheet.is-collapsed .sheet-route-row{
-  min-height:37px!important;padding:0 5px!important;margin:0!important;
-  grid-template-columns:minmax(0,1fr)!important;background:transparent!important;gap:0!important;
-}
-.passenger-bottom-sheet.is-collapsed .sheet-route-track,
-.passenger-bottom-sheet.is-collapsed .sheet-route-fields>.sheet-route-field:last-child,
-.passenger-bottom-sheet.is-collapsed .sheet-route-divider,
-.passenger-bottom-sheet.is-collapsed .sheet-swap{display:none!important;}
-.passenger-bottom-sheet.is-collapsed .sheet-route-field:first-child{min-height:36px!important;}
-.passenger-bottom-sheet.is-collapsed .sheet-route-field:first-child label{min-width:48px;}
-.passenger-bottom-sheet.is-collapsed .quick-destination-block,
-.passenger-bottom-sheet.is-collapsed .destination-chips,
-.passenger-bottom-sheet.is-collapsed .destination-prompt,
-.passenger-bottom-sheet.is-collapsed .map-tap-hint,
-.passenger-bottom-sheet.is-collapsed .pickup-hint,
-.passenger-bottom-sheet.is-collapsed .sheet-status-line{display:none!important;}
-.passenger-bottom-sheet.is-collapsed .sheet-fare-action{margin-top:3px!important;gap:0!important;grid-template-columns:minmax(0,1fr)!important;}
-.passenger-bottom-sheet.is-collapsed .sheet-fare-copy{display:none!important;}
-.passenger-bottom-sheet.is-collapsed .sheet-primary-button{height:43px!important;min-height:43px!important;border-radius:11px!important;}
-.passenger-bottom-sheet.is-collapsed .sheet-meter-live{padding:0!important;margin:0!important;display:flex!important;align-items:center!important;}
-.passenger-bottom-sheet.is-collapsed .sheet-meter-primary{display:flex!important;align-items:center;justify-content:space-between;width:100%;}
-.passenger-bottom-sheet.is-collapsed .sheet-meter-stats,
-.passenger-bottom-sheet.is-collapsed .sheet-meter-gps,
-.passenger-bottom-sheet.is-collapsed .sheet-meter-rate{display:none!important;}
-.passenger-bottom-sheet.is-collapsed .sheet-secondary-row{display:flex!important;margin-top:4px!important;}
-.passenger-bottom-sheet.is-collapsed:not(.has-ride-action) .sheet-secondary-row{display:none!important;}
-.passenger-bottom-sheet.is-collapsed .sheet-secondary-row [data-action="share-trip"]{display:none!important;}
-@media(max-width:420px){
-  .passenger-bottom-sheet{max-height:min(44svh,390px)!important;}
-  .passenger-bottom-sheet.is-collapsed{max-height:132px!important;}
-  .passenger-bottom-sheet.is-collapsed.has-ride-action{max-height:168px!important;}
-  .passenger-bottom-sheet.is-collapsed .sheet-primary-button{font-size:12px!important;}
-}
-/* QR camera: preserve the full camera frame and center the guide on the actual reader. */
-.qr-camera-shell{position:relative;background:#070B12;border-radius:18px;padding:8px;overflow:hidden;}
-#qr-reader{width:100%!important;min-height:260px!important;aspect-ratio:1/1;max-height:min(78vw,390px);background:#070B12!important;border:0!important;border-radius:13px!important;overflow:hidden;position:relative;}
-#qr-reader video{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;background:#070B12!important;border-radius:13px!important;}
-#qr-reader__scan_region{min-height:240px!important;position:relative!important;}
-#qr-reader__scan_region video{object-fit:contain!important;}
-#qr-reader__dashboard{padding:10px 6px 4px!important;background:#070B12!important;color:#fff!important;}
-#qr-reader__dashboard_section_csr span{color:#fff!important;}
-#qr-reader::after{
-  content:"";position:absolute;z-index:6;pointer-events:none;
-  width:min(66vw,238px);aspect-ratio:1/1;height:auto;
-  top:50%;left:50%;transform:translate(-50%,-50%);
-  border:2px solid rgba(255,255,255,.95);border-radius:22px;
-  box-shadow:0 0 0 999px rgba(0,0,0,.22),0 0 24px rgba(255,255,255,.12);
-}
-.qr-camera-note{text-align:center;font-size:12px;font-weight:700;color:#475569;margin:10px 0 8px;}
-
-/* VUKA 1.0.10 — clean, full-width drag target; no visible instructional text. */
-#passenger-bottom-sheet .sheet-handle {
-  appearance:none!important;-webkit-appearance:none!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  box-sizing:border-box!important;width:100%!important;height:44px!important;min-height:44px!important;
-  flex:0 0 44px!important;margin:0 0 7px!important;padding:0!important;
-  border:0!important;border-radius:0!important;background:transparent!important;
-  color:inherit!important;box-shadow:none!important;
-  cursor:grab!important;touch-action:none!important;
-  -webkit-user-select:none!important;user-select:none!important;
-  -webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent!important;
-  position:relative!important;z-index:8!important;
-}
-#passenger-bottom-sheet .sheet-handle:focus-visible {outline:2px solid #64748B!important;outline-offset:-4px!important;border-radius:9px!important;}
-#passenger-bottom-sheet .sheet-handle .sheet-handle-bar {
-  display:block!important;flex:none!important;width:52px!important;height:5px!important;
-  margin:0!important;border-radius:999px!important;background:#B8BAC2!important;
-}
-#passenger-bottom-sheet .sheet-handle-label {display:none!important;}
-#passenger-bottom-sheet.is-dragging {transition:none!important;overflow:hidden!important;will-change:transform!important;}
-#passenger-bottom-sheet.is-dragging .sheet-handle {cursor:grabbing!important;}
-#passenger-bottom-sheet.is-collapsed .sheet-handle {
-  height:30px!important;min-height:30px!important;flex-basis:30px!important;margin-bottom:3px!important;
-}
-#passenger-bottom-sheet.is-collapsed {max-height:136px!important;}
-#passenger-bottom-sheet.is-collapsed.has-ride-action {max-height:172px!important;}
-@media(max-width:420px) {
-  #passenger-bottom-sheet .sheet-handle {height:42px!important;min-height:42px!important;flex-basis:42px!important;}
-  #passenger-bottom-sheet.is-collapsed .sheet-handle {height:29px!important;min-height:29px!important;flex-basis:29px!important;}
-}
-
-
-/* VUKA 1.0.12 — compact destination controls + single primary QR action. */
-#passenger-bottom-sheet {
-  box-sizing:border-box!important;
-  transition:height .24s ease, max-height .24s ease, border-radius .24s ease!important;
-}
-#passenger-bottom-sheet .sheet-handle {
-  appearance:none!important;-webkit-appearance:none!important;
-  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
-  width:100%!important;height:46px!important;min-height:46px!important;flex:0 0 46px!important;
-  margin:0 0 7px!important;padding:0!important;border:0!important;border-radius:0!important;
-  background:transparent!important;box-shadow:none!important;color:inherit!important;
-  touch-action:none!important;-webkit-tap-highlight-color:transparent!important;
-  user-select:none!important;-webkit-user-select:none!important;cursor:grab!important;
-}
-#passenger-bottom-sheet .sheet-handle .sheet-handle-bar {
-  display:block!important;flex:none!important;width:48px!important;height:5px!important;
-  margin:0!important;border-radius:999px!important;background:#B8BAC2!important;
-}
-#passenger-bottom-sheet .sheet-handle-label {display:none!important;}
-#passenger-bottom-sheet.is-dragging {
-  transition:none!important;overflow:hidden!important;will-change:height!important;
-  user-select:none!important;-webkit-user-select:none!important;
-}
-#passenger-bottom-sheet.is-dragging .sheet-handle {cursor:grabbing!important;}
-/* In map-only mode the sheet is only a slim grab handle. All route/fare content closes. */
-#passenger-bottom-sheet.is-collapsed {
-  height:50px!important;min-height:50px!important;max-height:50px!important;
-  overflow:hidden!important;padding:0!important;border-radius:16px 16px 0 0!important;
-}
-#passenger-bottom-sheet.is-collapsed > :not(.sheet-handle) {display:none!important;}
-#passenger-bottom-sheet.is-collapsed .sheet-handle {
-  display:flex!important;width:100%!important;height:50px!important;min-height:50px!important;flex:0 0 50px!important;
-  margin:0!important;padding:0!important;
-}
-.workspace-tabbar.passenger-only-tabs {
-  grid-template-columns:minmax(0,1fr) 66px minmax(0,1fr)!important;
-  align-items:center!important;
-}
-.workspace-tabbar .qr-nav-tab {
-  width:54px!important;height:48px!important;justify-self:center!important;align-self:center!important;
-  display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
-  gap:2px!important;border-radius:13px!important;background:#0A192F!important;color:#fff!important;
-  padding:3px 6px!important;font-size:9px!important;font-weight:850!important;
-  box-shadow:0 3px 10px rgba(10,25,47,.18)!important;
-}
-.workspace-tabbar .qr-nav-tab svg {width:21px!important;height:21px!important;stroke:#fff!important;stroke-width:1.9!important;}
-.workspace-tabbar .qr-nav-tab span {color:#fff!important;line-height:11px!important;}
-@media(max-width:420px){
-  .workspace-tabbar.passenger-only-tabs{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr)!important;padding-left:7px!important;padding-right:7px!important;}
-  .workspace-tabbar .qr-nav-tab{width:52px!important;height:47px!important;}
-}
-
-
-/* VUKA 1.0.12 — compact destination controls + single primary QR action. */
-@media (max-width: 680px) {
-  .passenger-app-shell { overflow:hidden!important; }
-  #passenger-map, .passenger-map-lite { inset:0 0 calc(66px + env(safe-area-inset-bottom)) 0!important; }
-  .passenger-bottom-sheet {
-    bottom:calc(66px + env(safe-area-inset-bottom))!important;
-    width:100%!important; max-width:none!important;
-    max-height:218px!important;
-    padding:5px 12px 8px!important;
-    overflow-x:hidden!important; overflow-y:auto!important;
-    border-radius:17px 17px 0 0!important;
-    box-shadow:0 -4px 20px rgba(10,25,47,.10)!important;
-  }
-  .passenger-bottom-sheet .sheet-handle {
-    height:20px!important; min-height:20px!important; flex:0 0 20px!important;
-    width:100%!important; margin:0 0 4px!important;
-    touch-action:none!important; cursor:grab!important;
-  }
-  .passenger-bottom-sheet .sheet-handle .sheet-handle-bar { width:42px!important;height:4px!important;background:#C4C7CE!important; }
-  .passenger-bottom-sheet .sheet-route-row {
-    min-height:66px!important; padding:4px 8px!important; gap:6px!important;
-    border-radius:11px!important; grid-template-columns:15px minmax(0,1fr) 29px!important;
-  }
-  .passenger-bottom-sheet .sheet-route-track { padding:4px 0!important; }
-  .passenger-bottom-sheet .sheet-route-field { min-height:26px!important; gap:5px!important; }
-  .passenger-bottom-sheet .sheet-route-field label { min-width:39px!important; font-size:9px!important; }
-  .passenger-bottom-sheet .sheet-place-input-line input { height:27px!important; min-height:27px!important; font-size:16px!important; }
-  .passenger-bottom-sheet .gps-button,.passenger-bottom-sheet .sheet-swap { width:27px!important;height:27px!important; }
-  .passenger-bottom-sheet .quick-destination-block { margin:5px 0 0!important;padding:0!important; }
-  .passenger-bottom-sheet .quick-destination-heading { font-size:9px!important;line-height:11px!important;margin:0 0 4px!important;letter-spacing:.06em!important; }
-  .passenger-bottom-sheet .quick-destination-grid {
-    display:flex!important; flex-wrap:nowrap!important; gap:6px!important;
-    overflow-x:auto!important; overflow-y:hidden!important;
-    padding:0 1px 3px!important; margin:0!important;
-    scrollbar-width:none!important; -webkit-overflow-scrolling:touch!important;
-  }
-  .passenger-bottom-sheet .quick-destination-grid::-webkit-scrollbar {display:none!important;}
-  .passenger-bottom-sheet .quick-destination-chip {
-    flex:0 0 auto!important; min-width:76px!important; min-height:29px!important;
-    height:29px!important; padding:4px 9px!important; border-radius:999px!important;
-    font-size:10px!important; white-space:nowrap!important;
-  }
-  .passenger-bottom-sheet .map-tap-hint,.passenger-bottom-sheet .pickup-hint { display:none!important; }
-  .passenger-bottom-sheet .sheet-fare-action {
-    display:flex!important; align-items:center!important; justify-content:flex-start!important;
-    min-height:40px!important; margin:4px 0 0!important; gap:8px!important;
-  }
-  .passenger-bottom-sheet .sheet-fare-copy {
-    display:grid!important; grid-template-columns:auto minmax(0,1fr)!important;
-    grid-template-rows:auto auto!important; column-gap:9px!important; row-gap:1px!important;
-    align-items:center!important; min-width:0!important;
-  }
-  .passenger-bottom-sheet .sheet-fare-price { grid-row:1 / span 2!important;font-size:25px!important;line-height:1!important; }
-  .passenger-bottom-sheet .sheet-fare-details { min-width:0!important;display:flex!important;flex-direction:column!important;gap:1px!important; }
-  .passenger-bottom-sheet .sheet-fare-official { color:#52525B!important;font-size:9px!important;font-weight:800!important; }
-  .passenger-bottom-sheet .sheet-fare-meta { font-size:9px!important;line-height:1.2!important;white-space:normal!important; }
-  .passenger-bottom-sheet .sheet-fare-disclaimer { color:#A1A1AA!important;font-size:8px!important;line-height:1.2!important; }
-  .passenger-bottom-sheet .sheet-secondary-row { margin-top:2px!important; }
-  .passenger-bottom-sheet.is-collapsed {
-    height:48px!important;min-height:48px!important;max-height:48px!important;
-    overflow:hidden!important;padding:0!important;border-radius:15px 15px 0 0!important;
-  }
-  .passenger-bottom-sheet.is-collapsed > :not(.sheet-handle) {display:none!important;}
-  .passenger-bottom-sheet.is-collapsed .sheet-handle {
-    display:flex!important;height:48px!important;min-height:48px!important;flex:0 0 48px!important;
-    margin:0!important;padding:0!important;
-  }
-  .workspace-tabbar.passenger-only-tabs {
-    grid-template-columns:minmax(0,1fr) 132px minmax(0,1fr)!important;
-    height:calc(66px + env(safe-area-inset-bottom))!important;
-    padding:5px 10px calc(6px + env(safe-area-inset-bottom))!important;
-    align-items:center!important;
-  }
-  .workspace-tabbar.passenger-only-tabs .workspace-tab:not(.qr-nav-tab) {
-    font-size:11px!important; gap:4px!important; border-radius:12px!important;
-  }
-  .workspace-tabbar .qr-nav-tab {
-    width:122px!important;height:54px!important;min-height:54px!important;
-    justify-self:center!important;align-self:center!important;
-    display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;
-    gap:8px!important;padding:0 13px!important;
-    border-radius:18px!important;background:#0A192F!important;color:#fff!important;
-    font-size:11px!important;font-weight:850!important;letter-spacing:.01em!important;
-    box-shadow:0 5px 15px rgba(10,25,47,.24)!important;
-  }
-  .workspace-tabbar .qr-nav-tab svg {width:22px!important;height:22px!important;stroke:#fff!important;stroke-width:2!important;flex:none!important;}
-  .workspace-tabbar .qr-nav-tab span {color:#fff!important;font-size:11px!important;line-height:1!important;white-space:nowrap!important;}
-}
-@media (max-width:380px) {
-  .workspace-tabbar.passenger-only-tabs {grid-template-columns:minmax(0,1fr) 116px minmax(0,1fr)!important;}
-  .workspace-tabbar .qr-nav-tab {width:108px!important;padding:0 8px!important;gap:6px!important;font-size:10px!important;}
-  .workspace-tabbar .qr-nav-tab span {font-size:10px!important;}
-  .passenger-bottom-sheet {max-height:224px!important;}
-}
-@media (min-width:681px) {
-  .passenger-bottom-sheet {max-height:230px!important;}
-  .passenger-bottom-sheet .quick-destination-grid {display:flex!important;flex-wrap:wrap!important;}
-  .workspace-tabbar.passenger-only-tabs {grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr)!important;}
-  .workspace-tabbar .qr-nav-tab {width:136px!important;height:54px!important;border-radius:18px!important;}
-}
-
 </style></head><body><div class="printbar"><button onclick="window.print()">Print / Save PDF</button><button class="secondary" onclick="window.close()">Close</button></div><main class="sheet">${cards}</main><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),450));<\/script></body></html>`;
     win.document.open();win.document.write(html);win.document.close();
   }
@@ -2717,12 +1923,13 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
         const target=button.dataset.target;const item=state.placeSearchResults[target]?.[Number(button.dataset.index)];if(item)selectPassengerPlace(target,item);
       }else if(action==='quick-destination'){
         const item=QUICK_DESTINATION_CHIPS.find(row=>row.label===button.dataset.value);if(item)selectPassengerPlace('to',item.place);
-      }
-      else if(action==='use-gps')useCurrentLocation();
+      }else if(action==='fare-area'){
+        const areas={'Westlands':{label:'Westlands, Nairobi',lat:-1.2673,lon:36.8111,source:'quick'},'CBD':{label:'CBD, Nairobi',lat:-1.2864,lon:36.8172,source:'quick'},'Kilimani':{label:'Kilimani, Nairobi',lat:-1.2896,lon:36.7873,source:'quick'},'Sarit Centre':{label:'Sarit Centre, Westlands, Nairobi',lat:-1.2602256,lon:36.8006199,source:'quick'},'Yaya Centre':{label:'Yaya Centre, Nairobi',lat:-1.29250,lon:36.78750,source:'quick'},'JKIA':{label:'JKIA Airport, Nairobi',lat:-1.3192,lon:36.9278,source:'quick'}};
+        const place=areas[button.dataset.area];if(place)selectPassengerPlace(button.dataset.target,place);
+      }else if(action==='use-gps')useCurrentLocation();
       else if(action==='focus-to'){const input=$('#destination-search');if(input){input.focus();showQuickPlaces('to');}}
-      else if(action==='passenger-tab'){const tab=button.dataset.tab;if(tab==='scan'){state.passengerTab='ride';if(!state.destination)prepareMeterLocation();render();openModal('scanner');}else{state.passengerTab=tab;hidePlaceSuggestions();render();}}
+      else if(action==='passenger-tab'){const tab=button.dataset.tab;if(tab==='ride'||tab==='safety'){state.passengerTab=tab;hidePlaceSuggestions();render();}}
       else if(action==='passenger-open-role')await switchWorkspace(button.dataset.role);
-      else if(action==='map-eco'){const requested=!state.eco;if(state.session?.user?.id&&state.profile&&!state.localFallback){await rpc('vuka_update_settings',{p_language:state.locale,p_eco_mode:requested});}state.eco=requested;if(state.profile)state.profile.eco_mode=requested;render();}
       else if(action==='scan'){if(!state.destination)prepareMeterLocation();openModal('scanner');}
       else if(action==='start-paired-ride')await startPairedPassengerRide();
       else if(action==='complete-passenger')openModal('complete-passenger');
@@ -2759,7 +1966,7 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
   }
   let brandTapCount=0,brandTapTimer=null;
   document.addEventListener('click',event=>{
-    const brand=event.target.closest('.brand');
+    const brand=event.target.closest('.brand, .wallet-brand');
     if(!brand)return;
     brandTapCount++;
     if(brandTapTimer)clearTimeout(brandTapTimer);
@@ -2767,10 +1974,10 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
     brandTapTimer=setTimeout(()=>{brandTapCount=0;},1800);
   });
   document.addEventListener('contextmenu',event=>{
-    if(event.target.closest('.brand')){event.preventDefault();openModal('mode-switch');}
+    if(event.target.closest('.brand, .wallet-brand')){event.preventDefault();openModal('mode-switch');}
   });
   document.addEventListener('keydown',event=>{
-    if((event.key==='Enter'||event.key===' ') && event.target.closest?.('.brand')){event.preventDefault();openModal('mode-switch');}
+    if((event.key==='Enter'||event.key===' ') && event.target.closest?.('.brand, .wallet-brand')){event.preventDefault();openModal('mode-switch');}
   });
   document.addEventListener('click',handleClick);
   document.addEventListener('focusin',event=>{
@@ -2852,7 +2059,7 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
   }
 
 
-  // First paint: render the app shell synchronously. Supabase auth and Leaflet load afterwards.
+  // First paint: render the app shell synchronously. Supabase auth loads afterwards; the QR library is loaded only when scanning starts.
   const firstMode=new URLSearchParams(window.location.search).get('mode');
   if(['passenger','driver','chairman'].includes(firstMode)){state.screen=firstMode;state.mode=firstMode;}
   render();
@@ -2860,121 +2067,6 @@ body.passenger-map-app #passenger-bottom-sheet:not(.safety-view)::-webkit-scroll
 })();
 </script>
 
-<script>
-(()=> {
-  'use strict';
-  const SELECTOR = '#passenger-bottom-sheet';
-  const getSheet = () => document.querySelector(SELECTOR);
-  const getHandle = target => target && target.closest ? target.closest(SELECTOR + ' .sheet-handle') : null;
-  let gesture = null;
-  let ignoreClickUntil = 0;
-  const MIN_HEIGHT = 50;
 
-  function setCollapsed(sheet, collapsed) {
-    if (!sheet) return;
-    sheet.classList.toggle('is-collapsed', !!collapsed);
-    const handle = sheet.querySelector('.sheet-handle');
-    if (handle) {
-      handle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-      handle.setAttribute('aria-label', collapsed ? 'Show ride details' : 'Hide ride details and show map');
-    }
-  }
-
-  function begin(handle, clientY, kind, pointerId) {
-    const sheet = getSheet();
-    if (!sheet || !handle || !sheet.contains(handle) || gesture) return;
-    const wasCollapsed = sheet.classList.contains('is-collapsed');
-    const startHeight = Math.max(MIN_HEIGHT, sheet.getBoundingClientRect().height);
-    const maxHeight = Math.min(window.innerHeight * 0.55, 460);
-    // Remove collapsed clipping while dragging upward so the panel unfolds with the finger.
-    if (wasCollapsed) sheet.classList.remove('is-collapsed');
-    sheet.classList.add('is-dragging');
-    sheet.style.height = startHeight + 'px';
-    sheet.style.maxHeight = maxHeight + 'px';
-    gesture = {sheet,handle,startY:clientY,lastY:clientY,startHeight,maxHeight,wasCollapsed,kind,pointerId,moved:false,currentHeight:startHeight};
-  }
-
-  function move(clientY, event) {
-    if (!gesture) return;
-    const delta = clientY - gesture.startY;
-    gesture.lastY = clientY;
-    if (Math.abs(delta) > 5) gesture.moved = true;
-    const next = Math.max(MIN_HEIGHT, Math.min(gesture.maxHeight, gesture.startHeight - delta));
-    gesture.currentHeight = next;
-    gesture.sheet.style.height = next + 'px';
-    gesture.sheet.style.maxHeight = next + 'px';
-    if (gesture.moved && event && event.cancelable) event.preventDefault();
-  }
-
-  function finish() {
-    if (!gesture) return;
-    const g = gesture;
-    const delta = g.lastY - g.startY;
-    g.sheet.classList.remove('is-dragging');
-    g.sheet.style.height = '';
-    g.sheet.style.maxHeight = '';
-    let collapsed = g.wasCollapsed;
-    if (delta > 48) collapsed = true;
-    else if (delta < -48) collapsed = false;
-    setCollapsed(g.sheet, collapsed);
-    if (g.moved) ignoreClickUntil = Date.now() + 450;
-    gesture = null;
-  }
-
-  // Native Touch Events are used on iPhone Safari to avoid pointer-capture inconsistencies.
-  document.addEventListener('touchstart', event => {
-    const handle = getHandle(event.target);
-    const touch = event.changedTouches && event.changedTouches[0];
-    if (handle && touch) begin(handle, touch.clientY, 'touch', touch.identifier);
-  }, {capture:true,passive:true});
-
-  document.addEventListener('touchmove', event => {
-    if (!gesture || gesture.kind !== 'touch') return;
-    const touch = Array.from(event.changedTouches || []).find(item => item.identifier === gesture.pointerId);
-    if (touch) move(touch.clientY, event);
-  }, {capture:true,passive:false});
-
-  document.addEventListener('touchend', event => {
-    if (gesture && gesture.kind === 'touch' && Array.from(event.changedTouches || []).some(item => item.identifier === gesture.pointerId)) finish();
-  }, {capture:true,passive:true});
-  document.addEventListener('touchcancel', () => { if (gesture && gesture.kind === 'touch') finish(); }, {capture:true,passive:true});
-
-  // Mouse / trackpad drag for desktop previews.
-  document.addEventListener('pointerdown', event => {
-    if (event.pointerType === 'touch' || event.button !== 0) return;
-    const handle = getHandle(event.target);
-    if (!handle) return;
-    begin(handle, event.clientY, 'pointer', event.pointerId);
-    if (gesture) { try { handle.setPointerCapture(event.pointerId); } catch (_) {} }
-  }, true);
-  document.addEventListener('pointermove', event => {
-    if (!gesture || gesture.kind !== 'pointer' || gesture.pointerId !== event.pointerId) return;
-    move(event.clientY, event);
-  }, {capture:true,passive:false});
-  document.addEventListener('pointerup', event => {
-    if (gesture && gesture.kind === 'pointer' && gesture.pointerId === event.pointerId) finish();
-  }, true);
-  document.addEventListener('pointercancel', event => {
-    if (gesture && gesture.kind === 'pointer' && gesture.pointerId === event.pointerId) finish();
-  }, true);
-
-  // Tap or keyboard activation toggles the same two clear states.
-  document.addEventListener('click', event => {
-    const handle = getHandle(event.target);
-    if (!handle) return;
-    if (Date.now() < ignoreClickUntil) { event.preventDefault(); event.stopImmediatePropagation(); return; }
-    event.preventDefault();
-    const sheet = getSheet();
-    setCollapsed(sheet, !sheet?.classList.contains('is-collapsed'));
-  }, true);
-  document.addEventListener('keydown', event => {
-    const handle = getHandle(event.target);
-    if (!handle || !['Enter',' '].includes(event.key)) return;
-    event.preventDefault();
-    const sheet = getSheet();
-    setCollapsed(sheet, !sheet?.classList.contains('is-collapsed'));
-  });
-})();
-</script>
 </body>
 </html>

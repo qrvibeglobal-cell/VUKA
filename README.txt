@@ -180,3 +180,13 @@ Ver.1.0.13 map-first layout update:
 - Fare guidance and disclaimer are compact and clearly advisory, not compulsory.
 - Central bottom navigation button is the single, prominent Scan Bike QR action.
 - Service Worker cache key updated to vuka-ver-1-0-13-map-first-qr-primary.
+
+
+VUKA VER.1.0.14 — WALLET QR / NO MAP
+- Passenger Ride is redesigned as a lightweight white Wallet-style QR and smart-meter UI.
+- Leaflet CSS/JS, map container, map initialization and map controls have been removed.
+- Passenger navigation contains Ride and Safety & Trips only; the hero Scan Bike QR button opens the existing QR scanner.
+- Quick fare check uses two rows of one-tap area buttons (From / To).
+- Fare is explicitly labelled as a non-binding estimate.
+- Hardware Back closes the active QR / ID modal before navigating away.
+- Existing Driver ledger, ID card, Chairman roster/ledger, A4 sticker printing and Smart Meter RPCs are retained.

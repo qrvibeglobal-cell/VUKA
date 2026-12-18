@@ -200,3 +200,11 @@ VUKA VER.1.0.15 — WALLET QR LITE
 - Offline sample driver VK-NBO-0842 runs a clearly labelled simulated meter with auto-counting distance/time. No demo ride is uploaded or treated as a live verification/payment.
 - Live driver QR verification and meter rides continue to use the Supabase registry/RPCs.
 - Service worker cache: vuka-ver-1-0-15-wallet-qr-lite.
+
+
+VER.1.0.16 PREMIUM WALLET POLISH
+- Instant Ride title and concise QR subtitle.
+- Deep navy gradient pass card with geometric VUKA watermark and fine border.
+- Compact horizontal fare segments with ticket-style 8px radius and refined KES amount.
+- Removed destination-required branch from QR street-meter flow; no-destination QR pairing starts smart meter.
+- Removed lengthy fare instructions from Quick fare check.

@@ -364,6 +364,92 @@ body.passenger-wallet-app>#main.main{position:fixed;inset:0;width:100%;height:10
 input,select,textarea{font-size:16px!important;}
 @media(max-width:380px){.wallet-main{padding:12px 12px 9px;gap:10px}.wallet-ready-card{padding:16px 14px;border-radius:18px}.wallet-fare-card{padding:11px}.wallet-area-options{gap:5px}.wallet-area-chip{padding:0 8px;font-size:9px}}
 @media(min-width:700px){.wallet-main{width:min(100%,560px);margin:0 auto}.wallet-header{padding-left:max(18px,calc((100vw - 560px)/2));padding-right:max(18px,calc((100vw - 560px)/2))}.workspace-tabbar.passenger-only-tabs{width:min(100%,560px);margin:0 auto;border-left:1px solid #E2E8F0;border-right:1px solid #E2E8F0}}
+
+/* VUKA 1.0.16 — premium fintech polish */
+.wallet-ready-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:linear-gradient(135deg,#0A192F 0%,#162B4D 100%);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:22px;
+  padding:22px 19px 19px;
+  gap:13px;
+}
+.wallet-ready-card>*:not(.wallet-card-watermark){position:relative;z-index:1;}
+.wallet-card-watermark{
+  position:absolute;
+  z-index:0;
+  width:166px;
+  height:166px;
+  right:-18px;
+  top:-18px;
+  opacity:.075;
+  pointer-events:none;
+}
+.wallet-card-watermark svg{display:block;width:100%;height:100%;fill:none;stroke:#FFFFFF;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;}
+.wallet-ready-kicker{font-size:9px;letter-spacing:.18em;color:#C7D4E5;font-weight:800;}
+.wallet-ready-title{font-size:29px;line-height:1.02;letter-spacing:-.055em;font-weight:760;color:#FFFFFF;}
+.wallet-ready-subtitle{font-size:12px;line-height:1.35;letter-spacing:.005em;color:#D7E0EC;font-weight:450;}
+.wallet-scan-button{
+  min-height:60px;
+  border:1px solid rgba(255,255,255,.78);
+  border-radius:13px;
+  background:#FFFFFF;
+  color:#0A192F;
+  font-size:16px;
+  font-weight:760;
+  letter-spacing:-.025em;
+}
+.wallet-scan-button:active{background:#EDF2F8;}
+.wallet-fare-card{
+  border:1px solid #E2E8F0;
+  border-radius:15px;
+  background:#FFFFFF;
+  padding:13px 13px 12px;
+  gap:11px;
+}
+.wallet-fare-head{padding-bottom:1px;}
+.wallet-fare-title{font-size:12px;font-weight:760;letter-spacing:.015em;color:#17243A;}
+.wallet-fare-note{font-size:8px;font-weight:750;letter-spacing:.10em;text-transform:uppercase;color:#94A3B8;}
+.wallet-area-row{grid-template-columns:34px minmax(0,1fr);gap:8px;}
+.wallet-area-label{font-size:8px;letter-spacing:.14em;font-weight:800;color:#94A3B8;}
+.wallet-area-options{gap:5px;scroll-snap-type:x proximity;padding:1px 1px 3px;}
+.wallet-area-chip{
+  min-height:32px;
+  padding:0 10px;
+  border:1px solid #E2E8F0;
+  border-radius:8px;
+  background:#F8FAFC;
+  color:#475569;
+  font-size:10px;
+  font-weight:650;
+  letter-spacing:-.01em;
+  scroll-snap-align:start;
+}
+.wallet-area-chip.selected{background:#0A192F;border-color:#0A192F;color:#FFFFFF;}
+.wallet-fare-result{border-top:1px solid #E2E8F0;padding-top:11px;}
+.wallet-fare-result-label{font-size:8px;letter-spacing:.13em;font-weight:800;color:#94A3B8;}
+.wallet-fare-result-note{font-size:9px;line-height:1.25;color:#94A3B8;}
+.wallet-fare-amount{
+  font-size:26px;
+  line-height:1;
+  font-weight:680;
+  letter-spacing:-.045em;
+  color:#0A192F;
+  font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.wallet-share-link{font-size:11px;font-weight:700;color:#263A57;text-decoration:none;}
+.wallet-share-link:active{opacity:.68;}
+@media(max-width:380px){
+  .wallet-ready-card{padding:18px 15px 16px;gap:11px;}
+  .wallet-ready-title{font-size:26px;}
+  .wallet-scan-button{min-height:56px;}
+  .wallet-fare-card{padding:11px 10px;}
+  .wallet-area-chip{padding:0 8px;font-size:9px;}
+  .wallet-fare-amount{font-size:24px;}
+}
 </style>
 </head>
 <body>
@@ -1261,15 +1347,15 @@ input,select,textarea{font-size:16px!important;}
     const complete=ride?.status==='completed';
     const fare=fareEstimate();
     const card=active
-      ? `<section class="wallet-ready-card"><div class="wallet-ready-kicker">${ride.offline_demo||ride.demo?'DEMO SMART METER · SIMULATED':'VUKA SMART METER · NAIROBI'}</div><div class="wallet-meter-box"><div class="wallet-meter-total"><span>Current fare estimate</span><strong id="meter-current-fare">${money(ride.fare_kes||50)}</strong></div><div class="wallet-meter-stats"><div class="wallet-meter-stat"><span>Distance travelled</span><strong id="meter-distance-value">${Number(ride.distance_km||0).toFixed(2)} km</strong></div><div class="wallet-meter-stat"><span>Elapsed time</span><strong id="meter-time-value">${formatMeterTime(state.meterElapsedSeconds||0)}</strong></div></div><div class="wallet-meter-status" id="meter-gps-status">${escapeHTML(state.meterGpsStatus||'Waiting for GPS')}</div></div><button class="wallet-meter-complete" type="button" data-action="complete-passenger">Complete ride</button></section>`
+      ? `<section class="wallet-ready-card"><div class="wallet-card-watermark" aria-hidden="true"><svg viewBox="0 0 180 180"><path d="M22 28 90 154 158 28M48 72 90 150 132 72"/></svg></div><div class="wallet-ready-kicker">${ride.offline_demo||ride.demo?'DEMO SMART METER · SIMULATED':'VUKA SMART METER · NAIROBI'}</div><div class="wallet-meter-box"><div class="wallet-meter-total"><span>Current fare estimate</span><strong id="meter-current-fare">${money(ride.fare_kes||50)}</strong></div><div class="wallet-meter-stats"><div class="wallet-meter-stat"><span>Distance travelled</span><strong id="meter-distance-value">${Number(ride.distance_km||0).toFixed(2)} km</strong></div><div class="wallet-meter-stat"><span>Elapsed time</span><strong id="meter-time-value">${formatMeterTime(state.meterElapsedSeconds||0)}</strong></div></div><div class="wallet-meter-status" id="meter-gps-status">${escapeHTML(state.meterGpsStatus||'Waiting for GPS')}</div></div><button class="wallet-meter-complete" type="button" data-action="complete-passenger">Complete ride</button></section>`
       : complete
-        ? `<section class="wallet-ready-card"><div class="wallet-ready-kicker">TRIP COMPLETED · NAIROBI</div><h1 class="wallet-ready-title">Ride complete</h1><p class="wallet-ready-subtitle">${ride.offline_demo||ride.demo?'Simulated demo estimate (not recorded):':'Final recorded fare:'} ${money(ride.fare_kes)}</p><button class="wallet-scan-button" type="button" data-action="new-passenger-trip">Start another ride</button></section>`
-        : `<section class="wallet-ready-card"><div class="wallet-ready-kicker">READY TO RIDE · NAIROBI</div><h1 class="wallet-ready-title">Your ride starts here.</h1><p class="wallet-ready-subtitle">Scan the VUKA QR displayed by the bike in front of you. No destination is required to start a metered street ride.</p><button class="wallet-scan-button" type="button" data-action="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 8h3v3H8zM14 8h2M14 12h2M8 14h3v3H8zM14 16h2"/></svg><span>Scan Bike QR</span></button></section>`;
+        ? `<section class="wallet-ready-card"><div class="wallet-card-watermark" aria-hidden="true"><svg viewBox="0 0 180 180"><path d="M22 28 90 154 158 28M48 72 90 150 132 72"/></svg></div><div class="wallet-ready-kicker">TRIP COMPLETED · NAIROBI</div><h1 class="wallet-ready-title">Ride complete</h1><p class="wallet-ready-subtitle">${ride.offline_demo||ride.demo?'Simulated demo estimate (not recorded):':'Final recorded fare:'} ${money(ride.fare_kes)}</p><button class="wallet-scan-button" type="button" data-action="new-passenger-trip">Start another ride</button></section>`
+        : `<section class="wallet-ready-card"><div class="wallet-card-watermark" aria-hidden="true"><svg viewBox="0 0 180 180"><path d="M22 28 90 154 158 28M48 72 90 150 132 72"/></svg></div><div class="wallet-ready-kicker">READY TO RIDE · NAIROBI</div><h1 class="wallet-ready-title">Instant Ride.</h1><p class="wallet-ready-subtitle">Scan bike QR to start metered trip</p><button class="wallet-scan-button" type="button" data-action="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 8h3v3H8zM14 8h2M14 12h2M8 14h3v3H8zM14 16h2"/></svg><span>Scan Bike QR</span></button></section>`;
     const fareAmount=fare.fare==null?'—':money(fare.fare);
-    const fareMeta=fare.fare==null?'Select a departure and arrival area for a reference estimate.':`${fare.km.toFixed(1)} km · approx. ${fare.mins} min`;
+    const fareMeta=fare.fare==null?'':`${fare.km.toFixed(1)} km · approx. ${fare.mins} min`;
     return `${card}
       <button class="wallet-share-link" type="button" data-action="share-trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m0 0L7 8m5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share Trip via WhatsApp</button>
-      <section class="wallet-fare-card"><div class="wallet-fare-head"><h2 class="wallet-fare-title">Quick fare check</h2><span class="wallet-fare-note">Optional · before riding</span></div>${walletAreaRows()}<div class="wallet-fare-result"><div class="wallet-fare-result-copy"><span class="wallet-fare-result-label">Reference fare · not fixed</span><span class="wallet-fare-result-note">${fareMeta}</span></div><strong class="wallet-fare-amount">${fareAmount}</strong></div><div class="wallet-fare-result-note">Indicative only, not compulsory. Agree the fare with your driver.</div></section>`;
+      <section class="wallet-fare-card"><div class="wallet-fare-head"><h2 class="wallet-fare-title">Quick fare check</h2><span class="wallet-fare-note">Optional · before riding</span></div>${walletAreaRows()}<div class="wallet-fare-result"><div class="wallet-fare-result-copy"><span class="wallet-fare-result-label">Reference fare · not fixed</span><span class="wallet-fare-result-note">${fareMeta}</span></div><strong class="wallet-fare-amount">${fareAmount}</strong></div></section>`;
   }
   function renderPassenger(){
     const tab=state.passengerTab||'ride';
@@ -1564,7 +1650,9 @@ body.passenger-wallet-app>#main.main{height:100dvh;min-height:100dvh;max-height:
 
   async function startPairedPassengerRide(){
     if(!state.passengerDriver)throw new Error('Scan the bike QR first.');
-    if(!state.destination)throw new Error('Choose your destination first.');
+    // Destination-free street pickup is the default QR path. Start the GPS smart meter
+    // immediately instead of rejecting the ride or asking for a destination first.
+    if(!state.destination){await startSmartMeterRide();return;}
     await ensurePassengerSession();
     const fare=fareEstimate();if(!fare.fare||!fare.km)throw new Error('Select a valid destination.');
     const from=farePoint('from'),to=farePoint('to');
@@ -1815,7 +1903,12 @@ body.passenger-wallet-app>#main.main{height:100dvh;min-height:100dvh;max-height:
       window.open(`https://wa.me/${contact}?text=${encodeURIComponent(message)}`.replace('wa.me/?','wa.me/?'),'_blank','noopener,noreferrer');
       toast(contact?'Safety message opened for your emergency contact.':'Safety message copied and WhatsApp opened.');return;
     }
-    if(!state.destination){toast(t('selectDestinationFirst'));return;}
+    if(!state.destination){
+      const message='[VUKA Trip Plan] I am preparing a VUKA metered street ride in Nairobi. The destination has not been selected yet.';
+      try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(message);}catch(_){}
+      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');
+      toast('Metered trip message copied and WhatsApp opened.');return;
+    }
     const message=`[VUKA Trip Plan] Planned journey from ${state.pickup} to ${state.destination}. Estimated fair fare: ${number(fare.fare)} KES (${fare.km.toFixed(1)} km · ${fare.mins} min). No driver has been paired yet.`;
     try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(message);}catch(_){}
     window.open(`https://wa.me/?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');

@@ -81,3 +81,14 @@ service_role key in the HTML. The Service Worker caches the static app shell,
 not operational records. Driver/stage registration, invite verification and
 live QR verification require internet access. Offline UI is a clearly marked
 local/demo fallback and does not represent cloud registration or verification.
+
+
+VUKA VER.1.0.18 — REAL GPS SMART METER
+- Removed all passenger smart-meter distance simulation code.
+- Live metered rides require online Supabase driver verification and a valid Kenya GPS fix.
+- Distance is accumulated only from navigator.geolocation.watchPosition Haversine segments.
+- Fare is KES 50 + KES 35 per GPS kilometre (rounded up to whole KES); elapsed time is display-only.
+- Added VUKA SMART METER · GPS LIVE and Direct payment to driver · 0% commission statuses.
+- Tightened independent FROM/TO fare-chip matching to prevent Kilimani/Yaya Centre overlap.
+- Added compact Swahili layout fit rules.
+- Run VUKA_SMART_METER_GPS_FARE_V1_18.sql once in Supabase after the previous smart-meter migration.

@@ -1,10 +1,12 @@
 -- ============================================================================
--- VUKA VER.1.0.6 — SMART METER MIGRATION
+-- This migration is safe to re-run after VUKA_SMART_METER_MIGRATION.sql.
+-- It replaces the previous time-based / 10-KES-rounded fare formula with:
+-- KES 50 + (GPS distance in km × KES 35), rounded up to the nearest whole KES.
+-- VUKA VER.1.0.18 — REAL GPS SMART METER FARE UPDATE
 -- Run once in Supabase SQL Editor AFTER the existing VUKA migrations.
 -- Supports destination-free street rides, GPS meter checkpoints and completion.
--- Fare policy: KES 50 base + KES 35/km + KES 2/min, rounded UP to KES 10.
--- Elapsed time is calculated by the database from created_at, not trusted from
--- the client. Distance remains GPS-derived from the passenger's device.
+-- Fare policy: KES 50 base + KES 35 per GPS-measured kilometre. No time charge.
+-- Elapsed time is recorded for display/audit only. Fare is based only on GPS distance.
 -- ============================================================================
 begin;
 
@@ -82,7 +84,7 @@ begin
   if not found then raise exception 'Active smart-meter ride not found'; end if;
 
   v_elapsed_seconds := greatest(0, floor(extract(epoch from (now()-v_created_at)))::integer);
-  v_fare := ceil((50 + (35 * p_distance_km) + (2 * (v_elapsed_seconds::numeric / 60))) / 10) * 10;
+  v_fare := ceil(50 + (35 * p_distance_km));
 
   update public.vuka_rides
   set distance_km=p_distance_km, fare_kes=v_fare,
@@ -132,7 +134,7 @@ begin
   if not found then raise exception 'Active smart-meter ride not found'; end if;
 
   v_elapsed_seconds := greatest(0, floor(extract(epoch from (now()-v_created_at)))::integer);
-  v_fare := ceil((50 + (35 * p_distance_km) + (2 * (v_elapsed_seconds::numeric / 60))) / 10) * 10;
+  v_fare := ceil(50 + (35 * p_distance_km));
 
   update public.vuka_rides
   set distance_km=p_distance_km, fare_kes=v_fare,

@@ -1,5 +1,5 @@
-/* VUKA Ver.1.0.17 — URL-routed Passenger / Driver / Chairman PWA app shell. */
-const CACHE_NAME = 'vuka-v1-0-17-route-pwa-registration-i18n';
+/* VUKA Ver.1.0.18 — real GPS smart meter, fare correction and Swahili layout fit. */
+const CACHE_NAME = 'vuka-v1-0-18-real-gps-smart-meter';
 const APP_SHELL = [
   './',
   './index.html',

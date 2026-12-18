@@ -1,4 +1,4 @@
-VUKA VER.1.0.17 — ROUTE / PWA / REGISTRATION / LANGUAGE
+VUKA VER.1.0.19 — PERSISTENT PROFILES / ROLE LOGOS / SHARED STAGE INVITES
 ========================================================
 
 PACKAGE CONTENTS
@@ -7,13 +7,17 @@ index.html                         Main complete application
 VUKA_V1_FINAL.html                 Same complete application source
 manifest.webmanifest               Static Passenger fallback manifest
 sw.js                              Versioned app-shell service worker
-logo.png and icons/                 Official VUKA brand and PWA icons
+logo.png                              Passenger brand logo
+driver-logo.png                       VUKA Driver brand logo
+lead-logo.png                         VUKA Lead brand logo
+icons/                                Passenger PWA fallback icons
 SUPABASE_SETUP.sql                 Initial database schema (new projects only)
 ENTRY_FLOW_MIGRATION.sql           Passwordless/anonymous entry and registration RPCs
 PASSENGER_EXPERIENCE_MIGRATION.sql Passenger safety contact and trip coordinates
 VUKA_V1_FINAL_MIGRATION.sql        Driver workspace and ledger migrations
 VUKA_SMART_METER_MIGRATION.sql     Destination-free GPS smart-meter RPCs
 VUKA_DRIVER_STAGE_INVITE_MIGRATION.sql Driver stage invite-code join RPC
+VUKA_STAGE_INVITE_AUTO_VERIFY_V1_19.sql Auto-verify and roster-link invite RPC
 
 URL ROUTING — STRICT PRIORITY
 -----------------------------
@@ -92,3 +96,39 @@ VUKA VER.1.0.18 — REAL GPS SMART METER
 - Tightened independent FROM/TO fare-chip matching to prevent Kilimani/Yaya Centre overlap.
 - Added compact Swahili layout fit rules.
 - Run VUKA_SMART_METER_GPS_FARE_V1_18.sql once in Supabase after the previous smart-meter migration.
+
+
+VUKA VER.1.0.19 UPDATE
+- URL query mode remains the sole workspace selector.
+- Driver and Chairman profile snapshots persist in localStorage for same-device automatic workspace restore.
+- All same-origin role URLs share the vuka_shared_db localStorage roster cache.
+- Valid stage invite codes set driver verification_status to active and attach them to the Chairman roster.
+- Use VUKA_STAGE_INVITE_AUTO_VERIFY_V1_19.sql once in Supabase.
+- Passenger / Driver / Lead logo assets are logo.png, driver-logo.png, lead-logo.png.
+- Dynamic manifest and apple-touch-icon switch using the URL mode.
+- Driver ID card logo is constrained to 36x36px; icons are 20x20 outline SVGs.
+- Eco Mode is OFF on app launch.
+
+
+PERSISTENT WORKSPACE PROFILES
+-----------------------------
+Driver and Chairman profile snapshots are stored in localStorage under
+vuka.profile.driver / vuka.profile.chairman. Same-origin Stage roster sharing
+uses vuka_shared_db. Supabase authentication tokens remain in IndexedDB. The
+URL query parameter is always the launch-mode authority; local profiles never
+change / into Driver or Chairman. The visible Log out control clears the
+current role's local profile and returns to that role's registration form.
+
+ROLE BRANDING
+-------------
+Passenger uses logo.png, Driver uses driver-logo.png and Chairman uses
+lead-logo.png. The dynamic manifest, Apple touch icon and header logo are
+selected from the exact URL mode.
+
+STAGE INVITE VERIFICATION
+-------------------------
+Run VUKA_STAGE_INVITE_AUTO_VERIFY_V1_19.sql once after the existing schema
+when using cloud stage invitation. A valid invite links a driver to the stage
+and marks the stage membership active; this is not a government identity check.
+Local vuka_shared_db fallback works only in the same browser profile/device
+and does not synchronize local-only test records to other devices.

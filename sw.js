@@ -1,7 +1,7 @@
-/* VUKA Ver.1.0.19 — role-specific app icons, persistent workspaces and shared stage roster. */
-const CACHE_NAME = 'vuka-v1-0-19-persistent-profiles-role-logos';
+/* VUKA Ver.1.0.20 — role-specific app icons, persistent workspaces and shared stage roster. */
+const CACHE_NAME = 'vuka-v1-0-20-driver-lead-layout-invite-fix';
 const APP_SHELL = [
-  './', './index.html', './VUKA_V1_FINAL.html', './manifest.webmanifest',
+  './', './index.html', './VUKA_V1_FINAL.html','./VUKA_STAGE_INVITE_AUTO_VERIFY_V1_20.sql', './manifest.webmanifest',
   './logo.png', './driver-logo.png', './lead-logo.png',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png'
 ];

@@ -132,3 +132,12 @@ when using cloud stage invitation. A valid invite links a driver to the stage
 and marks the stage membership active; this is not a government identity check.
 Local vuka_shared_db fallback works only in the same browser profile/device
 and does not synchronize local-only test records to other devices.
+
+
+VUKA VER.1.0.20 — DRIVER / LEAD LAYOUT & STAGE INVITE FIX
+1. Restored the OFFICIAL DRIVER ID to a fixed dark navy pass in both the tab and modal.
+2. Fixed Driver Operations / Ledger / ID & Proof and Lead Stage tabs to a single fixed bottom row with safe-area spacing.
+3. Driver registration now checks the shared same-origin vuka_shared_db first, then confirms via the Supabase RPC.
+4. Lead Stage roster merges same-origin verified Driver registrations while cloud sync is pending.
+5. Run VUKA_STAGE_INVITE_AUTO_VERIFY_V1_20.sql in Supabase SQL Editor after the main VUKA schema.
+This invite verification represents stage membership approval, not government identity verification.

@@ -452,6 +452,73 @@ input,select,textarea{font-size:16px!important;}
   .wallet-fare-amount{font-size:24px;}
 }
 </style>
+
+<style id="vuka-driver-lead-layout-hotfix">
+/* VUKA layout hotfix: these rules are in the MAIN document head (not the print template). */
+/* Compact dark official ID pass; remove the decorative wave that was escaping above the card. */
+#main .vuka-id-card,
+#modal-root .vuka-id-card,
+.vuka-id-card {
+  position:relative!important; isolation:isolate!important; display:flex!important; flex-direction:column!important;
+  justify-content:space-between!important; width:100%!important; max-width:720px!important; min-height:248px!important;
+  box-sizing:border-box!important; overflow:hidden!important; border:1px solid rgba(255,255,255,.16)!important;
+  border-radius:16px!important; background:#0A192F!important; background-image:none!important;
+  color:#FFFFFF!important; padding:16px 17px!important; margin:0!important;
+}
+.vuka-id-card .vuka-id-wave{display:none!important;width:0!important;height:0!important;visibility:hidden!important;}
+.vuka-id-card .vuka-id-card-top,.vuka-id-card .vuka-id-card-main,.vuka-id-card .vuka-id-card-footer{position:relative!important;z-index:1!important;}
+.vuka-id-card .vuka-id-brand,.vuka-id-card .vuka-id-brand-copy strong,.vuka-id-card .vuka-id-name,.vuka-id-card .vuka-id-meta-item strong{color:#fff!important;}
+.vuka-id-card .vuka-id-brand-copy span,.vuka-id-card .vuka-id-number{color:#D8E1EC!important;}
+.vuka-id-card .vuka-id-eyebrow,.vuka-id-card .vuka-id-meta-item span,.vuka-id-card .vuka-id-qr-caption,.vuka-id-card .vuka-id-card-footer{color:#AABBD0!important;}
+.vuka-id-card .vuka-id-brand img{display:block!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;min-height:36px!important;max-height:36px!important;object-fit:contain!important;flex:0 0 36px!important;}
+.vuka-id-card .vuka-id-chip{width:38px!important;height:29px!important;flex:0 0 38px!important;}
+.vuka-id-card .vuka-id-qr-paper{width:104px!important;height:104px!important;min-width:104px!important;max-width:104px!important;padding:6px!important;background:#fff!important;border:1px solid #fff!important;border-radius:7px!important;display:grid!important;place-items:center!important;}
+.vuka-id-card .vuka-id-qr-paper .qr-grid{width:100%!important;height:100%!important;}
+.vuka-id-card .vuka-id-card-footer .status{color:#5FE0A4!important;white-space:nowrap!important;}
+.id-proof-card .vuka-id-card{margin:12px 0 0!important;}
+.modal-body>.vuka-id-card{margin:0 auto!important;}
+
+/* Driver Operations/Ledger/ID and Lead Stage: one permanent bottom row, never wrap. */
+#main.main{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important;}
+#main .workspace-tabbar:not(.passenger-only-tabs){
+  position:fixed!important; z-index:999!important; left:0!important; right:0!important; bottom:0!important;
+  width:100%!important; max-width:none!important; height:calc(66px + env(safe-area-inset-bottom))!important;
+  min-height:calc(66px + env(safe-area-inset-bottom))!important; max-height:calc(66px + env(safe-area-inset-bottom))!important;
+  display:grid!important; grid-auto-flow:column!important; grid-auto-columns:minmax(0,1fr)!important;
+  grid-template-rows:1fr!important; align-items:stretch!important; gap:0!important;
+  margin:0!important; padding:5px 12px calc(5px + env(safe-area-inset-bottom))!important;
+  border:0!important; border-top:1px solid #E2E8F0!important; border-radius:0!important;
+  background:#FFFFFF!important; box-sizing:border-box!important; overflow:hidden!important;
+}
+#main .workspace-tabbar:not(.passenger-only-tabs) .workspace-tab{
+  display:flex!important; flex-direction:column!important; flex-wrap:nowrap!important; align-items:center!important;
+  justify-content:center!important; align-self:stretch!important; min-width:0!important; min-height:0!important;
+  width:100%!important; height:100%!important; margin:0!important; padding:4px 2px!important;
+  border:0!important; border-radius:9px!important; background:transparent!important;
+  color:#64748B!important; font-size:10px!important; line-height:1.1!important; font-weight:700!important;
+  white-space:nowrap!important; overflow:hidden!important;
+}
+#main .workspace-tabbar:not(.passenger-only-tabs) .workspace-tab span{
+  display:block!important; width:100%!important; max-width:100%!important; font-size:10px!important;
+  line-height:1.1!important; text-align:center!important; white-space:nowrap!important;
+  overflow:hidden!important; text-overflow:clip!important;
+}
+#main .workspace-tabbar:not(.passenger-only-tabs) .workspace-tab svg{
+  display:block!important; width:20px!important; height:20px!important; min-width:20px!important;
+  min-height:20px!important; flex:0 0 20px!important; fill:none!important; stroke:currentColor!important;
+  stroke-width:2!important; stroke-linecap:round!important; stroke-linejoin:round!important;
+}
+#main .workspace-tabbar:not(.passenger-only-tabs) .workspace-tab.active{background:#F1F5F9!important;color:#0A192F!important;font-weight:850!important;}
+@media(min-width:700px){
+  #main .workspace-tabbar:not(.passenger-only-tabs){left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(100%,760px)!important;border-left:1px solid #E2E8F0!important;border-right:1px solid #E2E8F0!important;}
+}
+@media(max-width:420px){
+  #main .vuka-id-card{min-height:236px!important;padding:13px!important;border-radius:13px!important;}
+  #main .vuka-id-card .vuka-id-card-main{grid-template-columns:minmax(0,1fr) 88px!important;gap:8px!important;padding:12px 0 9px!important;}
+  #main .vuka-id-card .vuka-id-qr-paper{width:84px!important;height:84px!important;min-width:84px!important;max-width:84px!important;}
+  #main .vuka-id-card .vuka-id-name{font-size:19px!important;}
+}
+</style>
 </head>
 <body>
   <header class="topbar">

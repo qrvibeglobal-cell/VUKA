@@ -141,3 +141,8 @@ VUKA VER.1.0.20 — DRIVER / LEAD LAYOUT & STAGE INVITE FIX
 4. Lead Stage roster merges same-origin verified Driver registrations while cloud sync is pending.
 5. Run VUKA_STAGE_INVITE_AUTO_VERIFY_V1_20.sql in Supabase SQL Editor after the main VUKA schema.
 This invite verification represents stage membership approval, not government identity verification.
+
+VUKA Ver.1.0.21 update:
+- Restored the dark OFFICIAL DRIVER ID card styling and constrained the card logo.
+- Fixed Driver and Lead bottom navigation to stay in a single fixed row at the bottom.
+- Updated the service-worker cache version so the new interface is fetched after deployment.

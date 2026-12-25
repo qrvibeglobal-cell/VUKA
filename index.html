@@ -533,7 +533,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
   <div id="modal-root" class="modal-root"></div>
   <div id="toast-root"></div>
   <footer class="footer">
-    <span class="footer-brand">VUKA · Nairobi Mobility &amp; Credit Infrastructure · Ver.1.0.26</span>
+    <span class="footer-brand">VUKA · Nairobi Mobility &amp; Credit Infrastructure · Ver.1.0.27</span>
     <div class="footer-actions">
       <label class="eco-footer-link" for="eco-toggle"><input id="eco-toggle" type="checkbox"><span id="eco-label">Eco Mode</span></label>
       <button id="logout-button" class="footer-link" type="button" data-action="logout" hidden>Sign out</button>
@@ -647,7 +647,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
   const state = {
     session:null,user:null,profile:null,driver:null,stage:null,savings:{goal_amount:150000,balance:0},
     ledger:[],rides:[],roster:[],passengerRide:null,passengerDriver:null,
-    mode:'passenger',driverTab:'operations',authError:'',cloudError:'',screen:'passenger',entryRole:null,guest:false,newRecoveryCode:null,
+    mode:'passenger',driverTab:'operations',authError:'',cloudError:'',screen:'passenger',entryRole:null,guest:true,newRecoveryCode:null,guestRideToken:null,guestRideTokenHash:null,
     locale:'en',eco:false,pickup:'Westlands',destination:'',
     pickupLocation:{lat:-1.2673,lon:36.8111,label:'Westlands, Nairobi',source:'preset'},destinationLocation:null,
     pickupHint:'',emergencyContact:'',placeSearchResults:{from:[],to:[]},searchOpen:null,
@@ -667,7 +667,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
   function setConnection(online){
     document.body.dataset.network = online ? 'online' : 'offline';
   }
-  window.addEventListener('online',()=>{setConnection(true);if(state.session&&!state.localFallback)refreshCloud().catch(err=>{state.cloudError=err.message||'VUKA Cloud connection failed.';render();});});
+  window.addEventListener('online',()=>{setConnection(true);if(state.session&&!state.localFallback)refreshCloud().catch(err=>{state.cloudError=err.message||'VUKA Cloud connection failed.';render();});else if(state.screen==='passenger'&&state.guestRideToken)restoreGuestPassengerRide().catch(err=>{state.cloudError=err.message||'Guest ride could not be restored.';render();});});
   let vukaRefreshTimer=null;
   function startWorkspaceRefresh(){
     if(vukaRefreshTimer)clearInterval(vukaRefreshTimer);
@@ -767,16 +767,19 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
     if(state.session && Number(state.session.expires_at||0) < Math.floor(Date.now()/1000)+60)await refreshSession();
   }
   const CLOUD_DIRECT_RPC_NAMES={
-    vuka_start_passenger_ride:'vuka_cloud_start_passenger_ride',
-    vuka_complete_passenger_ride:'vuka_cloud_complete_passenger_ride',
-    vuka_start_passenger_meter_ride:'vuka_cloud_start_passenger_meter_ride',
-    vuka_update_passenger_meter:'vuka_cloud_update_passenger_meter',
-    vuka_complete_passenger_meter_ride:'vuka_cloud_complete_passenger_meter_ride'
+    vuka_start_passenger_ride:'vuka_cloud_guest_start_passenger_ride',
+    vuka_complete_passenger_ride:'vuka_cloud_guest_complete_passenger_ride',
+    vuka_start_passenger_meter_ride:'vuka_cloud_guest_start_passenger_meter_ride',
+    vuka_update_passenger_meter:'vuka_cloud_guest_update_passenger_meter',
+    vuka_complete_passenger_meter_ride:'vuka_cloud_guest_complete_passenger_meter_ride'
   };
   async function apiFetch(path, options={}){
     const rpcMatch=path.match(/^\/rest\/v1\/rpc\/([^?]+)$/);
     if(rpcMatch&&CLOUD_DIRECT_RPC_NAMES[rpcMatch[1]])path=`/rest/v1/rpc/${CLOUD_DIRECT_RPC_NAMES[rpcMatch[1]]}`;
     await ensureFreshSession();
+    // Publishable keys are not JWTs. Public Passenger requests send the
+    // publishable key only in apikey, which resolves to the anon Postgres role.
+    // Driver/Lead requests add their real Supabase Auth user JWT separately.
     const headers={
       'apikey':SUPABASE_KEY,
       'Accept':'application/json',
@@ -815,7 +818,6 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
   const CLOUD_RPC_NAMES={
     vuka_update_own_profile:'vuka_cloud_update_own_profile',
     vuka_update_settings:'vuka_cloud_update_settings',
-    vuka_update_passenger_emergency_contact:'vuka_cloud_update_passenger_emergency_contact',
     vuka_quick_register_driver:'vuka_cloud_register_driver',
     vuka_create_stage_quick:'vuka_cloud_create_stage',
     vuka_add_stage_member:'vuka_cloud_add_stage_member',
@@ -829,7 +831,6 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
   function cloudRpcArgs(name,args={}){
     if(name==='vuka_update_own_profile')return {p_full_name:args.p_full_name,p_phone_number:args.p_phone_number??null};
     if(name==='vuka_update_settings')return {p_language:args.p_language,p_eco_mode:!!args.p_eco_mode};
-    if(name==='vuka_update_passenger_emergency_contact')return {p_emergency_whatsapp:args.p_emergency_whatsapp};
     if(name==='vuka_quick_register_driver')return {
       p_full_name:args.p_full_name||state.profile?.full_name,
       p_bike_number:args.p_bike_number,
@@ -982,73 +983,59 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
     if(!state.user?.is_anonymous||!state.profile||!['driver','chairman'].includes(state.profile.role))return '';
     return `<section class="card" style="border:1px solid #D7DEE8;margin-bottom:14px"><div class="card-head"><div><h2 class="card-title">${t('setPinAccess')}</h2><p class="card-subtitle">${t('pinSetupDesc')}</p></div></div><form data-form="upgrade-pin"><div class="field-group"><label class="label">${t('pinCreate')}</label><input class="field" type="password" name="pin" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{8}" minlength="8" maxlength="8" required placeholder="••••••••"></div><div class="field-group"><label class="label">${t('pinConfirm')}</label><input class="field" type="password" name="pin_confirm" inputmode="numeric" autocomplete="new-password" pattern="[0-9]{8}" minlength="8" maxlength="8" required placeholder="••••••••"></div><button class="btn full" type="submit">${t('setPinAccess')}</button><p class="entry-hint">${t('pinNote')} ${t('pinLostNote')}</p></form></section>`;
   }
-  async function startAnonymousSession(role, data={}, options={}){
-    if(role!=='passenger')throw new Error('Driver and Lead accounts must use the VUKA ID + PIN login.');
-    if(state.session?.user?.id){
-      if(state.profile?.role===role)return;
-      throw new Error('Please sign out before changing your VUKA role.');
-    }
-    state.pendingEntryData=data;
-    const requestedLocale=state.locale;
-    const fullName=String(data.full_name|| (role==='passenger'?'Passenger':'VUKA User')).trim();
-    const suppliedPhone=String(data.phone_or_driver_id||data.phone||'').trim();
-    const driverId=/^VK-[A-Z]{3}-[0-9]{4}$/i.test(suppliedPhone)?suppliedPhone.toUpperCase():null;
-    const phone=driverId?null:suppliedPhone||null;
-    let response;
-    try{
-      response=await fetch(`${SUPABASE_URL}/auth/v1/signup`,{
-        method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
-        body:JSON.stringify({data:{full_name:fullName,phone,role}})
-      });
-    }catch(error){
-      state.cloudError=isNetworkFailure(error)?'VUKA Cloud is unavailable. Connect to the internet and retry.':String(error.message||error);
-      state.loading=false;render();throw error;
-    }
-    const result=await response.json().catch(()=>({}));
-    if(!response.ok){
-      const detail=result.msg||result.message||result.error_description||'Could not open a VUKA Cloud session.';
-      state.cloudError=detail;state.loading=false;render();throw new Error(detail);
-    }
-    if(!result.access_token||!result.user?.id)throw new Error('Supabase did not return an anonymous session. Enable Anonymous Sign-Ins in Supabase Auth settings.');
-    await writeSession(result);
-    state.guest=role==='passenger';
-    state.screen=role;
-    await afterLogin();
-
-    if(role==='driver' || role==='chairman'){
-      await rpc('vuka_update_own_profile',{p_full_name:fullName,p_phone_number:phone||null});
-      await refreshCloud();
-    }
-    if(role==='driver'&&!state.driver){
-      const bikeNumber=String(data.bike_number||'').trim();
-      if(!bikeNumber)throw new Error('Enter your bike registration number.');
-      await rpc('vuka_quick_register_driver',{
-        p_bike_number:bikeNumber,p_driver_id:driverId,
-        p_full_name:fullName,p_phone_number:phone||null,
-        p_stage_invite_code:String(data.stage_invite_code||'').trim().toUpperCase()||null
-      });
-      await refreshCloud();
-    }
-    if(role==='chairman'&&!state.stage){
-      const stageName=String(data.stage_name||`${fullName}'s Stage`).trim();
-      const inviteCode=newInviteCode();
-      await rpc('vuka_create_stage_quick',{p_stage_name:stageName,p_invite_code:inviteCode});
-      await refreshCloud();
-    }
-    // Preserve a language selected on a pre-registration screen after auth/profile creation.
-    if(state.profile && state.profile.language!==requestedLocale){
-      state.locale=requestedLocale;state.profile.language=requestedLocale;
-      try{await rpc('vuka_update_settings',{p_language:requestedLocale,p_eco_mode:state.eco});}
-      catch(languageSaveError){state.cloudError=languageSaveError.message||'Language preference could not be saved to VUKA Cloud.';}
-      render();
-    }
-    if(role!=='passenger')toast(`Welcome to VUKA, ${fullName}.`);
+  // Passenger guest rides do not create a Supabase Auth user. A random 256-bit
+  // capability token is held only for this browser tab; Supabase stores its SHA-256
+  // hash in a private table and accepts it only for the matching active ride.
+  const GUEST_RIDE_TOKEN_KEY='vuka-guest-ride-token-v1.0.27';
+  function randomHex(bytes=32){
+    const data=new Uint8Array(bytes);
+    if(!window.crypto?.getRandomValues)throw new Error('Secure browser randomness is unavailable.');
+    window.crypto.getRandomValues(data);
+    return Array.from(data,b=>b.toString(16).padStart(2,'0')).join('');
   }
-
+  async function sha256Hex(value){
+    if(!window.crypto?.subtle)throw new Error('Secure guest ride authorization requires HTTPS.');
+    const digest=await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
+    return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  async function getGuestRideAccess(){
+    if(!state.guestRideToken){
+      let token='';
+      try{token=sessionStorage.getItem(GUEST_RIDE_TOKEN_KEY)||'';}catch(_){/* private browsing may restrict session storage */}
+      if(!/^[a-f0-9]{64}$/.test(token)){
+        token=randomHex(32);
+        try{sessionStorage.setItem(GUEST_RIDE_TOKEN_KEY,token);}catch(_){/* keep token in memory for this ride */}
+      }
+      state.guestRideToken=token;
+    }
+    if(!state.guestRideTokenHash)state.guestRideTokenHash=await sha256Hex(state.guestRideToken);
+    return state.guestRideTokenHash;
+  }
+  function clearGuestRideAccess(){
+    state.guestRideToken=null;state.guestRideTokenHash=null;
+    try{sessionStorage.removeItem(GUEST_RIDE_TOKEN_KEY);}catch(_){/* optional session cleanup */}
+  }
   async function ensurePassengerSession(){
-    if(state.session?.user?.id && state.profile?.role==='passenger')return;
-    if(state.session?.user?.id)throw new Error('Please sign out before starting a passenger trip.');
-    await startAnonymousSession('passenger',{full_name:'Passenger'});
+    if(state.screen!=='passenger' && state.mode!=='passenger')throw new Error('Open the Passenger workspace to start a ride.');
+    if(state.profile && ['driver','chairman'].includes(state.profile.role))throw new Error('Switch to the Passenger workspace first.');
+    state.session=null;state.user=null;state.profile=null;state.guest=true;
+    if(!navigator.onLine)throw new Error(t('liveConnectionRequired'));
+    return true;
+  }
+  async function restoreGuestPassengerRide(){
+    const token=(()=>{try{return sessionStorage.getItem(GUEST_RIDE_TOKEN_KEY)||'';}catch(_){return '';}})();
+    if(!/^[a-f0-9]{64}$/.test(token))return false;
+    state.guestRideToken=token;state.guestRideTokenHash=await sha256Hex(token);
+    if(!navigator.onLine)return false;
+    const result=await apiFetch('/rest/v1/rpc/vuka_cloud_guest_get_active_ride',{method:'POST',body:JSON.stringify({p_guest_token_hash:state.guestRideTokenHash})});
+    if(!result?.ride||!result?.driver){clearGuestRideAccess();return false;}
+    const driver=result.driver;
+    state.passengerDriver={...driver,offline_demo:false};
+    const codeMap=new Map([[result.ride.driver_id,driver.driver_id]]);
+    state.passengerRide=mapCloudRide(result.ride,codeMap);
+    state.rides=[state.passengerRide];state.pairingStatus='riding';state.passengerTab='ride';
+    if(isSmartMeterRide(state.passengerRide)&&state.passengerRide.status==='in_progress')startPassengerMeterTracking(state.passengerRide);
+    render();return true;
   }
 
   async function signOut(){
@@ -1064,8 +1051,9 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
     state.entryRole=null;state.newRecoveryCode=null;state.loading=false;state.localFallback=false;state.localFallbackReason='';
     state.localData={};state.cachedWorkspacePreview=false;state.cloudError='';state.authError='';
     if(APP_ROUTE_ROLE==='passenger'){
-      try{await startAnonymousSession('passenger',{full_name:'Passenger'});}
-      catch(error){state.cloudError=error.message||'VUKA Cloud connection required.';render();}
+      state.session=null;state.user=null;state.profile=null;state.guest=true;state.cloudError='';
+      try{await restoreGuestPassengerRide();}catch(error){state.cloudError=error.message||'Guest ride could not be restored.';}
+      render();
     }else render();
   }
   async function resetCurrentWorkspaceProfile(){
@@ -1167,7 +1155,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
     const a=farePoint('from'),b=farePoint('to');if(!a||!b)return {km:null,fare:null,mins:null};
     const rad=x=>x*Math.PI/180;const dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);
     const h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;
-    const km=2*6371*Math.asin(Math.sqrt(h))*1.35;
+    const km=Number((2*6371*Math.asin(Math.sqrt(h))*1.35).toFixed(2));
     const mins=Math.max(4,Math.round((km/22)*60+4));
     const fare=smartMeterFare(km);
     return {km,fare,mins};
@@ -1855,7 +1843,7 @@ body:not(.passenger-wallet-app) #main.main{
 }
 
 
-/* VUKA v1.0.26 cloud-only ID/PIN authentication and narrow-screen table fit. */
+/* VUKA v1.0.27 public no-account Passenger guest rides + cloud-only Driver/Lead ID/PIN. */
 .empty,.notice,.page-desc,.helper,.card-subtitle{overflow-wrap:anywhere;word-break:normal;max-width:100%;}
 .table-wrap{max-width:100%;min-width:0;}
 .lead-roster-mobile{display:none;}
@@ -1921,7 +1909,7 @@ body:not(.passenger-wallet-app) #main.main{
     }
     try{
       await ensurePassengerSession();
-      if(!navigator.onLine||!state.session?.access_token)throw new Error(t('liveConnectionRequired'));
+      if(!navigator.onLine)throw new Error(t('liveConnectionRequired'));
       const d=await selectOne('vuka_cloud_public_driver_registry',{select:'driver_id,driver_uuid,full_name,bike_number,stage_name,incident_free_rides,verification_status',driver_id:`eq.${normalized}`,verification_status:'eq.active'});
       if(!navigator.onLine)throw new Error(t('liveConnectionRequired'));
       if(!d||d.offline_demo){
@@ -1954,11 +1942,11 @@ body:not(.passenger-wallet-app) #main.main{
     // immediately instead of rejecting the ride or asking for a destination first.
     if(!state.destination){await startSmartMeterRide();return;}
     await ensurePassengerSession();
-    if(!navigator.onLine||!state.session?.access_token)throw new Error(t('liveConnectionRequired'));
+    const guestTokenHash=await getGuestRideAccess();
     const fare=fareEstimate();if(!fare.fare||!fare.km)throw new Error('Select a valid destination.');
     const from=farePoint('from'),to=farePoint('to');
     const rideId=await apiFetch('/rest/v1/rpc/vuka_start_passenger_ride',{method:'POST',body:JSON.stringify({
-      p_driver_id:state.passengerDriver.driver_id,
+      p_guest_token_hash:guestTokenHash,p_driver_id:state.passengerDriver.driver_id,
       p_pickup_name:state.pickup,p_destination_name:state.destination,
       p_distance_km:Number(fare.km.toFixed(2)),p_fare_kes:fare.fare,
       p_pickup_lat:from.lat,p_pickup_lon:from.lon,p_destination_lat:to.lat,p_destination_lon:to.lon
@@ -2063,8 +2051,9 @@ body:not(.passenger-wallet-app) #main.main{
     if(!point)return;
     state.meterPersisting=true;
     try{
+      const guestTokenHash=await getGuestRideAccess();
       await apiFetch('/rest/v1/rpc/vuka_update_passenger_meter',{method:'POST',body:JSON.stringify({
-        p_ride_id:state.passengerRide.id,p_distance_km:Number(state.meterDistanceKm.toFixed(3)),
+        p_guest_token_hash:guestTokenHash,p_ride_id:state.passengerRide.id,p_distance_km:Number(state.meterDistanceKm.toFixed(3)),
         p_elapsed_seconds:state.meterElapsedSeconds,p_current_lat:point.lat,p_current_lon:point.lon
       })});
       state.meterLastPersistAt=Date.now();
@@ -2110,13 +2099,13 @@ body:not(.passenger-wallet-app) #main.main{
     if(!state.passengerDriver)throw new Error('Scan the bike QR first.');
     if(!navigator.geolocation)throw new Error(t('gpsUnavailable'));
     await ensurePassengerSession();
-    if(!navigator.onLine||!state.session?.access_token)throw new Error(t('liveConnectionRequired'));
+    const guestTokenHash=await getGuestRideAccess();
     const gps=await getFreshMeterGpsFix();
     if(!navigator.onLine)throw new Error(t('liveConnectionRequired'));
     const startPoint={lat:gps.lat,lon:gps.lon};
     const pickupName=`Current location · ${gps.lat.toFixed(5)}, ${gps.lon.toFixed(5)}`;
     const rideId=await apiFetch('/rest/v1/rpc/vuka_start_passenger_meter_ride',{method:'POST',body:JSON.stringify({
-      p_driver_id:state.passengerDriver.driver_id,p_pickup_name:pickupName,
+      p_guest_token_hash:guestTokenHash,p_driver_id:state.passengerDriver.driver_id,p_pickup_name:pickupName,
       p_pickup_lat:gps.lat,p_pickup_lon:gps.lon
     })});
     if(!rideId)throw new Error('The live ride could not be created. Please scan the driver QR again.');
@@ -2199,19 +2188,21 @@ body:not(.passenger-wallet-app) #main.main{
       const point=state.meterLastPoint;
       if(!point)throw new Error(t('gpsRequired'));
       if(!navigator.onLine)throw new Error(t('liveConnectionRequired'));
+      const guestTokenHash=await getGuestRideAccess();
       await apiFetch('/rest/v1/rpc/vuka_complete_passenger_meter_ride',{method:'POST',body:JSON.stringify({
-        p_ride_id:ride.id,p_distance_km:distance,p_elapsed_seconds:state.meterElapsedSeconds,
+        p_guest_token_hash:guestTokenHash,p_ride_id:ride.id,p_distance_km:distance,p_elapsed_seconds:state.meterElapsedSeconds,
         p_current_lat:point.lat,p_current_lon:point.lon,p_payment_method:data.payment_method,p_rating:data.rating
       })});
       ride.distance_km=distance;ride.fare_kes=fare;ride.destination_lat=point.lat;ride.destination_lon=point.lon;
       stopPassengerMeterTracking();
     }else{
       if(!navigator.onLine)throw new Error(t('liveConnectionRequired'));
-      await apiFetch('/rest/v1/rpc/vuka_complete_passenger_ride',{method:'POST',body:JSON.stringify({p_ride_id:ride.id,p_payment_method:data.payment_method,p_rating:data.rating})});
+      const guestTokenHash=await getGuestRideAccess();
+      await apiFetch('/rest/v1/rpc/vuka_complete_passenger_ride',{method:'POST',body:JSON.stringify({p_guest_token_hash:guestTokenHash,p_ride_id:ride.id,p_payment_method:data.payment_method,p_rating:data.rating})});
     }
     ride.status='completed';ride.payment_method=data.payment_method;ride.passenger_rating=data.rating;ride.payment_confirmed=true;ride.completed_at=new Date().toISOString();
     state.rides=[ride,...(state.rides||[]).filter(item=>item.id!==ride.id)];
-    closeModal();try{await refreshCloud();}catch(_){render();}toast(t('tripComplete'));
+    clearGuestRideAccess();closeModal();render();toast(t('tripComplete'));
   }
   async function shareTrip(){
     const ride=state.passengerRide;const d=state.passengerDriver;
@@ -2258,11 +2249,9 @@ body:not(.passenger-wallet-app) #main.main{
         const raw=String(data.emergency_whatsapp||'').trim();
         const digits=raw.replace(/[^0-9]/g,'');
         if(digits.length<8||digits.length>15)throw new Error('Enter a valid international WhatsApp number.');
-        await ensurePassengerSession();
-        await rpc('vuka_update_passenger_emergency_contact',{p_emergency_whatsapp:`+${digits}`});
-        state.emergencyContact=`+${digits}`;if(state.profile)state.profile.emergency_whatsapp=`+${digits}`;
-        await refreshCloud();
-        toast(t('contactSaved'));
+        state.emergencyContact=`+${digits}`;
+        toast('Emergency contact saved for this session.');
+        render();
       }else if(kind==='quick-driver'){
         await registerRoleWithPin('driver',data);return;
       }else if(kind==='quick-chairman'){
@@ -2347,6 +2336,21 @@ body:not(.passenger-wallet-app) #main.main{
     const routeUrl=role==='driver'?'/?mode=driver':role==='chairman'?'/?mode=chairman':'/';
     try{history.replaceState({vukaRouteRole:role},'',routeUrl);}catch(_){}
     applyModeManifest(role);
+    if(role==='passenger'){
+      stopPassengerMeterTracking();
+      const previousRole=state.profile?.role||state.session?.user?.user_metadata?.role||null;
+      if(state.session?.access_token){try{await apiFetch('/auth/v1/logout',{method:'POST'});}catch(_){/* local session removal still proceeds */}}
+      if(previousRole)await removeSessionForRole(previousRole);
+      await removeSessionForRole('passenger');
+      await writeSession(null);
+      state.user=null;state.profile=null;state.driver=null;state.stage=null;state.entryRole=null;
+      state.passengerRide=null;state.passengerDriver=null;state.pairingStatus='idle';
+      state.savings={goal_amount:150000,balance:0};state.ledger=[];state.rides=[];state.roster=[];
+      state.screen='passenger';state.mode='passenger';state.guest=true;state.loading=false;state.cloudError='';state.authError='';
+      state.passengerTab='ride';state.localFallback=false;state.localData={};
+      await restoreGuestPassengerRide().catch(error=>{state.cloudError=error.message||'Could not restore the active guest ride.';});
+      render();return;
+    }
     if(state.profile?.role===role){
       state.screen=role;state.mode=role;
       if(role==='passenger')state.passengerTab='ride';
@@ -2370,9 +2374,8 @@ body:not(.passenger-wallet-app) #main.main{
     state.localFallback=false;state.localFallbackReason='';state.localData={};
     state.profile=null;state.user=null;state.driver=null;state.stage=null;
     state.savings={goal_amount:150000,balance:0};state.ledger=[];state.rides=[];state.roster=[];
-    state.screen=role;state.mode=role;state.loading=false;state.entryRole=null;
-    if(role==='passenger')await startAnonymousSession('passenger',{full_name:'Passenger'});
-    else render(); // URL / selected role remains authoritative; no device profile is restored.
+    state.screen=role;state.mode=role;state.loading=false;state.entryRole=null;state.guest=false;
+    render(); // URL / selected role remains authoritative; no device profile is restored.
   }
   async function openRoleFromPassenger(role){return switchWorkspace(role);}
   async function returnToPassengerScreen(){return switchWorkspace('passenger');}
@@ -2415,13 +2418,13 @@ body:not(.passenger-wallet-app) #main.main{
       if(action==='enter-role'){
         const role=button.dataset.role;
         if(role==='passenger'){
-          state.screen='passenger';state.entryRole=null;state.guest=true;state.mode='passenger';state.passengerRide=null;state.passengerDriver=null;render();
+          await switchWorkspace('passenger');
         }else{state.screen='role-entry';state.entryRole=role;state.authError='';render();}
       }else if(action==='back-home'){if(state.returnToPassenger)await returnToPassengerScreen();else await signOut();}
       else if(action==='retry-cloud'){
         state.cloudError='';
-        if(state.session?.user?.id){await ensureFreshSession();await afterLogin();}
-        else if(state.screen==='passenger'){await startAnonymousSession('passenger',{full_name:'Passenger'});}
+        if(state.screen==='passenger'){await ensurePassengerSession();await restoreGuestPassengerRide();render();}
+        else if(state.session?.user?.id){await ensureFreshSession();await afterLogin();}
         else{state.entryRole=state.screen;state.screen='role-entry';render();}
       }
       else if(action==='logout')await signOut();
@@ -2553,40 +2556,49 @@ body:not(.passenger-wallet-app) #main.main{
     setConnection(navigator.onLine);
     const requiredRole=APP_ROUTE_ROLE;
     state.screen=requiredRole;state.mode=requiredRole;state.passengerTab='ride';
-    const activeSession=await readSession();
-    const roleSession=await readSessionForRole(requiredRole);
-    const sessionRole=session=>session?.user?.user_metadata?.role||session?.user?.app_metadata?.role||null;
-    const candidate=roleSession&&(!sessionRole(roleSession)||sessionRole(roleSession)===requiredRole)
-      ?roleSession:activeSession&&sessionRole(activeSession)===requiredRole?activeSession:null;
-    if(candidate){
-      await writeSession(candidate);state.cachedWorkspacePreview=false;state.localFallback=false;
-      try{
-        await ensureFreshSession();await afterLogin();
-        if(state.profile?.role!==requiredRole)throw new Error('This saved account belongs to a different VUKA workspace.');
-      }catch(error){
-        // Keep the Supabase auth token for retry. No business records are restored locally.
-        if(!state.session?.user?.id){await removeSessionForRole(requiredRole);}
-        state.user=state.session?.user||candidate.user||null;state.profile=null;state.driver=null;state.stage=null;
-        state.localFallback=false;state.localFallbackReason='';state.cachedWorkspacePreview=false;
-        state.screen=requiredRole;state.mode=requiredRole;state.loading=false;
-        state.cloudError=isNetworkFailure(error)?'VUKA Cloud is unavailable. Connect to the internet, then retry.':String(error.message||error);
+    if(requiredRole==='passenger'){
+      // Public Passenger experience: no Supabase Auth user, no sign-up, no Auth token.
+      await removeSessionForRole('passenger');
+      await writeSession(null);
+      state.session=null;state.user=null;state.profile=null;state.driver=null;state.stage=null;
+      state.savings={goal_amount:150000,balance:0};state.ledger=[];state.roster=[];state.rides=[];
+      state.localFallback=false;state.localFallbackReason='';state.localData={};state.cachedWorkspacePreview=false;
+      state.guest=true;state.loading=false;state.authError='';state.cloudError='';
+      try{await restoreGuestPassengerRide();}
+      catch(error){state.cloudError=isNetworkFailure(error)?'VUKA Cloud is unavailable. Connect to the internet, then retry.':String(error.message||error);}
+      render();
+    }else{
+      const activeSession=await readSession();
+      const roleSession=await readSessionForRole(requiredRole);
+      const sessionRole=session=>session?.user?.user_metadata?.role||session?.user?.app_metadata?.role||null;
+      const candidate=roleSession&&(!sessionRole(roleSession)||sessionRole(roleSession)===requiredRole)
+        ?roleSession:activeSession&&sessionRole(activeSession)===requiredRole?activeSession:null;
+      if(candidate){
+        await writeSession(candidate);state.cachedWorkspacePreview=false;state.localFallback=false;
+        try{
+          await ensureFreshSession();await afterLogin();
+          if(state.profile?.role!==requiredRole)throw new Error('This saved account belongs to a different VUKA workspace.');
+        }catch(error){
+          if(!state.session?.user?.id){await removeSessionForRole(requiredRole);}
+          state.user=state.session?.user||candidate.user||null;state.profile=null;state.driver=null;state.stage=null;
+          state.localFallback=false;state.localFallbackReason='';state.cachedWorkspacePreview=false;
+          state.screen=requiredRole;state.mode=requiredRole;state.loading=false;
+          state.cloudError=isNetworkFailure(error)?'VUKA Cloud is unavailable. Connect to the internet, then retry.':String(error.message||error);
+          render();
+        }
+      }else{
+        if(activeSession)await writeSession(null);
+        state.session=null;state.user=null;state.profile=null;state.driver=null;state.stage=null;
+        state.savings={goal_amount:150000,balance:0};state.ledger=[];state.rides=[];state.roster=[];
+        state.localFallback=false;state.localFallbackReason='';state.localData={};state.cachedWorkspacePreview=false;
+        state.screen=requiredRole;state.mode=requiredRole;state.loading=false;state.authError='';state.cloudError='';state.guest=false;
         render();
       }
-    }else{
-      if(activeSession)await writeSession(null);
-      state.session=null;state.user=null;state.profile=null;state.driver=null;state.stage=null;
-      state.savings={goal_amount:150000,balance:0};state.ledger=[];state.rides=[];state.roster=[];
-      state.localFallback=false;state.localFallbackReason='';state.localData={};state.cachedWorkspacePreview=false;
-      state.screen=requiredRole;state.mode=requiredRole;state.loading=false;state.authError='';state.cloudError='';
-      if(requiredRole==='passenger'){
-        try{await startAnonymousSession('passenger',{full_name:'Passenger'});}
-        catch(error){state.cloudError=error.message||'VUKA Cloud connection required.';render();}
-      }else render();
     }
     if('serviceWorker' in navigator&&window.isSecureContext){
       window.addEventListener('load',()=>{
         window.addEventListener('controllerchange',()=>{
-          const reloadKey='vuka-sw-reloaded-v1.0.26-id-pin';
+          const reloadKey='vuka-sw-reloaded-v1.0.27-guest-passenger';
           if(!sessionStorage.getItem(reloadKey)){sessionStorage.setItem(reloadKey,'1');window.location.reload();}
         });
         navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
@@ -2605,10 +2617,11 @@ body:not(.passenger-wallet-app) #main.main{
   }
 
 
-  // First paint: render the app shell synchronously. Supabase auth loads afterwards; the QR library is loaded only when scanning starts.
+
+  // First paint: render the public Passenger shell synchronously. Driver/Lead Auth restores only when their separate URL is opened; the QR library loads on demand.
   applyModeManifest();
-  state.screen=APP_ROUTE_ROLE;state.mode=APP_ROUTE_ROLE;
-  // No Driver or Lead business profile is loaded from this device. boot() restores auth only, then reads Supabase.
+  state.screen=APP_ROUTE_ROLE;state.mode=APP_ROUTE_ROLE;state.guest=APP_ROUTE_ROLE==='passenger';
+  // Passenger loads without any Auth account. Driver/Lead restore only their own Auth sessions.
   render();
   window.setTimeout(()=>boot().catch(error=>{console.error(error);if(state.screen!=='passenger')$('#main').innerHTML=`<div class="notice">${escapeHTML(error.message)}</div>`;}),0);
 })();

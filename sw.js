@@ -1,7 +1,7 @@
-/* VUKA Ver.1.0.26 — cloud-only business data + VUKA ID/PIN. */
-const CACHE_NAME = 'vuka-ver-1-0-26-cloud-only-id-pin';
+/* VUKA Ver.1.0.27 — public Passenger guest rides + cloud-only Driver/Lead ID/PIN. */
+const CACHE_NAME = 'vuka-ver-1-0-27-guest-passenger';
 const APP_SHELL = [
-  './', './index.html', './VUKA_V1_0_26_CLOUD_ONLY_ID_PIN.html', './manifest.webmanifest',
+  './', './index.html', './VUKA_V1_0_27_GUEST_PASSENGER.html', './manifest.webmanifest',
   './logo.png', './driver-logo.png', './lead-logo.png',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png'
 ];
@@ -31,7 +31,7 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
         }
         return response;
-      }).catch(() => caches.match('./index.html').then(cached => cached || caches.match('./VUKA_V1_0_26_CLOUD_ONLY_ID_PIN.html')))
+      }).catch(() => caches.match('./index.html').then(cached => cached || caches.match('./VUKA_V1_0_27_GUEST_PASSENGER.html')))
     );
     return;
   }

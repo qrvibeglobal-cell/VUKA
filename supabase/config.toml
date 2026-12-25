@@ -1,0 +1,5 @@
+[functions.vuka-auth]
+# Login is intentionally public because it is called before a Supabase session exists.
+# The function validates IDs/PINs, uses a server-only service role key, and enforces
+# cloud-side rate limits. Never expose SUPABASE_SERVICE_ROLE_KEY to the browser.
+verify_jwt = false

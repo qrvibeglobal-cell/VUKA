@@ -1,14 +1,9 @@
-/* VUKA Ver.1.0.24 — structural Driver ID and body-level fixed workspace navigation. */
-const CACHE_NAME = 'vuka-ver-1-0-24-driver-registration-stage-rls';
+/* VUKA Ver.1.0.26 — cloud-only business data + VUKA ID/PIN. */
+const CACHE_NAME = 'vuka-ver-1-0-26-cloud-only-id-pin';
 const APP_SHELL = [
-  './', './index.html', './VUKA_V1_FINAL.html', './manifest.webmanifest',
+  './', './index.html', './VUKA_V1_0_26_CLOUD_ONLY_ID_PIN.html', './manifest.webmanifest',
   './logo.png', './driver-logo.png', './lead-logo.png',
-  './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png',
-  './SUPABASE_SETUP.sql', './ENTRY_FLOW_MIGRATION.sql', './PASSENGER_EXPERIENCE_MIGRATION.sql',
-  './VUKA_V1_FINAL_MIGRATION.sql', './VUKA_SMART_METER_MIGRATION.sql',
-  './VUKA_SMART_METER_GPS_FARE_V1_18.sql', './VUKA_DRIVER_STAGE_INVITE_MIGRATION.sql',
-  './VUKA_STAGE_INVITE_AUTO_VERIFY_V1_19.sql', './VUKA_STAGE_INVITE_AUTO_VERIFY_V1_20.sql',
-  './VUKA_V1_0_24_DRIVER_REGISTRATION_STAGE_RLS.sql'
+  './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-512-maskable.png'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
@@ -26,6 +21,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
+  // Never cache Supabase Auth, RPC, REST, Functions, or any cross-origin response.
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (request.mode === 'navigate') {
     event.respondWith(
@@ -35,7 +31,7 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
         }
         return response;
-      }).catch(() => caches.match('./index.html').then(cached => cached || caches.match('./VUKA_V1_FINAL.html')))
+      }).catch(() => caches.match('./index.html').then(cached => cached || caches.match('./VUKA_V1_0_26_CLOUD_ONLY_ID_PIN.html')))
     );
     return;
   }

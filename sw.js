@@ -1,5 +1,5 @@
-/* VUKA Ver.1.0.23 — structural Driver ID and body-level fixed workspace navigation. */
-const CACHE_NAME = 'vuka-ver-1-0-23-driver-id-nav-structural';
+/* VUKA Ver.1.0.24 — structural Driver ID and body-level fixed workspace navigation. */
+const CACHE_NAME = 'vuka-ver-1-0-24-driver-registration-stage-rls';
 const APP_SHELL = [
   './', './index.html', './VUKA_V1_FINAL.html', './manifest.webmanifest',
   './logo.png', './driver-logo.png', './lead-logo.png',
@@ -7,7 +7,8 @@ const APP_SHELL = [
   './SUPABASE_SETUP.sql', './ENTRY_FLOW_MIGRATION.sql', './PASSENGER_EXPERIENCE_MIGRATION.sql',
   './VUKA_V1_FINAL_MIGRATION.sql', './VUKA_SMART_METER_MIGRATION.sql',
   './VUKA_SMART_METER_GPS_FARE_V1_18.sql', './VUKA_DRIVER_STAGE_INVITE_MIGRATION.sql',
-  './VUKA_STAGE_INVITE_AUTO_VERIFY_V1_19.sql', './VUKA_STAGE_INVITE_AUTO_VERIFY_V1_20.sql'
+  './VUKA_STAGE_INVITE_AUTO_VERIFY_V1_19.sql', './VUKA_STAGE_INVITE_AUTO_VERIFY_V1_20.sql',
+  './VUKA_V1_0_24_DRIVER_REGISTRATION_STAGE_RLS.sql'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));

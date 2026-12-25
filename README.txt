@@ -157,3 +157,12 @@ VUKA VER.1.0.23 — STRUCTURAL DRIVER ID / FIXED WORKSPACE NAV
 - Driver and Lead navigation is mounted into #workspace-tab-root directly under body, outside #main and page scrollers.
 - Service Worker cache is vuka-ver-1-0-23-driver-id-nav-structural and removes older vuka caches on activation.
 - index.html and VUKA_V1_FINAL.html are identical.
+
+
+VUKA VER.1.0.24 — DRIVER REGISTRATION / STAGE RLS FIX
+1. In Supabase SQL Editor, run VUKA_V1_0_24_DRIVER_REGISTRATION_STAGE_RLS.sql.
+2. The migration saves full name and phone in vuka_profiles and vuka_driver_profiles, and saves the bike number in vuka_driver_profiles.
+3. Driver registration is now one atomic RPC. A valid STAGE- invite code links stage_id and marks the driver ACTIVE (STAGE VERIFIED). An invalid code is rejected.
+4. Lead RLS reads are limited to the Lead's own Stage drivers and their rides.
+5. Deploy the contents of this folder to the Vercel project root. The new service-worker cache version is v1.0.24.
+6. The browser localStorage shared database is only a same-device fallback; Supabase remains authoritative for cross-device data.

@@ -508,6 +508,13 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
 @media(min-width:760px){#workspace-tab-root .workspace-tabbar:not(.passenger-only-tabs){width:min(100%,760px)!important;margin:0 auto!important;border-left:1px solid #E2E8F0!important;border-right:1px solid #E2E8F0!important;}}
 </style>
 <style id="vuka-v1-0-29-wallet-pdf-responsive">
+.field-hint{margin:5px 0 0;color:#64748B;font-size:11px;line-height:1.4;overflow-wrap:anywhere;}
+.driver-id-flat-details small{font-size:8px;line-height:1.25;color:#C8D4E2;overflow-wrap:anywhere;}
+.driver-rating-badge{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;width:max-content;max-width:100%;padding:4px 7px;border:1px solid #DCE8E1;border-radius:999px;background:#F3FAF5;color:#12613D;font-size:10px;font-weight:800;line-height:1.25;}
+.driver-rating-badge small{font-size:9px;font-weight:700;color:#32634A;}
+.driver-rating-badge em{font-style:normal;color:#8B4650;font-size:9px;font-weight:700;}
+.driver-rating-badge.is-new{border-color:#E2E8F0;background:#F8FAFC;color:#64748B;}
+.passenger-driver-rating{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:3px;}
 /* ID & Proof — quiet fintech wallet hierarchy */
 .driver-id-proof-screen{width:100%;max-width:760px;margin:0 auto;padding:0 0 28px;min-width:0;}
 .driver-id-proof-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:0 1px;}
@@ -642,7 +649,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
   <div id="modal-root" class="modal-root"></div>
   <div id="toast-root"></div>
   <footer class="footer">
-    <span class="footer-brand">VUKA · Nairobi Mobility &amp; Credit Infrastructure · Ver.1.0.29</span>
+    <span class="footer-brand">VUKA · Nairobi Mobility &amp; Credit Infrastructure · Ver.1.0.30</span>
     <div class="footer-actions">
       <label class="eco-footer-link" for="eco-toggle"><input id="eco-toggle" type="checkbox"><span id="eco-label">Eco Mode</span></label>
       <button id="logout-button" class="footer-link" type="button" data-action="logout" hidden>Sign out</button>
@@ -710,7 +717,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
       homeTitle:'Mobility for every journey.',homeDescription:'Fair fares for passengers. Better business tools for drivers. Stronger stages for local leaders.',choosePassenger:'I am a Passenger',chooseDriver:'I am a Driver',chooseChairman:'Chairman',passengerDesc:'Check a fair fare, verify a driver QR and share your trip for safety.',driverDesc:'Create your Driver ID and 8-digit PIN to access your workspace from any device.',chairmanDesc:'Manage your stage roster, approvals and daily performance.',continueNoAccount:'Continue without an account',quickAccess:'Quick access',backToRoles:'Back to role selection',phoneOrDriverId:'Driver ID',bikeNumberLabel:'Bike registration number',stageNameLabel:'Stage name',openWorkspace:'Open workspace',noPasswordNeeded:'Use your private 8-digit PIN to sign in from any device. No SMS or email is required.',pendingAccessNote:'Your profile opens immediately. QR verification is available for active drivers.',installVuka:'Install VUKA',passengerGuest:'Passenger access does not require an account.',mapRide:'Ride',mapScan:'Scan QR',mapSafety:'Safety & Trips',mapDriverLead:'Driver / Lead',stageTab:'Stage',passengerNavigation:'Passenger navigation',driverNavigation:'Driver navigation',stageNavigation:'Stage navigation',separateWorkspaceNote:'Open a separate VUKA workspace.',fromLabel:'From',toLabel:'To',searchPlace:'Search a place, road or landmark',searchingPlaces:'Searching nearby places…',popularPlaces:'Popular places',tapMapToSet:'Tap anywhere on the map to set a destination',useMyLocation:'Use my location',officialFairFare:'Official Fair Fare',safeRides:'Safe rides',estimatedSaved:'Estimated saved',savingsEstimateNote:'Model estimate based on 20% of recorded fares, not a guaranteed saving.',emergencyContact:'Emergency contact',familyWhatsApp:'Family WhatsApp number',saveContact:'Save',contactSaved:'Emergency contact saved.',recentTripsCount:'trips total',noTripsYet:'No completed rides yet. Your VUKA trips will appear here.',selectDestination:'Select destination',quickDestinations:'Quick destinations',chooseDestination:'Choose a destination',scanQr:'Scan Bike QR',shareViaWhatsApp:'Share via WhatsApp',recentTrips:'Recent trips',plannedRoute:'Planned route',mapUnavailable:'Map preview unavailable',mapFallbackHelp:'The ride tools still work without the map. Check your connection or switch on Eco Mode.',selectDestinationFirst:'Choose a destination first.',localDemoWarning:'Connect to the internet to verify this driver.',chooseWorkspace:'Choose a workspace',driverWorkspace:'Driver workspace',leadWorkspace:'Stage lead',
       passenger:'Passenger',driver:'Driver',chairman:'Chairman',ecoMode:'Eco Mode',signIn:'Sign in',register:'Create account',email:'Email address',password:'Password',fullName:'Full name',phone:'Phone (optional)',accountType:'Account type',passengerAccount:'Passenger',driverAccount:'Driver',welcome:'Welcome to VUKA',authDesc:'Sign in to access your secure VUKA cloud account.',noAccount:'New to VUKA?',haveAccount:'Already have an account?',signOut:'Sign out',
       fairFare:'Fair Fare Calculator',fareDesc:'Transparent Nairobi fare estimate using road-adjusted distance.',pickup:'Pickup',destination:'Destination',swap:'Swap',fairFareLabel:'Estimated fair fare',estimatedDistance:'Estimated road distance',estimatedTime:'Estimated ride time',scanDriver:'Scan Driver QR',enterDriverId:'Or enter a VUKA driver ID',verifyPair:'Verify & pair',safetyShare:'Share trip safety',riding:'Riding',completeRide:'Complete ride',tripComplete:'Trip completed',paymentNotice:'Pay the driver directly. VUKA does not process or verify payments.',paymentMethod:'Payment method',cash:'Cash',mpesa:'M-Pesa (direct to driver)',rating:'Driver rating',good:'Good',bad:'Bad',confirmComplete:'Confirm payment & complete ride',verified:'VUKA verified',incidentFree:'Incident-free rides',
-      operations:'Operations',ledger:'Ledger',idProof:'ID & Proof',printStickers:'Print A4 QR stickers',todayRevenue:'Today revenue',vukaFee:'VUKA fee',savedFromFees:'Saved vs 25% commission',totalExpenses:'Total expenses',netProfit:'Net profit',profitMargin:'Profit margin',startRide:'Start new ride',fareAmount:'Ride fare (KES)',completeRecord:'Complete & record ride',showId:'Show official ID',incomeProof:'Digital income certificate',generateProof:'Generate income proof',qrId:'Your VUKA QR ID',copyId:'Copy driver ID',
+      operations:'Operations',ledger:'Ledger',idProof:'ID & Proof',printStickers:'Print A4 QR stickers',todayRevenue:'Today revenue',vukaFee:'VUKA fee',savedFromFees:'Saved vs 25% commission',totalExpenses:'Total expenses',netProfit:'Net profit',profitMargin:'Profit margin',startRide:'Start new ride',fareAmount:'Amount actually received (KES)',completeRecord:'Complete & record ride',showId:'Show official ID',incomeProof:'Digital income certificate',generateProof:'Generate income proof',qrId:'Your VUKA QR ID',copyId:'Copy driver ID',
       fuel:'Fuel',bikeRent:'Bike rent / loan',maintenance:'Maintenance',foodAirtime:'Food / airtime',otherExpense:'Other expense',otherIncome:'Other income',category:'Category',amount:'Amount (KES)',note:'Note (optional)',recordEntry:'Record entry',quickAmounts:'Quick amounts',transactionHistory:'Transaction history',date:'Date',type:'Type',details:'Details',delete:'Delete',income:'Income',expense:'Expense',saving:'Savings transfer',
       savingsGoal:'My Bike Savings Goal',goalAmount:'Goal amount (KES)',updateGoal:'Update goal',savedBalance:'Saved balance',remaining:'Remaining',progress:'Progress',save200:'Save +200 KES',save500:'Save +500 KES',customSave:'Custom amount',saveNow:'Save now',chartTitle:'Last 7 days · Revenue vs expenses',
       stageRoster:'Stage roster',stageSummary:'Stage summary',totalRides:'Total rides today',members:'Members',activeMembers:'Verified members',addMember:'Add member',memberName:'Member name',bikeNumber:'Bike number',registerMember:'Register member',status:'Status',active:'Active',pending:'Pending',suspended:'Suspended',setActive:'Set active',setPending:'Set pending',inviteCode:'Stage invite code',copyCode:'Copy code',stageName:'Stage name',createStage:'Create stage',
@@ -724,7 +731,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
       homeTitle:'Usafiri kwa kila safari.',homeDescription:'Nauli wazi kwa abiria. Zana bora za biashara kwa madereva. Vituo imara kwa viongozi wa jamii.',choosePassenger:'Mimi ni Abiria',chooseDriver:'Mimi ni Dereva',chooseChairman:'Mwenyekiti',passengerDesc:'Angalia nauli sahihi, thibitisha QR ya dereva na ushiriki safari yako kwa usalama.',driverDesc:'Tengeneza Kitambulisho cha Dereva na PIN ya tarakimu 8 ili kuingia kutoka kifaa chochote.',chairmanDesc:'Simamia orodha ya kituo, uthibitishaji na matokeo ya kila siku.',continueNoAccount:'Endelea bila akaunti',quickAccess:'Ufikiaji wa haraka',backToRoles:'Rudi kwenye chaguo',phoneOrDriverId:'Kitambulisho cha Dereva',bikeNumberLabel:'Nambari ya usajili wa pikipiki',stageNameLabel:'Jina la kituo',openWorkspace:'Fungua eneo la kazi',noPasswordNeeded:'Tumia PIN yako binafsi ya tarakimu 8 kuingia kutoka kifaa chochote. Hakuna SMS au barua pepe inayohitajika.',pendingAccessNote:'Wasifu wako utafunguka mara moja. QR ya abiria itapatikana baada ya idhini ya kituo.',installVuka:'Sakinisha VUKA',passengerGuest:'Abiria anaweza kutumia huduma bila akaunti.',mapRide:'Safari',mapScan:'Changanua QR',mapSafety:'Usalama na Safari',mapDriverLead:'Dereva / Kiongozi',stageTab:'Kituo',passengerNavigation:'Urambazaji wa abiria',driverNavigation:'Urambazaji wa dereva',stageNavigation:'Urambazaji wa kituo',separateWorkspaceNote:'Fungua eneo tofauti la kazi la VUKA.',fromLabel:'Kutoka',toLabel:'Kwenda',searchPlace:'Tafuta eneo, barabara au alama',searchingPlaces:'Inatafuta maeneo ya karibu…',popularPlaces:'Maeneo maarufu',tapMapToSet:'Gusa ramani kuweka unakoenda',useMyLocation:'Tumia eneo langu',officialFairFare:'Nauli Rasmi ya Haki',safeRides:'Safari salama',estimatedSaved:'Akiba inayokadiriwa',savingsEstimateNote:'Makadirio kwa kutumia 20% ya nauli zilizorekodiwa; si akiba iliyohakikishwa.',emergencyContact:'Mtu wa dharura',familyWhatsApp:'Nambari ya WhatsApp ya familia',saveContact:'Hifadhi',contactSaved:'Mawasiliano ya dharura yamehifadhiwa.',recentTripsCount:'safari jumla',noTripsYet:'Bado hakuna safari zilizokamilika. Safari zako za VUKA zitaonekana hapa.',selectDestination:'Chagua unakoenda',quickDestinations:'Maeneo ya haraka',chooseDestination:'Chagua unakoenda',scanQr:'Changanua QR ya Pikipiki',shareViaWhatsApp:'Shiriki kupitia WhatsApp',recentTrips:'Safari za karibuni',plannedRoute:'Safari iliyopangwa',offlineSession:'Hali ya nje ya mtandao · haisawazishwi',mapUnavailable:'Ramani haipatikani',mapFallbackHelp:'Huduma za safari bado zinafanya kazi bila ramani. Angalia muunganisho au washa Eco Mode.',selectDestinationFirst:'Chagua unakoenda kwanza.',localDemoWarning:'Unganisha intaneti ili kuthibitisha dereva huyu.',chooseWorkspace:'Chagua sehemu ya kazi',driverWorkspace:'Sehemu ya dereva',leadWorkspace:'Kiongozi wa kituo',
       passenger:'Abiria',driver:'Dereva',chairman:'Mwenyekiti',ecoMode:'Eco Mode',signIn:'Ingia',register:'Fungua akaunti',email:'Barua pepe',password:'Nenosiri',fullName:'Jina kamili',phone:'Simu (si lazima)',accountType:'Aina ya akaunti',passengerAccount:'Abiria',driverAccount:'Dereva',welcome:'Karibu VUKA',authDesc:'Ingia ili kutumia akaunti yako salama ya VUKA.',noAccount:'Huna akaunti ya VUKA?',haveAccount:'Tayari una akaunti?',signOut:'Toka',
       fairFare:'Kikokotoo cha Nauli Haki',fareDesc:'Makadirio ya nauli ya Nairobi kwa kutumia umbali wa barabara.',pickup:'Mahali pa kupanda',destination:'Unakoenda',swap:'Badilisha',fairFareLabel:'Nauli inayokadiriwa',estimatedDistance:'Umbali wa barabara',estimatedTime:'Muda wa safari',scanDriver:'Changanua QR ya Dereva',enterDriverId:'Au weka Kitambulisho cha VUKA',verifyPair:'Thibitisha na unganisha',safetyShare:'Shiriki usalama wa safari',riding:'Safarini',completeRide:'Maliza safari',tripComplete:'Safari imekamilika',paymentNotice:'Mlipe dereva moja kwa moja. VUKA haichakati wala kuthibitisha malipo.',paymentMethod:'Njia ya malipo',cash:'Pesa taslimu',mpesa:'M-Pesa (moja kwa moja kwa dereva)',rating:'Tathmini dereva',good:'Nzuri',bad:'Mbaya',confirmComplete:'Thibitisha malipo na umalize safari',verified:'Imethibitishwa na VUKA',incidentFree:'Safari bila ajali',
-      operations:'Uendeshaji',ledger:'Daftari',idProof:'Kitambulisho na Uthibitisho',printStickers:'Chapisha vibandiko vya QR',todayRevenue:'Mapato ya leo',vukaFee:'Ada ya VUKA',savedFromFees:'Umeokoa dhidi ya 25%',totalExpenses:'Gharama zote',netProfit:'Faida halisi',profitMargin:'Asilimia ya faida',startRide:'Anza safari mpya',fareAmount:'Nauli (KES)',completeRecord:'Maliza na rekodi safari',showId:'Onyesha kitambulisho',incomeProof:'Cheti cha mapato ya kidijitali',generateProof:'Tengeneza uthibitisho wa mapato',qrId:'QR yako ya VUKA',copyId:'Nakili kitambulisho',
+      operations:'Uendeshaji',ledger:'Daftari',idProof:'Kitambulisho na Uthibitisho',printStickers:'Chapisha vibandiko vya QR',todayRevenue:'Mapato ya leo',vukaFee:'Ada ya VUKA',savedFromFees:'Umeokoa dhidi ya 25%',totalExpenses:'Gharama zote',netProfit:'Faida halisi',profitMargin:'Asilimia ya faida',startRide:'Anza safari mpya',fareAmount:'Kiasi kilichopokelewa (KES)',completeRecord:'Maliza na rekodi safari',showId:'Onyesha kitambulisho',incomeProof:'Cheti cha mapato ya kidijitali',generateProof:'Tengeneza uthibitisho wa mapato',qrId:'QR yako ya VUKA',copyId:'Nakili kitambulisho',
       fuel:'Mafuta',bikeRent:'Kodi / mkopo wa pikipiki',maintenance:'Matengenezo',foodAirtime:'Chakula / mawasiliano',otherExpense:'Gharama nyingine',otherIncome:'Mapato mengine',category:'Aina',amount:'Kiasi (KES)',note:'Maelezo (si lazima)',recordEntry:'Hifadhi rekodi',quickAmounts:'Kiasi cha haraka',transactionHistory:'Historia ya miamala',date:'Tarehe',type:'Aina',details:'Maelezo',delete:'Futa',income:'Mapato',expense:'Gharama',saving:'Uhamisho wa akiba',
       savingsGoal:'Lengo la Akiba ya Pikipiki',goalAmount:'Lengo (KES)',updateGoal:'Sasisha lengo',savedBalance:'Akiba iliyokusanywa',remaining:'Kilichobaki',progress:'Maendeleo',save200:'Hifadhi +200 KES',save500:'Hifadhi +500 KES',customSave:'Kiasi maalum',saveNow:'Hifadhi sasa',chartTitle:'Siku 7 zilizopita · Mapato dhidi ya gharama',
       stageRoster:'Orodha ya kituo',stageSummary:'Muhtasari wa kituo',totalRides:'Safari zote leo',members:'Wanachama',activeMembers:'Wanachama waliothibitishwa',addMember:'Ongeza mwanachama',memberName:'Jina la mwanachama',bikeNumber:'Nambari ya pikipiki',registerMember:'Sajili mwanachama',status:'Hali',active:'Hai',pending:'Inasubiri',suspended:'Imesimamishwa',setActive:'Weka hai',setPending:'Weka inasubiri',inviteCode:'Msimbo wa mwaliko',copyCode:'Nakili msimbo',stageName:'Jina la kituo',createStage:'Unda kituo',
@@ -1203,7 +1210,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
       state.driver=null;state.stage=null;state.savings={goal_amount:150000,balance:0};
       state.ledger=[];state.rides=[];state.roster=[];
       if(state.profile.role==='driver'){
-        const driverRow=await selectOne('drivers',{select:'id,driver_code,full_name,bike_number,phone,stage_id,stage_name,status,incident_free_rides,created_at',user_id:`eq.${state.user.id}`});
+        const driverRow=await selectOne('drivers',{select:'id,driver_code,full_name,bike_number,phone,stage_id,stage_name,status,incident_free_rides,good_ratings,bad_ratings,created_at',user_id:`eq.${state.user.id}`});
         state.driver=mapCloudDriver(driverRow);
         if(state.driver){
           const savings=await selectOne('vuka_savings',{select:'user_id,goal_amount,balance,updated_at',user_id:`eq.${state.user.id}`});
@@ -1219,7 +1226,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
         const stageRow=await selectOne('stages',{select:'id,stage_name,invite_code,lead_code,chairman_user_id,chairman_name,phone,created_at',chairman_user_id:`eq.${state.user.id}`});
         state.stage=stageRow?{...stageRow,chairman_id:stageRow.chairman_user_id}:null;
         if(state.stage){
-          const driverRows=await selectAll('drivers',{select:'id,driver_code,full_name,bike_number,stage_id,stage_name,status,incident_free_rides,created_at',stage_id:`eq.${state.stage.id}`,order:'created_at.asc'});
+          const driverRows=await selectAll('drivers',{select:'id,driver_code,full_name,bike_number,stage_id,stage_name,status,incident_free_rides,good_ratings,bad_ratings,created_at',stage_id:`eq.${state.stage.id}`,order:'created_at.asc'});
           state.roster=driverRows.map(mapCloudDriver);
           const rideRows=await selectAll('rides',{select:'id,driver_id,stage_id,fare,payment_method,status,pickup_name,destination_name,distance_km,passenger_rating,payment_confirmed,smart_meter,created_at,completed_at',stage_id:`eq.${state.stage.id}`,order:'created_at.desc'});
           const codeMap=new Map(state.roster.map(row=>[row.id,row.driver_id]));
@@ -1232,7 +1239,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
         state.rides=rideRows.map(row=>mapCloudRide(row));
         state.passengerRide=state.rides[0]||null;state.passengerDriver=null;
         if(state.passengerRide){
-          const driver=await selectOne('vuka_cloud_public_driver_registry',{select:'driver_id,driver_uuid,full_name,bike_number,stage_name,incident_free_rides,verification_status',driver_uuid:`eq.${state.passengerRide.driver_uuid}`});
+          const driver=await selectOne('vuka_cloud_public_driver_registry',{select:'driver_id,driver_uuid,full_name,bike_number,stage_name,stage_id,incident_free_rides,good_ratings,bad_ratings,verification_status',driver_uuid:`eq.${state.passengerRide.driver_uuid}`});
           state.passengerDriver=driver?{...driver,offline_demo:false}:null;
           if(state.passengerDriver)state.passengerRide.driver_id=state.passengerDriver.driver_id;
         }
@@ -1631,7 +1638,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
           : `<section class="wallet-ready-card">${watermark}<div class="wallet-ready-kicker">${t('readyToRide')}</div><h1 class="wallet-ready-title">${t('instantRide')}</h1><p class="wallet-ready-subtitle">${t('scanBikeSubtitle')}</p><button class="wallet-scan-button" type="button" data-action="scan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 8h3v3H8zM14 8h2M14 12h2M8 14h3v3H8zM14 16h2"/></svg><span>${t('scanBikeQR')}</span></button></section>`;
     const fareAmount=fare.fare==null?'—':money(fare.fare);
     const fareMeta=fare.fare==null?'':`${fare.km.toFixed(1)} km · ${fare.mins} min`;
-    const pairedDriver=state.passengerDriver?`<section class="passenger-paired-driver"><div class="passenger-paired-avatar">${escapeHTML(initials(state.passengerDriver.full_name))}</div><div class="passenger-paired-copy"><strong>${escapeHTML(state.passengerDriver.full_name||'VUKA Driver')}</strong><span>${escapeHTML(state.passengerDriver.bike_number||'')} · ${escapeHTML(state.passengerDriver.driver_id||'')}</span><small>${escapeHTML(state.passengerDriver.stage_name||'Independent Driver')}</small></div><span class="pill ${state.passengerDriver.verification_status==='active'?'green':'amber'}">${state.passengerDriver.verification_status==='active'?(state.passengerDriver.stage_id?'STAGE VERIFIED':'ACTIVE'):'PENDING'}</span></section>`:'';
+    const pairedDriver=state.passengerDriver?`<section class="passenger-paired-driver"><div class="passenger-paired-avatar">${escapeHTML(initials(state.passengerDriver.full_name))}</div><div class="passenger-paired-copy"><strong>${escapeHTML(state.passengerDriver.full_name||'VUKA Driver')}</strong><span>${escapeHTML(state.passengerDriver.bike_number||'')} · ${escapeHTML(state.passengerDriver.driver_id||'')}</span><small>${escapeHTML(state.passengerDriver.stage_name||'Independent Driver')}</small><div class="passenger-driver-rating">${driverRatingMarkup(state.passengerDriver)}</div></div><span class="pill ${state.passengerDriver.verification_status==='active'?'green':'amber'}">${state.passengerDriver.verification_status==='active'?(state.passengerDriver.stage_id?'STAGE VERIFIED':'ACTIVE'):'PENDING'}</span></section>`:'';
     const gpsModeNote=activeMeter&&state.meterOutsideNairobi?`<p class="wallet-demo-note">${t('gpsDemoMode')}</p>`:'';
     return `${card}${pairedDriver}${gpsModeNote}
       <button class="wallet-share-link" type="button" data-action="share-trip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m0 0L7 8m5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>${t('shareTripWhatsApp')}</button>
@@ -1729,12 +1736,26 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
           <button class="btn secondary full" style="margin-top:14px" data-action="open-sticker-modal" data-mode="driver">Print A4 QR stickers · 6-up</button>
         </section>
         <section class="card"><div class="card-head"><div><h2 class="card-title">${t('startRide')}</h2><p class="card-subtitle">Record a completed ride.</p></div><span class="pill navy">100% DRIVER</span></div>
-          <form data-form="driver-ride"><div class="field-group"><label class="label">${t('fareAmount')}</label><input class="field" name="fare" id="driver-fare" type="number" min="1" step="1" inputmode="numeric" placeholder="200" required></div>
+          <form data-form="driver-ride"><div class="field-group"><label class="label">${t('fareAmount')}</label><input class="field" name="fare" id="driver-fare" type="number" min="1" step="1" inputmode="numeric" placeholder="200" required><p class="field-hint">${state.locale==='sw'?'Ingiza kiasi halisi ulichopokea. Makadirio ya abiria si mapato.':'Only enter the amount you actually received. Passenger estimates are not revenue.'}</p></div>
           <div class="quick-amounts">${[100,150,200,300,500].map(v=>`<button type="button" class="btn secondary small" data-action="quick-fill" data-target="driver-fare" data-value="${v}">${v}</button>`).join('')}</div>
           <div class="field-group"><label class="label">${t('paymentMethod')}</label><select class="field" name="payment_method"><option>Cash</option><option>M-Pesa</option></select></div>
           <button class="btn green full" type="submit">${t('completeRecord')}</button></form>
         </section>
       </div>`;
+  }
+
+  function driverRatingStats(driver){
+    const good=Math.max(0,Number(driver?.good_ratings)||0);
+    const bad=Math.max(0,Number(driver?.bad_ratings)||0);
+    const total=good+bad;
+    return {good,bad,total,percent:total?Math.round(good/total*100):null};
+  }
+  function driverRatingMarkup(driver){
+    const r=driverRatingStats(driver);
+    const sw=state.locale==='sw';
+    if(!r.total)return `<span class="driver-rating-badge is-new">${sw?'Dereva mpya':'New Driver'}</span>`;
+    const countLabel=sw?'tathmini':(r.total===1?'rating':'ratings');
+    return `<span class="driver-rating-badge" aria-label="${r.good} positive and ${r.bad} negative ratings">👍 ${r.percent}% <small>(${r.total} ${countLabel})</small><em>· 👎 ${r.bad}</em></span>`;
   }
 
   function renderOfficialIdCard(driver){
@@ -1759,6 +1780,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
           <div><span>PHONE</span><strong>${escapeHTML(d.phone_number||state.profile?.phone||'—')}</strong></div>
           <div><span>STAGE</span><strong>${escapeHTML(stageName)}</strong></div>
           <div><span>SAFE RIDES</span><strong>${number(d.incident_free_rides||0)}</strong></div>
+          <div><span>${state.locale==='sw'?'UKADIRIAJI':'RATING'}</span><strong>${driverRatingStats(d).total?`👍 ${driverRatingStats(d).percent}%`:(state.locale==='sw'?'Dereva mpya':'New Driver')}</strong><small>👍 ${driverRatingStats(d).good} · 👎 ${driverRatingStats(d).bad}</small></div>
         </div>
       </div>
       <div class="driver-id-flat-qr-column">
@@ -2104,7 +2126,7 @@ body:not(.passenger-wallet-app) #main.main{
     try{
       await ensurePassengerSession();
       if(!navigator.onLine)throw new Error(t('liveConnectionRequired'));
-      const d=await selectOne('vuka_cloud_public_driver_registry',{select:'driver_id,driver_uuid,full_name,bike_number,stage_name,incident_free_rides,verification_status',driver_id:`eq.${normalized}`,verification_status:'eq.active'});
+      const d=await selectOne('vuka_cloud_public_driver_registry',{select:'driver_id,driver_uuid,full_name,bike_number,stage_name,stage_id,incident_free_rides,good_ratings,bad_ratings,verification_status',driver_id:`eq.${normalized}`,verification_status:'eq.active'});
       if(!navigator.onLine)throw new Error(t('liveConnectionRequired'));
       if(!d||d.offline_demo){
         const message=$('#scanner-message');
@@ -2795,7 +2817,7 @@ body:not(.passenger-wallet-app) #main.main{
     if('serviceWorker' in navigator&&window.isSecureContext){
       window.addEventListener('load',()=>{
         window.addEventListener('controllerchange',()=>{
-          const reloadKey='vuka-sw-reloaded-v1.0.29-global-gps-wallet-pdf';
+          const reloadKey='vuka-sw-reloaded-v1.0.30-revenue-ratings';
           if(!sessionStorage.getItem(reloadKey)){sessionStorage.setItem(reloadKey,'1');window.location.reload();}
         });
         navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})

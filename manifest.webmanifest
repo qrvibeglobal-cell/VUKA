@@ -2,7 +2,7 @@
   "id": "/",
   "name": "VUKA",
   "short_name": "VUKA",
-  "description": "VUKA — no-account Passenger QR rides, global GPS demo mode, trip safety and Driver/Lead wallet tools.",
+  "description": "VUKA — no-account Passenger QR rides, global GPS demo mode, driver ratings and Driver/Lead wallet tools.",
   "lang": "en-KE",
   "start_url": "/",
   "scope": "/",

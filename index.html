@@ -507,6 +507,115 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
 @media(max-width:380px){.driver-id-flat-panel{grid-template-columns:minmax(0,1fr) 88px!important;column-gap:8px;row-gap:11px;padding:14px 12px 12px!important;}.driver-id-flat-qr-column{width:88px;}.driver-id-flat-qr{width:82px;height:82px;padding:4px;}.driver-id-flat-qr .qr-grid{width:74px!important;height:74px!important;}.driver-id-flat-details{gap:8px 7px;}.driver-id-flat-details strong{font-size:9px;}.driver-id-flat-brand strong{font-size:11px;}.driver-id-flat-status{font-size:7px;padding:4px 5px;}}
 @media(min-width:760px){#workspace-tab-root .workspace-tabbar:not(.passenger-only-tabs){width:min(100%,760px)!important;margin:0 auto!important;border-left:1px solid #E2E8F0!important;border-right:1px solid #E2E8F0!important;}}
 </style>
+<style id="vuka-v1-0-29-wallet-pdf-responsive">
+/* ID & Proof — quiet fintech wallet hierarchy */
+.driver-id-proof-screen{width:100%;max-width:760px;margin:0 auto;padding:0 0 28px;min-width:0;}
+.driver-id-proof-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:0 1px;}
+.driver-id-proof-heading .page-title{font-size:23px;line-height:1.15;margin:0;letter-spacing:-.035em;}
+.driver-id-flat-panel{display:grid!important;grid-template-columns:minmax(0,1fr) 132px!important;grid-template-areas:"head head" "info qr";align-items:center;column-gap:18px;row-gap:16px;width:100%;max-width:100%;min-width:0;min-height:230px;margin:0!important;padding:22px 22px 20px!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:18px!important;outline:0!important;box-shadow:none!important;background:radial-gradient(ellipse at 88% 8%,rgba(88,127,171,.24),transparent 42%),linear-gradient(135deg,#0A192F 0%,#102642 100%)!important;color:#fff!important;overflow:hidden;}
+.driver-id-flat-panel *{box-sizing:border-box;}
+.driver-id-flat-header{grid-area:head;display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;min-height:38px;}
+.driver-id-flat-brand{display:flex;align-items:center;gap:10px;min-width:0;color:#fff;}
+.driver-id-flat-brand img{display:block!important;width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;min-height:38px!important;max-height:38px!important;object-fit:contain!important;flex:0 0 38px!important;background:#fff!important;border-radius:10px!important;padding:3px!important;}
+.driver-id-flat-brand span{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.driver-id-flat-brand strong{font-size:14px;font-weight:900;letter-spacing:.14em;color:#fff;}
+.driver-id-flat-brand small{font-size:7px;font-weight:800;letter-spacing:.17em;color:#AFC1D5;}
+.driver-id-flat-status{flex:0 0 auto;padding:6px 9px;border-radius:99px;font-size:8px;font-weight:900;letter-spacing:.09em;white-space:nowrap;}
+.driver-id-flat-status.is-verified{color:#89E3BA;background:rgba(16,185,129,.15);border:1px solid rgba(137,227,186,.22);}
+.driver-id-flat-status.is-pending{color:#F6D28B;background:rgba(245,158,11,.14);border:1px solid rgba(246,210,139,.2);}
+.driver-id-flat-info{grid-area:info;min-width:0;color:#fff;}
+.driver-id-flat-kicker{font-size:8px;line-height:1.3;font-weight:850;letter-spacing:.18em;color:#A9BBD0;margin-bottom:7px;}
+.driver-id-flat-name{font-size:clamp(19px,4.2vw,25px);line-height:1.12;letter-spacing:-.025em;font-weight:850;color:#fff;margin:0 0 6px;overflow-wrap:anywhere;}
+.driver-id-flat-number{font-size:11px;line-height:1.35;letter-spacing:.1em;font-weight:800;color:#D8E2EE;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.driver-id-flat-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin-top:15px;padding-top:13px;border-top:1px solid rgba(255,255,255,.17);}
+.driver-id-flat-details>div{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.driver-id-flat-details span{font-size:7px;line-height:1.25;letter-spacing:.12em;font-weight:800;color:#9FB2C8;}
+.driver-id-flat-details strong{font-size:10px;line-height:1.35;font-weight:750;color:#fff;overflow-wrap:anywhere;}
+.driver-id-flat-qr-column{grid-area:qr;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;align-self:center;min-width:0;width:132px;}
+.driver-id-flat-qr{width:124px;height:124px;padding:9px;background:#fff;border:1px solid rgba(255,255,255,.42);border-radius:17px;display:grid;place-items:center;overflow:hidden;}
+.driver-id-flat-qr .qr-grid{display:grid!important;width:106px!important;height:106px!important;grid-template-columns:repeat(29,1fr)!important;grid-template-rows:repeat(29,1fr)!important;}
+.driver-id-flat-qr .qr-cell{background:#fff;}.driver-id-flat-qr .qr-cell.on{background:#0A192F;}
+.driver-id-flat-qr-column>span{font-size:7px;font-weight:850;letter-spacing:.13em;color:#C8D4E2;white-space:nowrap;}
+.driver-id-flat-footer{display:none!important;}
+.driver-id-proof-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;padding-bottom:calc(90px + env(safe-area-inset-bottom));}
+.driver-id-proof-actions .btn{min-width:0;width:100%;min-height:48px;padding:11px 12px;border-radius:12px;white-space:normal;line-height:1.25;text-align:center;font-size:11px;}
+.driver-id-proof-actions .driver-id-primary{grid-column:1/-1;background:#0A192F;border-color:#0A192F;}
+.modal-body .driver-id-flat-panel{width:100%;margin:0!important;}
+.modal-body .driver-id-flat-qr{width:112px;height:112px;}
+.modal-body .driver-id-flat-qr .qr-grid{width:94px!important;height:94px!important;}
+/* QR sticker sheet preview and fixed modal footer controls */
+.modal-backdrop{z-index:2200!important;padding:12px!important;}
+.modal{width:min(720px,100%)!important;max-height:calc(100dvh - 24px - env(safe-area-inset-bottom))!important;border-radius:16px!important;}
+.modal-body{padding:16px 16px calc(28px + env(safe-area-inset-bottom))!important;}
+.sticker-modal-intro{margin:0 0 12px;}
+.sticker-modal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:48dvh;overflow:auto;padding:1px 2px 8px;}
+.sticker-preview{border:1px dashed #CBD5E1;border-radius:10px;background:#fff;min-width:0;padding:9px;display:flex;flex-direction:column;gap:7px;overflow:hidden;}
+.sticker-preview-head{display:flex;align-items:center;justify-content:space-between;gap:5px;border-bottom:1px solid #E2E8F0;padding-bottom:6px;}
+.sticker-preview-head>strong{font-size:12px;letter-spacing:.1em;color:#0A192F;}
+.sticker-preview-body{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px;align-items:center;min-width:0;}
+.sticker-preview-qr{width:70px;height:70px;padding:4px;border:1px solid #E2E8F0;border-radius:8px;display:grid;place-items:center;}
+.sticker-preview-qr .qr-grid{width:60px;height:60px;}
+.sticker-preview-info{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.sticker-preview-info strong{font-size:10px;line-height:1.15;overflow-wrap:anywhere;color:#0A192F;}
+.sticker-preview-info span,.sticker-preview-info small{font-size:8px;line-height:1.2;overflow-wrap:anywhere;color:#64748B;}
+.sticker-preview-foot{border-top:1px solid #E2E8F0;padding-top:5px;font-size:7px;letter-spacing:.08em;font-weight:800;text-align:center;color:#64748B;}
+.sticker-preview.is-empty{align-items:center;justify-content:center;min-height:110px;color:#94A3B8;text-align:center;}
+.sticker-preview.is-empty strong{font-size:16px;color:#0A192F;}
+.sticker-modal-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px;position:sticky;bottom:0;background:#fff;padding:8px 0 2px;}
+.sticker-modal-actions .btn{min-width:0;width:100%;min-height:46px;border-radius:11px;white-space:normal;}
+/* Passenger paired-driver card and transparent overseas/no-GPS demo note */
+.passenger-paired-driver{display:flex;align-items:center;gap:10px;min-width:0;margin:12px 0;padding:11px 12px;background:#fff;border:1px solid #E2E8F0;border-radius:13px;}
+.passenger-paired-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#EEF3F8;color:#0A192F;display:grid;place-items:center;font-weight:900;font-size:12px;}
+.passenger-paired-copy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1;}
+.passenger-paired-copy strong{font-size:12px;color:#0A192F;overflow-wrap:anywhere;}
+.passenger-paired-copy span,.passenger-paired-copy small{font-size:9px;color:#64748B;overflow-wrap:anywhere;}
+.wallet-demo-note{margin:0;padding:7px 10px;border:1px solid #F2D79C;border-radius:8px;background:#FFFBEB;color:#8A5A10;font-size:9px;line-height:1.4;}
+/* Lead Stage roster: vertical cards under 768px; desktop table only at md and up. */
+.lead-roster-mobile{display:none!important;}
+.lead-roster-desktop{display:block!important;}
+.lead-roster-mobile-stats{display:block;min-width:0;grid-column:1/-1;font-size:10px;line-height:1.4;color:#64748B;}
+.lead-roster-mobile-stats span{display:block;min-width:0;overflow-wrap:anywhere;}
+@media(max-width:767px){
+  .main{padding-left:12px;padding-right:12px;overflow-x:hidden;}
+  .grid.two,.grid.three,.grid.four{grid-template-columns:minmax(0,1fr)!important;}
+  .card{padding:14px;min-width:0;}
+  .lead-roster-desktop{display:none!important;}
+  .lead-roster-mobile{display:grid!important;gap:8px;min-width:0;}
+  .lead-roster-mobile-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;border:1px solid #E2E8F0;border-radius:10px;padding:11px;min-width:0;background:#fff;}
+  .lead-roster-mobile-name{font-size:12px;font-weight:850;color:#0A192F;overflow-wrap:anywhere;}
+  .lead-roster-mobile-meta{font-size:10px;color:#64748B;overflow-wrap:anywhere;margin-top:3px;}
+  .lead-roster-mobile-row .btn{grid-column:1/-1;width:100%;min-height:40px;}
+  .driver-id-flat-panel{grid-template-columns:minmax(0,1fr) 112px!important;column-gap:10px;row-gap:13px;padding:17px 15px 16px!important;min-height:0;}
+  .driver-id-flat-qr-column{width:112px;}
+  .driver-id-flat-qr{width:106px;height:106px;padding:7px;border-radius:14px;}
+  .driver-id-flat-qr .qr-grid{width:90px!important;height:90px!important;}
+  .driver-id-flat-details{gap:9px 8px;}
+  .driver-id-flat-details strong{font-size:9px;}
+  .driver-id-proof-actions .btn{font-size:10px;}
+  .sticker-modal-grid{max-height:42dvh;}
+  .sticker-modal-actions{padding-bottom:calc(12px + env(safe-area-inset-bottom));}
+  html[lang="sw"] .page-title{font-size:21px;line-height:1.2;overflow-wrap:anywhere;}
+  html[lang="sw"] .card-title{font-size:12px;overflow-wrap:anywhere;}
+  html[lang="sw"] .pill{white-space:normal;max-width:100%;line-height:1.2;}
+  html[lang="sw"] .lead-roster-mobile-row{grid-template-columns:minmax(0,1fr) auto;gap:7px 8px;padding:9px;}
+  html[lang="sw"] .lead-roster-mobile-stats{font-size:9px;line-height:1.45;}
+  html[lang="sw"] .lead-roster-mobile-row .btn{font-size:10px;white-space:normal;}
+}
+@media(max-width:390px){
+  .driver-id-flat-panel{grid-template-columns:minmax(0,1fr) 92px!important;padding:14px 11px 13px!important;column-gap:8px;}
+  .driver-id-flat-qr-column{width:92px;}
+  .driver-id-flat-qr{width:88px;height:88px;padding:6px;border-radius:12px;}
+  .driver-id-flat-qr .qr-grid{width:74px!important;height:74px!important;}
+  .driver-id-flat-brand strong{font-size:12px;}
+  .driver-id-flat-details strong{font-size:8px;}
+  .sticker-modal-grid{grid-template-columns:1fr 1fr;gap:6px;}
+  .sticker-preview{padding:6px;}
+  .sticker-preview-body{grid-template-columns:58px minmax(0,1fr);gap:6px;}
+  .sticker-preview-qr{width:58px;height:58px;padding:3px;}
+  .sticker-preview-qr .qr-grid{width:50px;height:50px;}
+}
+</style>
+
 </head>
 <body>
   <header class="topbar">
@@ -533,7 +642,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
   <div id="modal-root" class="modal-root"></div>
   <div id="toast-root"></div>
   <footer class="footer">
-    <span class="footer-brand">VUKA · Nairobi Mobility &amp; Credit Infrastructure · Ver.1.0.27</span>
+    <span class="footer-brand">VUKA · Nairobi Mobility &amp; Credit Infrastructure · Ver.1.0.29</span>
     <div class="footer-actions">
       <label class="eco-footer-link" for="eco-toggle"><input id="eco-toggle" type="checkbox"><span id="eco-label">Eco Mode</span></label>
       <button id="logout-button" class="footer-link" type="button" data-action="logout" hidden>Sign out</button>
@@ -609,7 +718,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
       incomeCertificate:'Digital income certificate',estimatedMonthly:'30-day revenue',monthlyNet:'30-day net profit',stability:'Active-day stability',basedOn:'Generated from your actual VUKA cloud records for the last 30 days. This is a business summary, not a government-issued document.',generated:'Generated',
       cameraUnavailable:'Camera QR scanning is unavailable in this browser. Enter the VUKA Driver ID below.',registryError:'Could not reach the VUKA driver register. Check your connection.',notVerified:'This driver is not registered as Active.',offline:'Offline · Cloud records need an internet connection.',loading:'Loading your VUKA cloud records…',noRecords:'No records yet.',resetDemo:'Reset is not available in cloud mode.',close:'Close',cancel:'Cancel',
       ledgerSaved:'Entry saved to VUKA Cloud.',rideSaved:'Ride completed and revenue recorded in VUKA Cloud.',deleted:'Transaction deleted and totals recalculated.',settingsSaved:'Settings saved to your VUKA profile.',goalSaved:'Savings goal updated.',saved:'Savings transfer completed.',memberSaved:'Stage member added.',statusSaved:'Member status updated.',stageCreated:'Stage created.',driverRegistered:'Driver registration complete. Your QR is active.',
-      stageRequired:'Register with a valid stage invite code before using Driver tools.',activeRequired:'Your driver account must be Active to record rides.',noChairman:'Chairman access is assigned by VUKA administration, not through public sign-up.',confirmDelete:'Delete this transaction? This cannot be undone.',install:'Install app',iosInstall:'To install VUKA on iPhone: open this page in Safari, tap Share, then Add to Home Screen.',cloudConnection:'Cloud connection needed',retry:'Try again',instantRide:'Instant Ride.',scanBikeSubtitle:'Scan bike QR to start metered trip',scanBikeQR:'Scan Bike QR',shareTripWhatsApp:'Share Trip via WhatsApp',quickFareCheck:'Quick fare check',optionalBeforeRiding:'Optional · before riding',fromShort:'FROM',toShort:'TO',referenceFareNotFixed:'Reference fare · not fixed',currentFareEstimate:'Current fare estimate',distanceTravelled:'Distance travelled',elapsedTime:'Elapsed time',waitingForGps:'Waiting for GPS signal',gpsLiveWaiting:'GPS LIVE · WAITING FOR FIX',gpsActive:'GPS LIVE',gpsImproving:'Improving GPS accuracy',gpsPermissionDenied:'GPS permission denied',gpsUnavailable:'GPS unavailable. Enable location services and try again.',gpsOutsideServiceArea:'GPS location is outside the Nairobi service area.',gpsRequired:'A live GPS fix is required to start a metered ride.',liveConnectionRequired:'An internet connection is required to verify the driver and start a live ride.',directPaymentZeroCommission:'Direct payment to driver · 0% commission',vukaSmartMeter:'VUKA SMART METER · GPS LIVE',tripCompletedKicker:'TRIP COMPLETED · NAIROBI',rideCompleteTitle:'Ride complete',finalRecordedFare:'Final recorded fare:',routeFareConfirmed:'CONFIRMED ROUTE FARE',rideInProgress:'Ride in progress',fixedRouteFareNote:'Your selected route fare is confirmed.',startAnotherRide:'Start another ride',passengerApp:'VUKA passenger app',shareTripLink:'Share Trip via WhatsApp',yourRideRecord:'Your ride record and trusted contact.',backToRide:'Back to ride',verifiedVukaRider:'Verified VUKA Rider · Westlands Sarit Stage',tripShareMessage:'Your trip-share message will open directly to this contact.',driverRegistrationTitle:'Driver Registration',driverRegistrationHeading:'Register as a VUKA driver',chairmanRegistrationTitle:'Chairman Registration',chairmanRegistrationHeading:'Register your stage',fullNameLabel:'Full Name',bikeNumberLabel:'Bike Number',phoneNumberLabel:'Phone Number',stageInviteCodeLabel:'Stage Invite Code',optionalLabel:'Optional',registerDriverButton:'Register & create my Driver ID',chairmanNameLabel:'Chairman Name',stageNameLabel:'Stage Name',registerChairmanButton:'Create stage & open ledger',registrationSecureNote:'Your Driver ID and QR are issued immediately. A valid Stage invite links your account and marks it STAGE VERIFIED.',inviteCodeHelp:'Enter your stage invite code to join an existing stage. Leave blank to register independently.',stageCodeIssuedNote:'Your Stage invite code is shared with drivers. A separate private Lead ID is issued for your own sign-in.',resetProfile:'Reset Profile',confirmResetProfile:'Reset this profile on this device? Cloud records are not deleted. You can register again with a new profile.',profileReset:'Profile reset. Complete registration to continue.',inviteJoinOffline:'A Cloud connection is required to verify a Stage invite.',alreadyRegistered:'Already registered?',phoneSignIn:'Sign in with ID + PIN',newDriver:'New Driver? Complete registration below.',newLead:'New Lead? Create your Stage below.',pinCreate:'Create an 8-digit PIN',pinConfirm:'Confirm 8-digit PIN',pinLogin:'8-digit PIN',pinNote:'Use this PIN to sign in from any device. No SMS or email is sent.',driverIdLabel:'Driver ID',leadIdLabel:'Lead ID',contactNumberOptional:'Phone number (optional contact)',existingDriverId:'Existing Driver ID (optional)',pinMismatch:'The two PINs do not match.',pinLength:'PIN must be exactly 8 digits.',setPinAccess:'Set up ID + PIN access',pinSetupDesc:'Secure this existing account with a private PIN so you can sign in on another device.',leadIdNote:'Keep this Lead ID private. Share only the Stage invite code with drivers.',copyLeadId:'Copy Lead ID',loginWithPin:'Sign in with ID + PIN',pinLostNote:'Keep your recovery code safe. It can reset your PIN without SMS or email.',forgotPin:'Forgot PIN?',recoveryCodeLabel:'One-time recovery code',newPinLabel:'New 8-digit PIN',recoveryCodeHint:'Enter the recovery code you saved after registration. It is replaced after a successful reset.',recoveryCodeTitle:'Save your VUKA recovery code',recoveryCodeText:'This code is shown only once. Save it somewhere safe. It can reset your PIN from another device.',copyRecoveryCode:'Copy recovery code',dismissRecoveryCode:'I have saved it',pinResetDone:'PIN reset. Your old recovery code has been replaced.'
+      stageRequired:'Register with a valid stage invite code before using Driver tools.',activeRequired:'Your driver account must be Active to record rides.',noChairman:'Chairman access is assigned by VUKA administration, not through public sign-up.',confirmDelete:'Delete this transaction? This cannot be undone.',install:'Install app',iosInstall:'To install VUKA on iPhone: open this page in Safari, tap Share, then Add to Home Screen.',cloudConnection:'Cloud connection needed',retry:'Try again',instantRide:'Instant Ride.',scanBikeSubtitle:'Scan bike QR to start metered trip',scanBikeQR:'Scan Bike QR',shareTripWhatsApp:'Share Trip via WhatsApp',quickFareCheck:'Quick fare check',optionalBeforeRiding:'Optional · before riding',fromShort:'FROM',toShort:'TO',referenceFareNotFixed:'Reference fare · not fixed',currentFareEstimate:'Current fare estimate',distanceTravelled:'Distance travelled',elapsedTime:'Elapsed time',waitingForGps:'Waiting for GPS signal',gpsLiveWaiting:'GPS LIVE · WAITING FOR FIX',gpsActive:'GPS LIVE',gpsDemoMode:'Demo / Outside Nairobi mode',gpsImproving:'Improving GPS accuracy',gpsPermissionDenied:'GPS permission denied',gpsUnavailable:'GPS unavailable. Enable location services and try again.',gpsOutsideServiceArea:'GPS location is outside the Nairobi service area.',gpsRequired:'A live GPS fix is required to start a metered ride.',liveConnectionRequired:'An internet connection is required to verify the driver and start a live ride.',directPaymentZeroCommission:'Direct payment to driver · 0% commission',vukaSmartMeter:'VUKA SMART METER · GPS LIVE',tripCompletedKicker:'TRIP COMPLETED · NAIROBI',rideCompleteTitle:'Ride complete',finalRecordedFare:'Final recorded fare:',routeFareConfirmed:'CONFIRMED ROUTE FARE',rideInProgress:'Ride in progress',fixedRouteFareNote:'Your selected route fare is confirmed.',startAnotherRide:'Start another ride',passengerApp:'VUKA passenger app',shareTripLink:'Share Trip via WhatsApp',yourRideRecord:'Your ride record and trusted contact.',backToRide:'Back to ride',verifiedVukaRider:'Verified VUKA Rider · Westlands Sarit Stage',tripShareMessage:'Your trip-share message will open directly to this contact.',driverRegistrationTitle:'Driver Registration',driverRegistrationHeading:'Register as a VUKA driver',chairmanRegistrationTitle:'Chairman Registration',chairmanRegistrationHeading:'Register your stage',fullNameLabel:'Full Name',bikeNumberLabel:'Bike Number',phoneNumberLabel:'Phone Number',stageInviteCodeLabel:'Stage Invite Code',optionalLabel:'Optional',registerDriverButton:'Register & create my Driver ID',chairmanNameLabel:'Chairman Name',stageNameLabel:'Stage Name',registerChairmanButton:'Create stage & open ledger',registrationSecureNote:'Your Driver ID and QR are issued immediately. A valid Stage invite links your account and marks it STAGE VERIFIED.',inviteCodeHelp:'Enter your stage invite code to join an existing stage. Leave blank to register independently.',stageCodeIssuedNote:'Your Stage invite code is shared with drivers. A separate private Lead ID is issued for your own sign-in.',resetProfile:'Reset Profile',confirmResetProfile:'Reset this profile on this device? Cloud records are not deleted. You can register again with a new profile.',profileReset:'Profile reset. Complete registration to continue.',inviteJoinOffline:'A Cloud connection is required to verify a Stage invite.',alreadyRegistered:'Already registered?',phoneSignIn:'Sign in with ID + PIN',newDriver:'New Driver? Complete registration below.',newLead:'New Lead? Create your Stage below.',pinCreate:'Create an 8-digit PIN',pinConfirm:'Confirm 8-digit PIN',pinLogin:'8-digit PIN',pinNote:'Use this PIN to sign in from any device. No SMS or email is sent.',driverIdLabel:'Driver ID',leadIdLabel:'Lead ID',contactNumberOptional:'Phone number (optional contact)',existingDriverId:'Existing Driver ID (optional)',pinMismatch:'The two PINs do not match.',pinLength:'PIN must be exactly 8 digits.',setPinAccess:'Set up ID + PIN access',pinSetupDesc:'Secure this existing account with a private PIN so you can sign in on another device.',leadIdNote:'Keep this Lead ID private. Share only the Stage invite code with drivers.',copyLeadId:'Copy Lead ID',loginWithPin:'Sign in with ID + PIN',pinLostNote:'Keep your recovery code safe. It can reset your PIN without SMS or email.',forgotPin:'Forgot PIN?',recoveryCodeLabel:'One-time recovery code',newPinLabel:'New 8-digit PIN',recoveryCodeHint:'Enter the recovery code you saved after registration. It is replaced after a successful reset.',recoveryCodeTitle:'Save your VUKA recovery code',recoveryCodeText:'This code is shown only once. Save it somewhere safe. It can reset your PIN from another device.',copyRecoveryCode:'Copy recovery code',dismissRecoveryCode:'I have saved it',pinResetDone:'PIN reset. Your old recovery code has been replaced.'
     },
     sw: {
       homeTitle:'Usafiri kwa kila safari.',homeDescription:'Nauli wazi kwa abiria. Zana bora za biashara kwa madereva. Vituo imara kwa viongozi wa jamii.',choosePassenger:'Mimi ni Abiria',chooseDriver:'Mimi ni Dereva',chooseChairman:'Mwenyekiti',passengerDesc:'Angalia nauli sahihi, thibitisha QR ya dereva na ushiriki safari yako kwa usalama.',driverDesc:'Tengeneza Kitambulisho cha Dereva na PIN ya tarakimu 8 ili kuingia kutoka kifaa chochote.',chairmanDesc:'Simamia orodha ya kituo, uthibitishaji na matokeo ya kila siku.',continueNoAccount:'Endelea bila akaunti',quickAccess:'Ufikiaji wa haraka',backToRoles:'Rudi kwenye chaguo',phoneOrDriverId:'Kitambulisho cha Dereva',bikeNumberLabel:'Nambari ya usajili wa pikipiki',stageNameLabel:'Jina la kituo',openWorkspace:'Fungua eneo la kazi',noPasswordNeeded:'Tumia PIN yako binafsi ya tarakimu 8 kuingia kutoka kifaa chochote. Hakuna SMS au barua pepe inayohitajika.',pendingAccessNote:'Wasifu wako utafunguka mara moja. QR ya abiria itapatikana baada ya idhini ya kituo.',installVuka:'Sakinisha VUKA',passengerGuest:'Abiria anaweza kutumia huduma bila akaunti.',mapRide:'Safari',mapScan:'Changanua QR',mapSafety:'Usalama na Safari',mapDriverLead:'Dereva / Kiongozi',stageTab:'Kituo',passengerNavigation:'Urambazaji wa abiria',driverNavigation:'Urambazaji wa dereva',stageNavigation:'Urambazaji wa kituo',separateWorkspaceNote:'Fungua eneo tofauti la kazi la VUKA.',fromLabel:'Kutoka',toLabel:'Kwenda',searchPlace:'Tafuta eneo, barabara au alama',searchingPlaces:'Inatafuta maeneo ya karibu…',popularPlaces:'Maeneo maarufu',tapMapToSet:'Gusa ramani kuweka unakoenda',useMyLocation:'Tumia eneo langu',officialFairFare:'Nauli Rasmi ya Haki',safeRides:'Safari salama',estimatedSaved:'Akiba inayokadiriwa',savingsEstimateNote:'Makadirio kwa kutumia 20% ya nauli zilizorekodiwa; si akiba iliyohakikishwa.',emergencyContact:'Mtu wa dharura',familyWhatsApp:'Nambari ya WhatsApp ya familia',saveContact:'Hifadhi',contactSaved:'Mawasiliano ya dharura yamehifadhiwa.',recentTripsCount:'safari jumla',noTripsYet:'Bado hakuna safari zilizokamilika. Safari zako za VUKA zitaonekana hapa.',selectDestination:'Chagua unakoenda',quickDestinations:'Maeneo ya haraka',chooseDestination:'Chagua unakoenda',scanQr:'Changanua QR ya Pikipiki',shareViaWhatsApp:'Shiriki kupitia WhatsApp',recentTrips:'Safari za karibuni',plannedRoute:'Safari iliyopangwa',offlineSession:'Hali ya nje ya mtandao · haisawazishwi',mapUnavailable:'Ramani haipatikani',mapFallbackHelp:'Huduma za safari bado zinafanya kazi bila ramani. Angalia muunganisho au washa Eco Mode.',selectDestinationFirst:'Chagua unakoenda kwanza.',localDemoWarning:'Unganisha intaneti ili kuthibitisha dereva huyu.',chooseWorkspace:'Chagua sehemu ya kazi',driverWorkspace:'Sehemu ya dereva',leadWorkspace:'Kiongozi wa kituo',
@@ -623,7 +732,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
       incomeCertificate:'Cheti cha mapato ya kidijitali',estimatedMonthly:'Mapato ya siku 30',monthlyNet:'Faida halisi ya siku 30',stability:'Uthabiti wa siku za kazi',basedOn:'Imetengenezwa kutokana na rekodi zako halisi za VUKA Cloud katika siku 30 zilizopita. Huu ni muhtasari wa biashara, si hati ya serikali.',generated:'Imetengenezwa',
       cameraUnavailable:'Kamera ya QR haipatikani kwenye kivinjari hiki. Weka Kitambulisho cha VUKA hapa chini.',registryError:'Imeshindwa kufikia sajili ya madereva ya VUKA. Angalia mtandao.',notVerified:'Dereva huyu hajasajiliwa kama Hai.',offline:'Hakuna mtandao · Rekodi za Cloud zinahitaji intaneti.',loading:'Inapakia rekodi zako za VUKA Cloud…',noRecords:'Bado hakuna rekodi.',resetDemo:'Kuweka upya demo hakupatikani kwenye cloud.',close:'Funga',cancel:'Ghairi',
       ledgerSaved:'Rekodi imehifadhiwa kwenye VUKA Cloud.',rideSaved:'Safari imekamilika na mapato yamehifadhiwa kwenye VUKA Cloud.',deleted:'Muamala umefutwa na hesabu zimesasishwa.',settingsSaved:'Mipangilio imehifadhiwa kwenye wasifu wako.',goalSaved:'Lengo la akiba limesasishwa.',saved:'Uhamisho wa akiba umekamilika.',memberSaved:'Mwanachama ameongezwa.',statusSaved:'Hali ya mwanachama imesasishwa.',stageCreated:'Kituo kimeundwa.',driverRegistered:'Eneo la dereva limefunguliwa. QR itathibitishwa baada ya idhini ya kituo.',
-      stageRequired:'Jisajili kwa kutumia msimbo halali wa mwaliko wa kituo kabla ya kutumia zana za dereva.',activeRequired:'Akaunti yako ya dereva lazima iwe Hai ili kurekodi safari.',noChairman:'Ufikiaji wa Mwenyekiti unatolewa na usimamizi wa VUKA, si kupitia usajili wa umma.',confirmDelete:'Futa muamala huu? Kitendo hiki hakiwezi kutenduliwa.',install:'Sakinisha programu',iosInstall:'Kusakinisha VUKA kwenye iPhone: fungua ukurasa huu katika Safari, gusa Share, kisha Add to Home Screen.',cloudConnection:'Muunganisho wa wingu unahitajika',retry:'Jaribu tena',instantRide:'Safari ya Papo Hapo.',scanBikeSubtitle:'Changanua QR ya pikipiki kuanza safari ya mita',scanBikeQR:'Changanua QR ya Pikipiki',shareTripWhatsApp:'Shiriki Safari kupitia WhatsApp',quickFareCheck:'Angalia nauli haraka',optionalBeforeRiding:'Hiari · kabla ya safari',fromShort:'KUTOKA',toShort:'KWENDA',referenceFareNotFixed:'Nauli ya rejea · si ya lazima',currentFareEstimate:'Makadirio ya nauli ya sasa',distanceTravelled:'Umbali uliosafiri',elapsedTime:'Muda uliopita',waitingForGps:'Inasubiri mawimbi ya GPS',gpsLiveWaiting:'GPS LIVE · INASUBIRI ENEO',gpsActive:'GPS LIVE',gpsImproving:'Inaboresha usahihi wa GPS',gpsPermissionDenied:'Ruhusa ya GPS imekataliwa',gpsUnavailable:'GPS haipatikani. Washa huduma za eneo kisha ujaribu tena.',gpsOutsideServiceArea:'Eneo la GPS liko nje ya huduma ya Nairobi.',gpsRequired:'GPS halisi inahitajika kuanza safari ya mita.',liveConnectionRequired:'Intaneti inahitajika kuthibitisha dereva na kuanza safari halisi.',directPaymentZeroCommission:'Malipo ya moja kwa moja kwa dereva · kamisheni 0%',vukaSmartMeter:'VUKA SMART METER · GPS LIVE',tripCompletedKicker:'SAFARI IMEKAMILIKA · NAIROBI',rideCompleteTitle:'Safari imekamilika',finalRecordedFare:'Nauli ya mwisho iliyorekodiwa:',routeFareConfirmed:'NAULI YA NJIA IMETHIBITISHWA',rideInProgress:'Safari inaendelea',fixedRouteFareNote:'Nauli ya njia uliyochagua imethibitishwa.',startAnotherRide:'Anza safari nyingine',passengerApp:'Programu ya abiria ya VUKA',shareTripLink:'Shiriki Safari kupitia WhatsApp',yourRideRecord:'Rekodi ya safari yako na mtu unayemwamini.',backToRide:'Rudi kwenye safari',verifiedVukaRider:'Dereva aliyethibitishwa na VUKA · Westlands Sarit Stage',tripShareMessage:'Ujumbe wa kushiriki safari utafunguliwa moja kwa moja kwa mawasiliano haya.',driverRegistrationTitle:'Usajili wa Dereva',driverRegistrationHeading:'Jisajili kama dereva wa VUKA',chairmanRegistrationTitle:'Usajili wa Mwenyekiti',chairmanRegistrationHeading:'Sajili kituo chako',fullNameLabel:'Jina kamili',bikeNumberLabel:'Nambari ya pikipiki',phoneNumberLabel:'Nambari ya simu',stageInviteCodeLabel:'Msimbo wa mwaliko wa kituo',optionalLabel:'Hiari',registerDriverButton:'Jisajili na upate Kitambulisho cha Dereva',chairmanNameLabel:'Jina la Mwenyekiti',stageNameLabel:'Jina la kituo',registerChairmanButton:'Unda kituo na fungua daftari',registrationSecureNote:'Kitambulisho na QR ya dereva hutolewa baada ya usajili. Madereva wapya husubiri idhini ya kituo.',inviteCodeHelp:'Weka msimbo wa mwaliko ili kujiunga na kituo kilichopo. Acha wazi ili kujisajili bila kituo.',stageCodeIssuedNote:'Msimbo wa mwaliko wa kituo utashirikiwa na madereva. Utapewa Kitambulisho tofauti cha Kiongozi kwa ajili ya kuingia kwako.',resetProfile:'Weka upya Wasifu',confirmResetProfile:'Ungependa kuweka upya wasifu kwenye kifaa hiki? Rekodi za wingu hazitafutwa. Unaweza kujisajili tena.',profileReset:'Wasifu umewekwa upya. Kamilisha usajili ili kuendelea.',alreadyRegistered:'Tayari umesajiliwa?',phoneSignIn:'Ingia kwa Kitambulisho + PIN',newDriver:'Dereva mpya? Kamilisha usajili hapa chini.',newLead:'Kiongozi mpya? Unda kituo chako hapa chini.',pinCreate:'Unda PIN ya tarakimu 8',pinConfirm:'Thibitisha PIN ya tarakimu 8',pinLogin:'PIN ya tarakimu 8',pinNote:'Tumia PIN hii kuingia kutoka kifaa chochote. Hakuna SMS au barua pepe itakayotumwa.',driverIdLabel:'Kitambulisho cha Dereva',leadIdLabel:'Kitambulisho cha Kiongozi',contactNumberOptional:'Nambari ya simu (mawasiliano tu, hiari)',existingDriverId:'Kitambulisho cha zamani cha Dereva (hiari)',pinMismatch:'PIN hazilingani.',pinLength:'PIN lazima iwe na tarakimu 8 kamili.',setPinAccess:'Weka ufikiaji wa Kitambulisho + PIN',pinSetupDesc:'Linda akaunti hii kwa PIN binafsi ili uweze kuingia kwenye kifaa kingine.',leadIdNote:'Weka Kitambulisho cha Kiongozi kuwa siri. Shiriki tu msimbo wa mwaliko na madereva.',copyLeadId:'Nakili Kitambulisho cha Kiongozi',loginWithPin:'Ingia kwa Kitambulisho + PIN',pinLostNote:'Hifadhi msimbo wa kurejesha akaunti. Unaweza kubadilisha PIN bila SMS au barua pepe.',forgotPin:'Umesahau PIN?',recoveryCodeLabel:'Msimbo wa mara moja wa kurejesha',newPinLabel:'PIN mpya ya tarakimu 8',recoveryCodeHint:'Weka msimbo uliopokea baada ya usajili. Msimbo utabadilishwa baada ya urejeshaji kufanikiwa.',recoveryCodeTitle:'Hifadhi msimbo wako wa kurejesha VUKA',recoveryCodeText:'Msimbo huu utaonyeshwa mara moja tu. Uihifadhi mahali salama; unaweza kuutumia kubadilisha PIN kutoka kifaa kingine.',copyRecoveryCode:'Nakili msimbo wa kurejesha',dismissRecoveryCode:'Nimeuhifadhi',pinResetDone:'PIN imebadilishwa. Msimbo wako wa zamani wa kurejesha umebadilishwa.',inviteJoinOffline:'Muunganisho wa Cloud unahitajika kuthibitisha mwaliko wa kituo.'
+      stageRequired:'Jisajili kwa kutumia msimbo halali wa mwaliko wa kituo kabla ya kutumia zana za dereva.',activeRequired:'Akaunti yako ya dereva lazima iwe Hai ili kurekodi safari.',noChairman:'Ufikiaji wa Mwenyekiti unatolewa na usimamizi wa VUKA, si kupitia usajili wa umma.',confirmDelete:'Futa muamala huu? Kitendo hiki hakiwezi kutenduliwa.',install:'Sakinisha programu',iosInstall:'Kusakinisha VUKA kwenye iPhone: fungua ukurasa huu katika Safari, gusa Share, kisha Add to Home Screen.',cloudConnection:'Muunganisho wa wingu unahitajika',retry:'Jaribu tena',instantRide:'Safari ya Papo Hapo.',scanBikeSubtitle:'Changanua QR ya pikipiki kuanza safari ya mita',scanBikeQR:'Changanua QR ya Pikipiki',shareTripWhatsApp:'Shiriki Safari kupitia WhatsApp',quickFareCheck:'Angalia nauli haraka',optionalBeforeRiding:'Hiari · kabla ya safari',fromShort:'KUTOKA',toShort:'KWENDA',referenceFareNotFixed:'Nauli ya rejea · si ya lazima',currentFareEstimate:'Makadirio ya nauli ya sasa',distanceTravelled:'Umbali uliosafiri',elapsedTime:'Muda uliopita',waitingForGps:'Inasubiri mawimbi ya GPS',gpsLiveWaiting:'GPS LIVE · INASUBIRI ENEO',gpsActive:'GPS LIVE',gpsDemoMode:'Hali ya majaribio / nje ya Nairobi',gpsImproving:'Inaboresha usahihi wa GPS',gpsPermissionDenied:'Ruhusa ya GPS imekataliwa',gpsUnavailable:'GPS haipatikani. Washa huduma za eneo kisha ujaribu tena.',gpsOutsideServiceArea:'Eneo la GPS liko nje ya huduma ya Nairobi.',gpsRequired:'GPS halisi inahitajika kuanza safari ya mita.',liveConnectionRequired:'Intaneti inahitajika kuthibitisha dereva na kuanza safari halisi.',directPaymentZeroCommission:'Malipo ya moja kwa moja kwa dereva · kamisheni 0%',vukaSmartMeter:'VUKA SMART METER · GPS LIVE',tripCompletedKicker:'SAFARI IMEKAMILIKA · NAIROBI',rideCompleteTitle:'Safari imekamilika',finalRecordedFare:'Nauli ya mwisho iliyorekodiwa:',routeFareConfirmed:'NAULI YA NJIA IMETHIBITISHWA',rideInProgress:'Safari inaendelea',fixedRouteFareNote:'Nauli ya njia uliyochagua imethibitishwa.',startAnotherRide:'Anza safari nyingine',passengerApp:'Programu ya abiria ya VUKA',shareTripLink:'Shiriki Safari kupitia WhatsApp',yourRideRecord:'Rekodi ya safari yako na mtu unayemwamini.',backToRide:'Rudi kwenye safari',verifiedVukaRider:'Dereva aliyethibitishwa na VUKA · Westlands Sarit Stage',tripShareMessage:'Ujumbe wa kushiriki safari utafunguliwa moja kwa moja kwa mawasiliano haya.',driverRegistrationTitle:'Usajili wa Dereva',driverRegistrationHeading:'Jisajili kama dereva wa VUKA',chairmanRegistrationTitle:'Usajili wa Mwenyekiti',chairmanRegistrationHeading:'Sajili kituo chako',fullNameLabel:'Jina kamili',bikeNumberLabel:'Nambari ya pikipiki',phoneNumberLabel:'Nambari ya simu',stageInviteCodeLabel:'Msimbo wa mwaliko wa kituo',optionalLabel:'Hiari',registerDriverButton:'Jisajili na upate Kitambulisho cha Dereva',chairmanNameLabel:'Jina la Mwenyekiti',stageNameLabel:'Jina la kituo',registerChairmanButton:'Unda kituo na fungua daftari',registrationSecureNote:'Kitambulisho na QR ya dereva hutolewa baada ya usajili. Madereva wapya husubiri idhini ya kituo.',inviteCodeHelp:'Weka msimbo wa mwaliko ili kujiunga na kituo kilichopo. Acha wazi ili kujisajili bila kituo.',stageCodeIssuedNote:'Msimbo wa mwaliko wa kituo utashirikiwa na madereva. Utapewa Kitambulisho tofauti cha Kiongozi kwa ajili ya kuingia kwako.',resetProfile:'Weka upya Wasifu',confirmResetProfile:'Ungependa kuweka upya wasifu kwenye kifaa hiki? Rekodi za wingu hazitafutwa. Unaweza kujisajili tena.',profileReset:'Wasifu umewekwa upya. Kamilisha usajili ili kuendelea.',alreadyRegistered:'Tayari umesajiliwa?',phoneSignIn:'Ingia kwa Kitambulisho + PIN',newDriver:'Dereva mpya? Kamilisha usajili hapa chini.',newLead:'Kiongozi mpya? Unda kituo chako hapa chini.',pinCreate:'Unda PIN ya tarakimu 8',pinConfirm:'Thibitisha PIN ya tarakimu 8',pinLogin:'PIN ya tarakimu 8',pinNote:'Tumia PIN hii kuingia kutoka kifaa chochote. Hakuna SMS au barua pepe itakayotumwa.',driverIdLabel:'Kitambulisho cha Dereva',leadIdLabel:'Kitambulisho cha Kiongozi',contactNumberOptional:'Nambari ya simu (mawasiliano tu, hiari)',existingDriverId:'Kitambulisho cha zamani cha Dereva (hiari)',pinMismatch:'PIN hazilingani.',pinLength:'PIN lazima iwe na tarakimu 8 kamili.',setPinAccess:'Weka ufikiaji wa Kitambulisho + PIN',pinSetupDesc:'Linda akaunti hii kwa PIN binafsi ili uweze kuingia kwenye kifaa kingine.',leadIdNote:'Weka Kitambulisho cha Kiongozi kuwa siri. Shiriki tu msimbo wa mwaliko na madereva.',copyLeadId:'Nakili Kitambulisho cha Kiongozi',loginWithPin:'Ingia kwa Kitambulisho + PIN',pinLostNote:'Hifadhi msimbo wa kurejesha akaunti. Unaweza kubadilisha PIN bila SMS au barua pepe.',forgotPin:'Umesahau PIN?',recoveryCodeLabel:'Msimbo wa mara moja wa kurejesha',newPinLabel:'PIN mpya ya tarakimu 8',recoveryCodeHint:'Weka msimbo uliopokea baada ya usajili. Msimbo utabadilishwa baada ya urejeshaji kufanikiwa.',recoveryCodeTitle:'Hifadhi msimbo wako wa kurejesha VUKA',recoveryCodeText:'Msimbo huu utaonyeshwa mara moja tu. Uihifadhi mahali salama; unaweza kuutumia kubadilisha PIN kutoka kifaa kingine.',copyRecoveryCode:'Nakili msimbo wa kurejesha',dismissRecoveryCode:'Nimeuhifadhi',pinResetDone:'PIN imebadilishwa. Msimbo wako wa zamani wa kurejesha umebadilishwa.',inviteJoinOffline:'Muunganisho wa Cloud unahitajika kuthibitisha mwaliko wa kituo.'
     }
   };
 
@@ -653,7 +762,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
     pickupHint:'',emergencyContact:'',placeSearchResults:{from:[],to:[]},searchOpen:null,
     selectedCategory:'fuel',modal:null,passengerTab:'ride',localFallback:false,localFallbackReason:'',localData:{},cachedWorkspacePreview:false,pendingEntryData:{},returnToPassenger:false,
     cameraStream:null,cameraTimer:null,qrScanner:null,scannerBusy:false,installPrompt:null,loading:false,idLogoVariant:0,pairingStatus:null,
-    meterWatchId:null,meterTimer:null,meterRideId:null,meterStartedAt:null,meterElapsedSeconds:0,meterDistanceKm:0,meterLastPoint:null,meterLastPositionAt:0,meterCurrentPoint:null,meterNeedsFirstFix:false,meterGpsStatus:'GPS pending',meterLastPersistAt:0,meterPersisting:false,meterPreflightLocation:null
+    meterWatchId:null,meterTimer:null,meterRideId:null,meterStartedAt:null,meterElapsedSeconds:0,meterDistanceKm:0,meterLastPoint:null,meterLastPositionAt:0,meterCurrentPoint:null,meterNeedsFirstFix:false,meterGpsStatus:'GPS pending',meterLastPersistAt:0,meterPersisting:false,meterPreflightLocation:null,meterOutsideNairobi:false
   };
 
   // Business records and role profiles are read from/written to Supabase only.
@@ -1306,6 +1415,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
     },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
   }
   function isKenyaLocation(lat,lon){return lat>=-4.8&&lat<=5.6&&lon>=33.5&&lon<=42.5;}
+  function isValidGpsPoint(lat,lon){return Number.isFinite(Number(lat))&&Number.isFinite(Number(lon))&&Number(lat)>=-90&&Number(lat)<=90&&Number(lon)>=-180&&Number(lon)<=180;}
 
   function isNetworkFailure(error){
     const msg=String(error?.message||error||'');
@@ -1521,7 +1631,9 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
           : `<section class="wallet-ready-card">${watermark}<div class="wallet-ready-kicker">${t('readyToRide')}</div><h1 class="wallet-ready-title">${t('instantRide')}</h1><p class="wallet-ready-subtitle">${t('scanBikeSubtitle')}</p><button class="wallet-scan-button" type="button" data-action="scan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 8h3v3H8zM14 8h2M14 12h2M8 14h3v3H8zM14 16h2"/></svg><span>${t('scanBikeQR')}</span></button></section>`;
     const fareAmount=fare.fare==null?'—':money(fare.fare);
     const fareMeta=fare.fare==null?'':`${fare.km.toFixed(1)} km · ${fare.mins} min`;
-    return `${card}
+    const pairedDriver=state.passengerDriver?`<section class="passenger-paired-driver"><div class="passenger-paired-avatar">${escapeHTML(initials(state.passengerDriver.full_name))}</div><div class="passenger-paired-copy"><strong>${escapeHTML(state.passengerDriver.full_name||'VUKA Driver')}</strong><span>${escapeHTML(state.passengerDriver.bike_number||'')} · ${escapeHTML(state.passengerDriver.driver_id||'')}</span><small>${escapeHTML(state.passengerDriver.stage_name||'Independent Driver')}</small></div><span class="pill ${state.passengerDriver.verification_status==='active'?'green':'amber'}">${state.passengerDriver.verification_status==='active'?(state.passengerDriver.stage_id?'STAGE VERIFIED':'ACTIVE'):'PENDING'}</span></section>`:'';
+    const gpsModeNote=activeMeter&&state.meterOutsideNairobi?`<p class="wallet-demo-note">${t('gpsDemoMode')}</p>`:'';
+    return `${card}${pairedDriver}${gpsModeNote}
       <button class="wallet-share-link" type="button" data-action="share-trip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m0 0L7 8m5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>${t('shareTripWhatsApp')}</button>
       ${active?'':`<section class="wallet-fare-card"><div class="wallet-fare-head"><h2 class="wallet-fare-title">${t('quickFareCheck')}</h2><span class="wallet-fare-note">${t('optionalBeforeRiding')}</span></div>${walletAreaRows()}<div class="wallet-fare-result"><div class="wallet-fare-result-copy"><span class="wallet-fare-result-label">${t('referenceFareNotFixed')}</span><span class="wallet-fare-result-note">${fareMeta}</span></div><strong class="wallet-fare-amount">${fareAmount}</strong></div></section>`}`;
   }
@@ -1592,10 +1704,9 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
     return `<div class="qr-grid" role="img" aria-label="VUKA QR for ${escapeHTML(payload)}">${cells}</div>`;
   }
   function renderDriver(){
-    const tabs=[['operations','Operations'],['ledger','Ledger'],['idproof','ID & Proof']];
     const content=state.driverTab==='ledger'?renderLedger():state.driverTab==='idproof'?renderIdProof():renderOperations();
-    return `<div class="page-head"><div class="eyebrow">VUKA DRIVER</div><h1 class="page-title">${t('driver')}</h1></div>
-      ${content}${renderWorkspaceTabs('driver')}`;
+    const pageHeading=state.driverTab==='idproof'?'':`<div class="page-head"><div class="eyebrow">VUKA DRIVER</div><h1 class="page-title">${t('driver')}</h1></div>`;
+    return `${pageHeading}${content}${renderWorkspaceTabs('driver')}`;
   }
   function renderOperations(){
     const totals=todayTotals();
@@ -1615,7 +1726,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
         <section class="card">
           <div class="card-head"><div><h2 class="card-title">${t('qrId')}</h2><p class="card-subtitle">Driver verification QR</p></div><span class="pill ${verified?'green':'amber'}">${verified?(state.driver.stage_id?'STAGE VERIFIED':'ACTIVE'):t('pending').toUpperCase()}</span></div>
           <div class="qr-layout"><div class="qr-box">${qr}</div><div><div class="driver-code">${escapeHTML(state.driver.driver_id)}</div><div class="driver-name">${escapeHTML(state.driver.full_name)}</div><div class="driver-meta">${escapeHTML(state.driver.bike_number)} · ${escapeHTML(state.driver.phone_number||state.profile?.phone||'Phone not set')} · ${escapeHTML(state.driver.stage_name||'Independent Driver')}</div><div class="btn-row" style="margin-top:14px"><button class="btn secondary small" data-action="copy-driver-id">${t('copyId')}</button><button class="btn secondary small" data-action="show-id">${t('showId')}</button></div></div></div>
-          <button class="btn secondary full" style="margin-top:14px" data-action="print-stickers">Print A4 QR stickers · 6-up</button>
+          <button class="btn secondary full" style="margin-top:14px" data-action="open-sticker-modal" data-mode="driver">Print A4 QR stickers · 6-up</button>
         </section>
         <section class="card"><div class="card-head"><div><h2 class="card-title">${t('startRide')}</h2><p class="card-subtitle">Record a completed ride.</p></div><span class="pill navy">100% DRIVER</span></div>
           <form data-form="driver-ride"><div class="field-group"><label class="label">${t('fareAmount')}</label><input class="field" name="fare" id="driver-fare" type="number" min="1" step="1" inputmode="numeric" placeholder="200" required></div>
@@ -1634,8 +1745,8 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
     return `<section class="driver-id-flat-panel" aria-label="Official VUKA driver identity">
       <header class="driver-id-flat-header">
         <div class="driver-id-flat-brand">
-          <img src="${vukaLogoSource('driver')}" alt="VUKA Driver" width="36" height="36" style="display:block;width:36px;height:36px;min-width:36px;max-width:36px;min-height:36px;max-height:36px;object-fit:contain;flex:0 0 36px;background:#FFFFFF">
-          <span><strong>VUKA DRIVER</strong><small>NAIROBI · KENYA</small></span>
+          <img src="${vukaLogoSource('driver')}" alt="VUKA" width="36" height="36">
+          <span><strong>VUKA</strong><small>MOBILITY NETWORK</small></span>
         </div>
         <span class="driver-id-flat-status ${verified?'is-verified':'is-pending'}">${verified?(d.stage_id?'STAGE VERIFIED':'ACTIVE'):'PENDING'}</span>
       </header>
@@ -1647,14 +1758,13 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
           <div><span>BIKE NUMBER</span><strong>${escapeHTML(d.bike_number||'—')}</strong></div>
           <div><span>PHONE</span><strong>${escapeHTML(d.phone_number||state.profile?.phone||'—')}</strong></div>
           <div><span>STAGE</span><strong>${escapeHTML(stageName)}</strong></div>
-          <div><span>INCIDENT-FREE RIDES</span><strong>${number(d.incident_free_rides||0)}</strong></div>
+          <div><span>SAFE RIDES</span><strong>${number(d.incident_free_rides||0)}</strong></div>
         </div>
       </div>
       <div class="driver-id-flat-qr-column">
         <div class="driver-id-flat-qr">${qr}</div>
         <span>SCAN TO VERIFY</span>
       </div>
-      <footer class="driver-id-flat-footer"><span>VUKA MOBILITY</span><span>${verified?(d.stage_id?'● STAGE VERIFIED':'● ACTIVE · INDEPENDENT'):'● PENDING APPROVAL'}</span></footer>
     </section>`;
   }
 
@@ -1663,15 +1773,15 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
     const verified=d.verification_status==='active';
     return `<section class="driver-id-proof-screen">
       <div class="driver-id-proof-heading">
-        <div><div class="eyebrow">VUKA DRIVER</div><h1 class="page-title">ID & Proof</h1></div>
-        <span class="pill ${verified?'green':'amber'}">${verified?(state.driver.stage_id?'STAGE VERIFIED':'ACTIVE'):t('pending').toUpperCase()}</span>
+        <h1 class="page-title">ID &amp; Proof</h1>
+        <span class="pill ${verified?'green':'amber'}">${verified?(d.stage_id?'STAGE VERIFIED':'ACTIVE'):t('pending').toUpperCase()}</span>
       </div>
       ${renderOfficialIdCard(d)}
       <div class="driver-id-proof-actions">
-        <button class="btn" type="button" data-action="show-id">Show Official ID</button>
+        <button class="btn driver-id-primary" type="button" data-action="show-id">Show Official ID</button>
         <button class="btn secondary" type="button" data-action="income-proof">Generate Income Proof</button>
+        <button class="btn secondary" type="button" data-action="open-sticker-modal" data-mode="driver">Print A4 QR sticker sheet</button>
       </div>
-      <button class="btn secondary full" type="button" style="margin-top:10px" data-action="print-stickers">Print A4 QR sticker sheet · 6 stickers</button>
     </section>`;
   }
 
@@ -1712,13 +1822,13 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
       const allRides=state.rides.filter(r=>r.driver_id===m.driver_id&&r.status==='completed');
       const sales=todayRides.filter(r=>r.driver_id===m.driver_id).reduce((sum,r)=>sum+Number(r.fare_kes||0),0);
       const st=m.verification_status;
-      return `<article class="lead-roster-mobile-row"><div><div class="lead-roster-mobile-name">${escapeHTML(m.full_name)}</div><div class="lead-roster-mobile-meta">${escapeHTML(m.driver_id)} · ${escapeHTML(m.bike_number)}</div></div><span class="pill ${st==='active'?'green':st==='pending'?'amber':'red'}">${t(st)}</span><div class="lead-roster-mobile-stats"><span>Total rides: ${allRides.length}</span><strong>${money(sales)} today</strong></div><button class="btn secondary small" data-action="member-status" data-id="${escapeHTML(m.driver_id)}" data-status="${st==='active'?'pending':'active'}">${st==='active'?t('setPending'):t('setActive')}</button></article>`;
+      return `<article class="lead-roster-mobile-row"><div><div class="lead-roster-mobile-name">${escapeHTML(m.full_name)}</div><div class="lead-roster-mobile-meta">${escapeHTML(m.driver_id)} · ${escapeHTML(m.bike_number)}</div></div><span class="pill ${st==='active'?'green':st==='pending'?'amber':'red'}">${t(st)}</span><div class="lead-roster-mobile-stats"><span>${state.locale==='sw'?'Jumla ya safari:':'Total rides:'} ${allRides.length} · ${money(sales)} ${state.locale==='sw'?'leo':'today'}</span></div><button class="btn secondary small" data-action="member-status" data-id="${escapeHTML(m.driver_id)}" data-status="${st==='active'?'pending':'active'}">${st==='active'?t('setPending'):t('setActive')}</button></article>`;
     }).join('');
     return `<div class="page-head"><div class="eyebrow">STAGE LEADERSHIP</div><h1 class="page-title">${t('stageRoster')}</h1><p class="page-desc">${escapeHTML(state.stage.stage_name)} · ${t('stageSummary')}</p></div>
       <div class="grid three" style="margin-bottom:15px"><div class="card"><div class="metric-label">TOTAL RIDES TODAY</div><div class="metric-value">${todayRides.length}</div></div><div class="card"><div class="metric-label">TODAY'S STAGE REVENUE</div><div class="metric-value">${money(revenue)}</div></div><div class="card"><div class="metric-label">${t('activeMembers')}</div><div class="metric-value green">${active} / ${state.roster.length}</div></div></div>
       <div class="grid two"><section class="card"><div class="card-head"><div><h2 class="card-title">${t('stageRoster')}</h2><p class="card-subtitle">Members and verification status.</p></div><span class="pill navy">${state.roster.length} ${t('members')}</span></div><div class="lead-roster-mobile">${mobileRows||`<div class="empty">${t('noRecords')}</div>`}</div><div class="table-wrap lead-roster-desktop"><table><thead><tr><th>${t('memberName')}</th><th>${t('bikeNumber')}</th><th>Total rides</th><th>Sales today</th><th>${t('status')}</th><th></th></tr></thead><tbody>${rows||`<tr><td colspan="6"><div class="empty">${t('noRecords')}</div></td></tr>`}</tbody></table></div></section>
       <div class="grid" style="align-content:start"><section class="card"><div class="card-head"><div><h2 class="card-title">${t('addMember')}</h2><p class="card-subtitle">Add a member to your stage register.</p></div></div><form data-form="add-member"><div class="field-group"><label class="label">${t('memberName')}</label><input class="field" name="full_name" required maxlength="100"></div><div class="field-group"><label class="label">${t('bikeNumber')}</label><input class="field" name="bike_number" required maxlength="30"></div><button class="btn full" type="submit">＋ ${t('registerMember')}</button></form></section>
-      <section class="card"><div class="card-head"><div><h2 class="card-title">${t('leadIdLabel')}</h2><p class="card-subtitle">${t('leadIdNote')}</p></div></div><div class="stage-code"><strong>${escapeHTML(state.stage.lead_code||'Not issued')}</strong><button class="btn secondary small" data-action="copy-lead-id">${t('copyLeadId')}</button></div></section><section class="card"><div class="card-head"><div><h2 class="card-title">${t('inviteCode')}</h2><p class="card-subtitle">Share with drivers who need to join this stage.</p></div></div><div class="stage-code"><strong>${escapeHTML(state.stage.invite_code)}</strong><button class="btn secondary small" data-action="copy-invite">${t('copyCode')}</button></div><button class="btn secondary full" style="margin-top:12px" data-action="print-stage-stickers">Print A4 QR sticker sheet · 6 slots</button></section></div></div>${renderWorkspaceTabs('chairman')}`;
+      <section class="card"><div class="card-head"><div><h2 class="card-title">${t('leadIdLabel')}</h2><p class="card-subtitle">${t('leadIdNote')}</p></div></div><div class="stage-code"><strong>${escapeHTML(state.stage.lead_code||'Not issued')}</strong><button class="btn secondary small" data-action="copy-lead-id">${t('copyLeadId')}</button></div></section><section class="card"><div class="card-head"><div><h2 class="card-title">${t('inviteCode')}</h2><p class="card-subtitle">Share with drivers who need to join this stage.</p></div></div><div class="stage-code"><strong>${escapeHTML(state.stage.invite_code)}</strong><button class="btn secondary small" data-action="copy-invite">${t('copyCode')}</button></div><button class="btn secondary full" style="margin-top:12px" data-action="open-sticker-modal" data-mode="chairman">Print A4 QR sticker sheet · 6 slots</button></section></div></div>${renderWorkspaceTabs('chairman')}`;
   }
 
   let modalHistoryArmed=false;
@@ -1735,6 +1845,87 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
     if(state.modal){closeModal(true);return;}
     modalHistoryArmed=false;
   });
+  function stickerSheetMembers(mode){
+    const isChairman=mode==='chairman';
+    const members=isChairman?(state.roster||[]).slice(0,6):[state.driver];
+    if(!isChairman&&!state.driver)throw new Error('Driver profile is not ready.');
+    const labels=isChairman?members.slice():Array.from({length:6},()=>state.driver);
+    while(labels.length<6)labels.push(null);
+    return labels;
+  }
+  function renderStickerSheetModal(mode){
+    const isChairman=mode==='chairman';
+    const members=stickerSheetMembers(mode);
+    const cards=members.map(member=>{
+      if(!member)return `<article class="sticker-preview is-empty"><strong>VUKA</strong><span>STAGE MEMBER QR</span><small>Assign a driver to this label</small></article>`;
+      const qr=qrMarkup(member.driver_id);
+      const verified=member.verification_status==='active';
+      return `<article class="sticker-preview"><div class="sticker-preview-head"><strong>VUKA</strong><span class="pill ${verified?'green':'amber'}">${verified?(member.stage_id?'STAGE VERIFIED':'ACTIVE'):'PENDING'}</span></div><div class="sticker-preview-body"><div class="sticker-preview-qr">${qr}</div><div class="sticker-preview-info"><strong>${escapeHTML(member.full_name||'VUKA Driver')}</strong><span>${escapeHTML(member.bike_number||'—')}</span><span>${escapeHTML(member.driver_id||'—')}</span><small>${escapeHTML(member.stage_name||state.stage?.stage_name||'Independent Driver')}</small></div></div><div class="sticker-preview-foot">SCAN TO VERIFY · VUKA</div></article>`;
+    }).join('');
+    const description=isChairman?'The first six drivers in your Stage roster are included.':'Your Driver QR is repeated six times on one A4 sheet.';
+    return `<p class="helper sticker-modal-intro">${description} Download creates a print-ready A4 PDF on this device.</p><div class="sticker-modal-grid">${cards}</div><div class="sticker-modal-actions"><button class="btn" type="button" data-action="download-stickers-pdf" data-mode="${isChairman?'chairman':'driver'}">Download PDF</button><button class="btn secondary" type="button" data-action="print-stickers-preview" data-mode="${isChairman?'chairman':'driver'}">Print / Save PDF</button></div>`;
+  }
+  function loadJsPdf(){
+    return new Promise((resolve,reject)=>{
+      if(window.jspdf?.jsPDF){resolve(window.jspdf.jsPDF);return;}
+      const existing=document.querySelector('script[data-vuka-jspdf]');
+      if(existing){existing.addEventListener('load',()=>resolve(window.jspdf.jsPDF),{once:true});existing.addEventListener('error',()=>reject(new Error('PDF library unavailable.')), {once:true});return;}
+      const script=document.createElement('script');script.dataset.vukaJspdf='1';
+      script.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+      script.onload=()=>window.jspdf?.jsPDF?resolve(window.jspdf.jsPDF):reject(new Error('PDF library unavailable.'));
+      script.onerror=()=>reject(new Error('Could not load the PDF generator. Connect to the internet and try again.'));
+      document.head.appendChild(script);
+    });
+  }
+  function pdfSafeText(value,max=48){
+    return String(value??'').replace(/[\r\n\t]+/g,' ').replace(/[^\x20-\xFF]/g,' ').replace(/\s+/g,' ').trim().slice(0,max)||'—';
+  }
+  async function downloadQrStickerPdf(mode){
+    const JsPDF=await loadJsPdf();
+    const isChairman=mode==='chairman';
+    const members=stickerSheetMembers(mode);
+    const doc=new JsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+    doc.setProperties({title:isChairman?'VUKA Stage QR Stickers':'VUKA Driver QR Stickers',subject:'A4 VUKA QR sticker sheet',creator:'VUKA'});
+    const margin=8,gap=4,usableW=210-margin*2,usableH=297-margin*2;
+    const cardW=(usableW-gap)/2,cardH=(usableH-gap*2)/3;
+    members.forEach((member,index)=>{
+      const col=index%2,row=Math.floor(index/2),x=margin+col*(cardW+gap),y=margin+row*(cardH+gap);
+      doc.setDrawColor(203,213,225);doc.setLineWidth(.35);doc.roundedRect(x,y,cardW,cardH,2.5,2.5,'S');
+      doc.setTextColor(10,25,47);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('VUKA',x+5,y+9);
+      doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(100,116,139);doc.text(isChairman?'STAGE DRIVER QR':'OFFICIAL DRIVER QR',x+5,y+14);
+      doc.setDrawColor(226,232,240);doc.line(x+5,y+17,x+cardW-5,y+17);
+      if(!member){
+        doc.setTextColor(148,163,184);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('STAGE MEMBER QR',x+cardW/2,y+cardH/2,{align:'center'});
+        doc.setFont('helvetica','normal');doc.setFontSize(7);doc.text('Assign a driver to this label',x+cardW/2,y+cardH/2+6,{align:'center'});
+        return;
+      }
+      const qrSize=34,qrX=x+5,qrY=y+25,quiet=1.5;
+      doc.setFillColor(255,255,255);doc.setDrawColor(226,232,240);doc.roundedRect(qrX-quiet,qrY-quiet,qrSize+quiet*2,qrSize+quiet*2,1.5,1.5,'FD');
+      const qrHtml=qrMarkup(member.driver_id);
+      const classes=[...qrHtml.matchAll(/class="qr-cell([^"]*)"/g)];
+      if(classes.length!==29*29)throw new Error('The QR matrix could not be read for PDF generation.');
+      const module=qrSize/29;
+      doc.setFillColor(10,25,47);
+      classes.forEach((match,i)=>{if(String(match[1]||'').trim()==='on'){const r=Math.floor(i/29),c=i%29;doc.rect(qrX+c*module,qrY+r*module,module+.025,module+.025,'F');}});
+      const tx=x+47,tw=cardW-52;
+      doc.setTextColor(10,25,47);doc.setFont('helvetica','bold');doc.setFontSize(9);
+      const nameLines=doc.splitTextToSize(pdfSafeText(member.full_name,60),tw).slice(0,2);
+      doc.text(nameLines,tx,y+29);
+      let ty=y+29+nameLines.length*4.2;
+      doc.setFont('helvetica','bold');doc.setFontSize(7.2);doc.setTextColor(51,65,85);
+      for(const value of [member.bike_number,member.driver_id]){const lines=doc.splitTextToSize(pdfSafeText(value,48),tw).slice(0,2);doc.text(lines,tx,ty);ty+=lines.length*3.8+2;}
+      doc.setFont('helvetica','normal');doc.setFontSize(6.4);doc.setTextColor(100,116,139);
+      const stage=doc.splitTextToSize(pdfSafeText(member.stage_name||state.stage?.stage_name||'Independent Driver',60),tw).slice(0,2);
+      doc.text(stage,tx,ty);ty+=stage.length*3.3+2;
+      const verified=member.verification_status==='active';
+      doc.setFont('helvetica','bold');doc.setFontSize(6.3);doc.setTextColor(verified?5:154,verified?150:103,verified?105:0);
+      doc.text(verified?(member.stage_id?'STAGE VERIFIED':'ACTIVE'):'PENDING',tx,Math.min(y+cardH-8,ty+2));
+      doc.setTextColor(100,116,139);doc.setFont('helvetica','normal');doc.setFontSize(5.5);
+      doc.text('SCAN TO VERIFY · VUKA NAIROBI',x+5,y+cardH-4);
+    });
+    const suffix=isChairman?'Stage':'Driver';
+    doc.save(`VUKA-${suffix}-QR-Stickers-A4.pdf`);
+  }
   function printQrStickerSheet(mode){
     const isChairman=mode==='chairman';
     const printLogo=isChairman?'lead-logo.png':'driver-logo.png';
@@ -1843,7 +2034,7 @@ body:not(.passenger-wallet-app) #main.main{
 }
 
 
-/* VUKA v1.0.27 public no-account Passenger guest rides + cloud-only Driver/Lead ID/PIN. */
+/* VUKA v1.0.29 global GPS test mode + wallet ID, PDF stickers and responsive Lead roster. */
 .empty,.notice,.page-desc,.helper,.card-subtitle{overflow-wrap:anywhere;word-break:normal;max-width:100%;}
 .table-wrap{max-width:100%;min-width:0;}
 .lead-roster-mobile{display:none;}
@@ -1894,6 +2085,9 @@ body:not(.passenger-wallet-app) #main.main{
       const d=state.driver;title=t('showId');body=renderOfficialIdCard(d);
     }else if(m.type==='income-proof'){
       const p=monthProjection();title=t('incomeCertificate');body=`<div class="id-card"><div class="id-top"><div style="display:flex;align-items:center;gap:9px"><img src="${vukaLogoSource('driver')}" alt="VUKA Driver"><strong>VUKA</strong></div><span class="pill green">CLOUD RECORD</span></div><div class="id-main"><h2 style="text-align:center;color:var(--navy);font-size:20px;margin:8px 0 4px">${t('incomeCertificate')}</h2><p class="helper" style="text-align:center">${escapeHTML(state.driver.full_name)} · ${escapeHTML(state.driver.driver_id)} · ${escapeHTML(state.driver.bike_number)} · ${escapeHTML(state.driver.phone_number||state.profile?.phone||'')}</p><div class="grid two" style="margin-top:18px"><div class="notice"><div class="label">${t('estimatedMonthly')}</div><strong>${money(p.revenue)}</strong></div><div class="notice"><div class="label">${t('monthlyNet')}</div><strong class="${p.net>=0?'positive':'negative'}">${money(p.net)}</strong></div><div class="notice"><div class="label">${t('stability')}</div><strong>${p.stability.toFixed(0)}%</strong></div><div class="notice"><div class="label">Active days</div><strong>${p.activeDays} / 30</strong></div></div><div class="helper" style="margin-top:14px">${t('basedOn')}</div></div></div><div class="btn-row" style="margin-top:12px"><button class="btn full" data-action="download-income-pdf">Download PDF</button><button class="btn secondary full" data-action="print-proof">Print / Save PDF</button></div>`;
+    }else if(m.type==='qr-stickers'){
+      title=m.mode==='chairman'?'A4 Stage QR Stickers':'A4 Driver QR Stickers';
+      body=renderStickerSheetModal(m.mode||'driver');
     }
     root.innerHTML=`<div class="modal-backdrop" data-action="backdrop"><section class="modal" role="dialog" aria-modal="true"><div class="modal-head"><h2>${escapeHTML(title)}</h2><button class="close" data-action="close-modal" aria-label="${t('close')}">×</button></div><div class="modal-body">${body}</div></section></div>`;
     if(m.type==='scanner')startCamera();
@@ -1980,27 +2174,30 @@ body:not(.passenger-wallet-app) #main.main{
   }
   function prepareMeterLocation(){
     state.meterPreflightLocation=null;
-    if(!navigator.geolocation){state.meterGpsStatus=t('gpsUnavailable');return;}
+    if(!navigator.geolocation){state.meterGpsStatus=t('gpsDemoMode');state.meterOutsideNairobi=true;return;}
     state.meterGpsStatus=t('gpsLiveWaiting');
     navigator.geolocation.getCurrentPosition(position=>{
       const lat=Number(position.coords.latitude),lon=Number(position.coords.longitude),accuracy=Number(position.coords.accuracy)||999;
-      if(!isKenyaLocation(lat,lon)){state.meterGpsStatus=t('gpsOutsideServiceArea');return;}
-      if(accuracy>65){state.meterGpsStatus=t('gpsImproving');return;}
+      if(!isValidGpsPoint(lat,lon)||accuracy>150){state.meterGpsStatus=t('gpsDemoMode');state.meterOutsideNairobi=true;return;}
+      const outside=!isKenyaLocation(lat,lon);
+      state.meterOutsideNairobi=outside;
       state.meterPreflightLocation={lat,lon,accuracy,timestamp:Number(position.timestamp)||Date.now()};
-      state.meterGpsStatus=t('gpsActive');
-    },error=>{state.meterGpsStatus=meterGpsErrorText(error);},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+      state.meterGpsStatus=outside?`${t('gpsActive')} · ${t('gpsDemoMode')}`:t('gpsActive');
+    },error=>{state.meterGpsStatus=`${meterGpsErrorText(error)} · ${t('gpsDemoMode')}`;state.meterOutsideNairobi=true;},{enableHighAccuracy:true,timeout:15000,maximumAge:0});
   }
   function getFreshMeterGpsFix(){
     const cached=state.meterPreflightLocation;
-    if(cached&&Date.now()-(cached.timestamp||0)<=12000&&cached.accuracy<=65&&isKenyaLocation(cached.lat,cached.lon))return Promise.resolve(cached);
-    return new Promise((resolve,reject)=>{
-      if(!navigator.geolocation){reject(new Error(t('gpsUnavailable')));return;}
+    if(cached&&Date.now()-(cached.timestamp||0)<=12000&&cached.accuracy<=150&&isValidGpsPoint(cached.lat,cached.lon))return Promise.resolve(cached);
+    return new Promise(resolve=>{
+      if(!navigator.geolocation){state.meterOutsideNairobi=true;resolve(null);return;}
       navigator.geolocation.getCurrentPosition(position=>{
         const fix={lat:Number(position.coords.latitude),lon:Number(position.coords.longitude),accuracy:Number(position.coords.accuracy)||999,timestamp:Number(position.timestamp)||Date.now()};
-        if(!isKenyaLocation(fix.lat,fix.lon)){reject(new Error(t('gpsOutsideServiceArea')));return;}
-        if(fix.accuracy>65){reject(new Error(t('gpsImproving')));return;}
-        state.meterPreflightLocation=fix;resolve(fix);
-      },error=>reject(new Error(meterGpsErrorText(error))),{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+        if(!isValidGpsPoint(fix.lat,fix.lon)||fix.accuracy>150){state.meterOutsideNairobi=true;state.meterGpsStatus=t('gpsDemoMode');resolve(null);return;}
+        state.meterOutsideNairobi=!isKenyaLocation(fix.lat,fix.lon);
+        state.meterPreflightLocation=fix;
+        state.meterGpsStatus=state.meterOutsideNairobi?`${t('gpsActive')} · ${t('gpsDemoMode')}`:t('gpsActive');
+        resolve(fix);
+      },error=>{state.meterOutsideNairobi=true;state.meterGpsStatus=`${meterGpsErrorText(error)} · ${t('gpsDemoMode')}`;resolve(null);},{enableHighAccuracy:true,timeout:12000,maximumAge:0});
     });
   }
   function stopPassengerMeterTracking(){
@@ -2023,12 +2220,13 @@ body:not(.passenger-wallet-app) #main.main{
   function handleMeterPosition(position){
     if(!state.passengerRide||state.passengerRide.status!=='in_progress'||!isSmartMeterRide(state.passengerRide))return;
     const lat=Number(position.coords.latitude),lon=Number(position.coords.longitude),accuracy=Number(position.coords.accuracy)||999;
-    if(!isKenyaLocation(lat,lon)){state.meterGpsStatus=t('gpsOutsideServiceArea');updatePassengerMeterDisplay();return;}
-    if(accuracy>65){state.meterGpsStatus=t('gpsImproving');updatePassengerMeterDisplay();return;}
+    if(!isValidGpsPoint(lat,lon)){state.meterGpsStatus=t('gpsUnavailable');updatePassengerMeterDisplay();return;}
+    if(accuracy>150){state.meterGpsStatus=t('gpsImproving');updatePassengerMeterDisplay();return;}
+    state.meterOutsideNairobi=!isKenyaLocation(lat,lon);
     const point={lat,lon};const timestamp=Number(position.timestamp)||Date.now();
     if(state.meterNeedsFirstFix||!state.meterLastPoint){
       state.meterLastPoint=point;state.meterLastPositionAt=timestamp;state.meterNeedsFirstFix=false;
-      state.meterCurrentPoint=point;state.meterGpsStatus=t('gpsActive');updatePassengerMeterDisplay();return;
+      state.meterCurrentPoint=point;state.meterGpsStatus=state.meterOutsideNairobi?`${t('gpsActive')} · ${t('gpsDemoMode')}`:t('gpsActive');updatePassengerMeterDisplay();return;
     }
     const segmentKm=meterHaversineKm(state.meterLastPoint,point);
     const elapsed=Math.max(1,(timestamp-state.meterLastPositionAt)/1000);
@@ -2041,7 +2239,7 @@ body:not(.passenger-wallet-app) #main.main{
     }else if(speed>50){
       state.meterLastPoint=point;state.meterLastPositionAt=timestamp;
     }
-    state.meterCurrentPoint=point;state.meterGpsStatus=t('gpsActive');updatePassengerMeterDisplay();
+    state.meterCurrentPoint=point;state.meterGpsStatus=state.meterOutsideNairobi?`${t('gpsActive')} · ${t('gpsDemoMode')}`:t('gpsActive');updatePassengerMeterDisplay();
   }
   async function persistPassengerMeter(){
     if(!state.passengerRide?.id||state.passengerRide.status!=='in_progress'||!isSmartMeterRide(state.passengerRide)||state.meterPersisting)return;
@@ -2079,7 +2277,8 @@ body:not(.passenger-wallet-app) #main.main{
     state.meterCurrentPoint=savedPoint||startPoint||null;
     state.meterNeedsFirstFix=!savedPoint&&!startPoint;
     state.meterLastPositionAt=Date.now();
-    state.meterGpsStatus=t('gpsLiveWaiting');
+    state.meterGpsStatus=navigator.geolocation?t('gpsLiveWaiting'):t('gpsDemoMode');
+    if(!navigator.geolocation)state.meterOutsideNairobi=true;
     if(navigator.geolocation){
       state.meterWatchId=navigator.geolocation.watchPosition(handleMeterPosition,error=>{
         state.meterGpsStatus=meterGpsErrorText(error);updatePassengerMeterDisplay();
@@ -2097,28 +2296,28 @@ body:not(.passenger-wallet-app) #main.main{
   }
   async function startSmartMeterRide(){
     if(!state.passengerDriver)throw new Error('Scan the bike QR first.');
-    if(!navigator.geolocation)throw new Error(t('gpsUnavailable'));
     await ensurePassengerSession();
     const guestTokenHash=await getGuestRideAccess();
     const gps=await getFreshMeterGpsFix();
     if(!navigator.onLine)throw new Error(t('liveConnectionRequired'));
-    const startPoint={lat:gps.lat,lon:gps.lon};
-    const pickupName=`Current location · ${gps.lat.toFixed(5)}, ${gps.lon.toFixed(5)}`;
+    const startPoint=gps?{lat:gps.lat,lon:gps.lon}:null;
+    const pickupName=gps?`Current location · ${gps.lat.toFixed(5)}, ${gps.lon.toFixed(5)}`:'GPS unavailable · demo / outside Nairobi mode';
     const rideId=await apiFetch('/rest/v1/rpc/vuka_start_passenger_meter_ride',{method:'POST',body:JSON.stringify({
       p_guest_token_hash:guestTokenHash,p_driver_id:state.passengerDriver.driver_id,p_pickup_name:pickupName,
-      p_pickup_lat:gps.lat,p_pickup_lon:gps.lon
+      p_pickup_lat:gps?.lat??null,p_pickup_lon:gps?.lon??null
     })});
     if(!rideId)throw new Error('The live ride could not be created. Please scan the driver QR again.');
     const now=new Date().toISOString();
     state.destination='';state.destinationLocation=null;
-    state.passengerRide={id:rideId,driver_id:state.passengerDriver.driver_id,pickup_name:pickupName,destination_name:'Street ride (meter)',pickup_lat:gps.lat,pickup_lon:gps.lon,destination_lat:gps.lat,destination_lon:gps.lon,distance_km:0,fare_kes:50,status:'in_progress',created_at:now,smart_meter:true};
+    state.passengerRide={id:rideId,driver_id:state.passengerDriver.driver_id,pickup_name:pickupName,destination_name:'Street ride (meter)',pickup_lat:gps?.lat??null,pickup_lon:gps?.lon??null,destination_lat:gps?.lat??null,destination_lon:gps?.lon??null,distance_km:0,fare_kes:50,status:'in_progress',created_at:now,smart_meter:true};
     state.rides=[state.passengerRide,...(state.rides||[]).filter(item=>item.id!==rideId)];
     state.pairingStatus='riding';state.passengerTab='ride';
     state.meterStartedAt=Date.now();state.meterDistanceKm=0;state.meterElapsedSeconds=0;state.meterLastPersistAt=Date.now();
-    state.meterLastPoint=startPoint;state.meterCurrentPoint=startPoint;state.meterNeedsFirstFix=false;
-    state.meterGpsStatus=t('gpsActive');state.meterPreflightLocation=null;
+    state.meterLastPoint=startPoint;state.meterCurrentPoint=startPoint;state.meterNeedsFirstFix=!startPoint;
+    state.meterGpsStatus=gps?(state.meterOutsideNairobi?`${t('gpsActive')} · ${t('gpsDemoMode')}`:t('gpsActive')):t('gpsDemoMode');
+    state.meterPreflightLocation=null;
     render();startPassengerMeterTracking(state.passengerRide,startPoint);
-    toast('Ride started. VUKA GPS Smart Meter is live.');
+    toast(gps?'Ride started. GPS Smart Meter is active.':'Driver paired. Ride started in demo/outside Nairobi mode; GPS distance will update when available.');
   }
 
   let qrLibraryPromise=null;
@@ -2186,14 +2385,13 @@ body:not(.passenger-wallet-app) #main.main{
       const distance=Number(state.meterDistanceKm.toFixed(3));
       const fare=smartMeterFare(distance);
       const point=state.meterLastPoint;
-      if(!point)throw new Error(t('gpsRequired'));
       if(!navigator.onLine)throw new Error(t('liveConnectionRequired'));
       const guestTokenHash=await getGuestRideAccess();
       await apiFetch('/rest/v1/rpc/vuka_complete_passenger_meter_ride',{method:'POST',body:JSON.stringify({
         p_guest_token_hash:guestTokenHash,p_ride_id:ride.id,p_distance_km:distance,p_elapsed_seconds:state.meterElapsedSeconds,
-        p_current_lat:point.lat,p_current_lon:point.lon,p_payment_method:data.payment_method,p_rating:data.rating
+        p_current_lat:point?.lat??null,p_current_lon:point?.lon??null,p_payment_method:data.payment_method,p_rating:data.rating
       })});
-      ride.distance_km=distance;ride.fare_kes=fare;ride.destination_lat=point.lat;ride.destination_lon=point.lon;
+      ride.distance_km=distance;ride.fare_kes=fare;if(point){ride.destination_lat=point.lat;ride.destination_lon=point.lon;}
       stopPassengerMeterTracking();
     }else{
       if(!navigator.onLine)throw new Error(t('liveConnectionRequired'));
@@ -2217,8 +2415,15 @@ body:not(.passenger-wallet-app) #main.main{
       window.open(`https://wa.me/${contact}?text=${encodeURIComponent(message)}`.replace('wa.me/?','wa.me/?'),'_blank','noopener,noreferrer');
       toast(contact?'Safety message opened for your emergency contact.':'Safety message copied and WhatsApp opened.');return;
     }
+    if(d&&!ride){
+      const message=`[VUKA Safety Alert] I have paired with VUKA Driver ${d.full_name} (${d.bike_number}), Driver ID ${d.driver_id}, Stage ${d.stage_name||'Independent Driver'}. Ride details are being prepared.`;
+      try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(message);}catch(_){}
+      const contact=String(state.profile?.emergency_whatsapp||state.emergencyContact||'').replace(/[^0-9]/g,'');
+      window.open(`https://wa.me/${contact}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');
+      toast('Paired driver details copied and WhatsApp opened.');return;
+    }
     if(!state.destination){
-      const message='[VUKA Trip Plan] I am preparing a VUKA metered street ride in Nairobi. The destination has not been selected yet.';
+      const message='[VUKA Trip Plan] I am preparing a VUKA metered street ride. GPS may be unavailable or outside Nairobi; driver verification remains active.';
       try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(message);}catch(_){}
       window.open(`https://wa.me/?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');
       toast('Metered trip message copied and WhatsApp opened.');return;
@@ -2382,17 +2587,7 @@ body:not(.passenger-wallet-app) #main.main{
 
 
   async function downloadIncomeProofPdf(){
-    const loadPdf=()=>new Promise((resolve,reject)=>{
-      if(window.jspdf?.jsPDF){resolve(window.jspdf.jsPDF);return;}
-      const existing=document.querySelector('script[data-vuka-jspdf]');
-      if(existing){existing.addEventListener('load',()=>resolve(window.jspdf.jsPDF),{once:true});existing.addEventListener('error',reject,{once:true});return;}
-      const script=document.createElement('script');script.dataset.vukaJspdf='1';
-      script.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
-      script.onload=()=>window.jspdf?.jsPDF?resolve(window.jspdf.jsPDF):reject(new Error('PDF library unavailable.'));
-      script.onerror=()=>reject(new Error('Could not load the PDF generator. Connect to the internet and try again.'));
-      document.head.appendChild(script);
-    });
-    const JsPDF=await loadPdf();
+    const JsPDF=await loadJsPdf();
     const d=state.driver||{};const projection=monthProjection();
     const doc=new JsPDF({unit:'mm',format:'a4'});
     doc.setFillColor(10,25,47);doc.rect(0,0,210,42,'F');
@@ -2476,8 +2671,10 @@ body:not(.passenger-wallet-app) #main.main{
         await navigator.clipboard.writeText(state.driver.driver_id);toast('Driver ID copied.');
       }else if(action==='download-income-pdf'){await downloadIncomeProofPdf();toast('Income proof PDF downloaded.');}
       else if(action==='print-card'||action==='print-proof')window.print();
-      else if(action==='print-stickers')printQrStickerSheet('driver');
-      else if(action==='print-stage-stickers')printQrStickerSheet('chairman');
+      else if(action==='print-stickers'||action==='open-sticker-modal')openModal('qr-stickers',{mode:button.dataset.mode||'driver'});
+      else if(action==='print-stage-stickers')openModal('qr-stickers',{mode:'chairman'});
+      else if(action==='download-stickers-pdf'){await downloadQrStickerPdf(button.dataset.mode||state.modal?.mode||'driver');toast('A4 QR sticker PDF downloaded.');}
+      else if(action==='print-stickers-preview')printQrStickerSheet(button.dataset.mode||state.modal?.mode||'driver');
       else if(action==='language'){
         const nextLocale=state.locale==='en'?'sw':'en';
         state.locale=nextLocale;
@@ -2598,7 +2795,7 @@ body:not(.passenger-wallet-app) #main.main{
     if('serviceWorker' in navigator&&window.isSecureContext){
       window.addEventListener('load',()=>{
         window.addEventListener('controllerchange',()=>{
-          const reloadKey='vuka-sw-reloaded-v1.0.27-guest-passenger';
+          const reloadKey='vuka-sw-reloaded-v1.0.29-global-gps-wallet-pdf';
           if(!sessionStorage.getItem(reloadKey)){sessionStorage.setItem(reloadKey,'1');window.location.reload();}
         });
         navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})

@@ -344,6 +344,32 @@ Deno.serve(async (req: Request) => {
     }
     const body = await req.json();
     const action = cleanText(body.action, 32);
+    if (action === "health") {
+      const [limitsCheck, recoveryCheck, stagesCheck, driversCheck] = await Promise.all([
+        admin.from("vuka_auth_login_limits").select("key_hash").limit(1),
+        admin.from("vuka_auth_recovery").select("user_id").limit(1),
+        admin.from("stages").select("id").limit(1),
+        admin.from("drivers").select("id").limit(1),
+      ]);
+      const failed = [limitsCheck, recoveryCheck, stagesCheck, driversCheck].filter((item) => item.error);
+      if (failed.length) {
+        return reply(500, {
+          ok: false,
+          service: "vuka-auth",
+          version: "1.0.28",
+          error: "The function is deployed, but one or more VUKA v1.0.26 database objects are unavailable. Check that the v1.0.26 SQL completed successfully.",
+        });
+      }
+      return reply(200, {
+        ok: true,
+        service: "vuka-auth",
+        version: "1.0.28",
+        actions: ["register_driver", "register_lead", "login_driver", "login_lead", "upgrade_legacy", "recover_driver", "recover_lead"],
+        database: "connected",
+        sms: false,
+        email_otp: false,
+      });
+    }
     if (action === "register_driver" || action === "register_lead") {
       const ipKeys = await rateKeys("registration", req, "registration");
       await assertNotLocked(ipKeys);

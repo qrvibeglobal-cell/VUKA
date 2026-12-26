@@ -26,3 +26,11 @@ GitHub
 検証範囲
 - HTML/JS・Service Workerの構文と静的なSQL/RPC名・列参照は検査します。
 - 実Supabase・実ブラウザー・実PDF保存・実GPSの本番動作は、デプロイ後のテストが必要です。
+
+
+追加更新 Ver.1.0.31 — WhatsApp / QR sticker promotion
+- PassengerのWhatsApp安全共有・乗車共有・乗車計画メッセージ末尾にVUKA公式案内を追加。
+- English: Verify your ride & check fair fares for free: https://vuka-go.vercel.app/
+- Swahili選択時はスワヒリ語の案内文に自動切替。
+- Driver / Lead両方のA4 QRステッカーとプレビューにも同じ公式案内とURLを追加。
+- Service Workerキャッシュ名を1.0.31へ更新。

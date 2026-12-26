@@ -1882,7 +1882,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
       if(!member)return `<article class="sticker-preview is-empty"><strong>VUKA</strong><span>STAGE MEMBER QR</span><small>Assign a driver to this label</small></article>`;
       const qr=qrMarkup(member.driver_id);
       const verified=member.verification_status==='active';
-      return `<article class="sticker-preview"><div class="sticker-preview-head"><strong>VUKA</strong><span class="pill ${verified?'green':'amber'}">${verified?(member.stage_id?'STAGE VERIFIED':'ACTIVE'):'PENDING'}</span></div><div class="sticker-preview-body"><div class="sticker-preview-qr">${qr}</div><div class="sticker-preview-info"><strong>${escapeHTML(member.full_name||'VUKA Driver')}</strong><span>${escapeHTML(member.bike_number||'—')}</span><span>${escapeHTML(member.driver_id||'—')}</span><small>${escapeHTML(member.stage_name||state.stage?.stage_name||'Independent Driver')}</small></div></div><div class="sticker-preview-foot">SCAN TO VERIFY · VUKA</div></article>`;
+      return `<article class="sticker-preview"><div class="sticker-preview-head"><strong>VUKA</strong><span class="pill ${verified?'green':'amber'}">${verified?(member.stage_id?'STAGE VERIFIED':'ACTIVE'):'PENDING'}</span></div><div class="sticker-preview-body"><div class="sticker-preview-qr">${qr}</div><div class="sticker-preview-info"><strong>${escapeHTML(member.full_name||'VUKA Driver')}</strong><span>${escapeHTML(member.bike_number||'—')}</span><span>${escapeHTML(member.driver_id||'—')}</span><small>${escapeHTML(member.stage_name||state.stage?.stage_name||'Independent Driver')}</small></div></div><div class="sticker-preview-foot">SCAN TO VERIFY · VUKA<br><span style="display:block;margin-top:3px;letter-spacing:0;font-weight:700;text-transform:none">${vukaStickerPromo()}<br>vuka-go.vercel.app</span></div></article>`;
     }).join('');
     const description=isChairman?'The first six drivers in your Stage roster are included.':'Your Driver QR is repeated six times on one A4 sheet.';
     return `<p class="helper sticker-modal-intro">${description} Download creates a print-ready A4 PDF on this device.</p><div class="sticker-modal-grid">${cards}</div><div class="sticker-modal-actions"><button class="btn" type="button" data-action="download-stickers-pdf" data-mode="${isChairman?'chairman':'driver'}">Download PDF</button><button class="btn secondary" type="button" data-action="print-stickers-preview" data-mode="${isChairman?'chairman':'driver'}">Print / Save PDF</button></div>`;
@@ -1964,7 +1964,7 @@ body.workspace-nav-active .footer{padding-bottom:calc(75px + env(safe-area-inset
     const cards=labels.map(member=>{
       if(!member)return `<section class="sticker blank"><div class="brand">VUKA</div><div class="blank-copy">STAGE MEMBER QR<br><small>Assign a driver to this label</small></div></section>`;
       const qr=qrMarkup(member.driver_id);
-      return `<section class="sticker"><div class="sticker-head"><img class="sticker-logo" src="${printLogoUrl}" alt="${isChairman?'VUKA Lead':'VUKA Driver'}"><strong>VUKA</strong><span style="color:${member.verification_status==='active'?'#059669':'#B7791F'}">${member.verification_status==='active'?(member.stage_id?'STAGE VERIFIED':'ACTIVE'):'PENDING'}</span></div><div class="sticker-body"><div class="qr-wrap">${qr}</div><div class="sticker-info"><strong>${escapeHTML(member.full_name)}</strong><span>${escapeHTML(member.bike_number)}</span><span>${escapeHTML(member.driver_id)}</span><span>${escapeHTML(member.phone_number||'')}</span><small>${escapeHTML(member.stage_name||state.stage?.stage_name||'Independent Driver')}</small></div></div><div class="sticker-foot">SCAN TO VERIFY · VUKA NAIROBI</div></section>`;
+      return `<section class="sticker"><div class="sticker-head"><img class="sticker-logo" src="${printLogoUrl}" alt="${isChairman?'VUKA Lead':'VUKA Driver'}"><strong>VUKA</strong><span style="color:${member.verification_status==='active'?'#059669':'#B7791F'}">${member.verification_status==='active'?(member.stage_id?'STAGE VERIFIED':'ACTIVE'):'PENDING'}</span></div><div class="sticker-body"><div class="qr-wrap">${qr}</div><div class="sticker-info"><strong>${escapeHTML(member.full_name)}</strong><span>${escapeHTML(member.bike_number)}</span><span>${escapeHTML(member.driver_id)}</span><span>${escapeHTML(member.phone_number||'')}</span><small>${escapeHTML(member.stage_name||state.stage?.stage_name||'Independent Driver')}</small></div></div><div class="sticker-foot">SCAN TO VERIFY · VUKA NAIROBI<br><span style="display:block;margin-top:2mm;letter-spacing:0;font-weight:700;text-transform:none">${vukaStickerPromo()}<br>https://vuka-go.vercel.app/</span></div></section>`;
     }).join('');
     const win=window.open('','_blank');
     if(!win)throw new Error('Allow pop-ups to print the A4 QR sticker sheet.');
@@ -2056,7 +2056,7 @@ body:not(.passenger-wallet-app) #main.main{
 }
 
 
-/* VUKA v1.0.29 global GPS test mode + wallet ID, PDF stickers and responsive Lead roster. */
+/* VUKA v1.0.31 localized WhatsApp promotion + QR sticker website CTA. */
 .empty,.notice,.page-desc,.helper,.card-subtitle{overflow-wrap:anywhere;word-break:normal;max-width:100%;}
 .table-wrap{max-width:100%;min-width:0;}
 .lead-roster-mobile{display:none;}
@@ -2424,6 +2424,17 @@ body:not(.passenger-wallet-app) #main.main{
     state.rides=[ride,...(state.rides||[]).filter(item=>item.id!==ride.id)];
     clearGuestRideAccess();closeModal();render();toast(t('tripComplete'));
   }
+  function vukaPromoFooter(){
+    return state.locale==='sw'
+      ? 'Thibitisha safari yako na angalia nauli za haki bila malipo: https://vuka-go.vercel.app/'
+      : 'Verify your ride & check fair fares for free: https://vuka-go.vercel.app/';
+  }
+  function vukaStickerPromo(){
+    return state.locale==='sw'
+      ? 'Thibitisha safari yako na uangalie nauli za haki bila malipo'
+      : 'Verify your ride & check fair fares for free';
+  }
+  function withVukaPromo(message){return `${message}\n\n${vukaPromoFooter()}`;}
   async function shareTrip(){
     const ride=state.passengerRide;const d=state.passengerDriver;
     const fare=fareEstimate();
@@ -2431,26 +2442,26 @@ body:not(.passenger-wallet-app) #main.main{
       const verification='VUKA Verified Driver';
       const tripVerb=ride.status==='completed'?'I completed a trip with':'I am riding with';
       const destinationLabel=isSmartMeterRide(ride)?'a metered street ride':ride.destination_name;
-      const message=`[VUKA Safety Alert] ${tripVerb} ${verification} ${d.full_name} (${d.bike_number}) from ${ride.pickup_name} to ${destinationLabel}. Current fair fare: ${number(ride.fare_kes)} KES.`;
+      const message=withVukaPromo(`[VUKA Safety Alert] ${tripVerb} ${verification} ${d.full_name} (${d.bike_number}) from ${ride.pickup_name} to ${destinationLabel}. Current fair fare: ${number(ride.fare_kes)} KES.`);
       try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(message);}catch(_){}
       const contact=String(state.profile?.emergency_whatsapp||state.emergencyContact||'').replace(/[^0-9]/g,'');
       window.open(`https://wa.me/${contact}?text=${encodeURIComponent(message)}`.replace('wa.me/?','wa.me/?'),'_blank','noopener,noreferrer');
       toast(contact?'Safety message opened for your emergency contact.':'Safety message copied and WhatsApp opened.');return;
     }
     if(d&&!ride){
-      const message=`[VUKA Safety Alert] I have paired with VUKA Driver ${d.full_name} (${d.bike_number}), Driver ID ${d.driver_id}, Stage ${d.stage_name||'Independent Driver'}. Ride details are being prepared.`;
+      const message=withVukaPromo(`[VUKA Safety Alert] I have paired with VUKA Driver ${d.full_name} (${d.bike_number}), Driver ID ${d.driver_id}, Stage ${d.stage_name||'Independent Driver'}. Ride details are being prepared.`);
       try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(message);}catch(_){}
       const contact=String(state.profile?.emergency_whatsapp||state.emergencyContact||'').replace(/[^0-9]/g,'');
       window.open(`https://wa.me/${contact}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');
       toast('Paired driver details copied and WhatsApp opened.');return;
     }
     if(!state.destination){
-      const message='[VUKA Trip Plan] I am preparing a VUKA metered street ride. GPS may be unavailable or outside Nairobi; driver verification remains active.';
+      const message=withVukaPromo('[VUKA Trip Plan] I am preparing a VUKA metered street ride. GPS may be unavailable or outside Nairobi; driver verification remains active.');
       try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(message);}catch(_){}
       window.open(`https://wa.me/?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');
       toast('Metered trip message copied and WhatsApp opened.');return;
     }
-    const message=`[VUKA Trip Plan] Planned journey from ${state.pickup} to ${state.destination}. Estimated fair fare: ${number(fare.fare)} KES (${fare.km.toFixed(1)} km · ${fare.mins} min). No driver has been paired yet.`;
+    const message=withVukaPromo(`[VUKA Trip Plan] Planned journey from ${state.pickup} to ${state.destination}. Estimated fair fare: ${number(fare.fare)} KES (${fare.km.toFixed(1)} km · ${fare.mins} min). No driver has been paired yet.`);
     try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(message);}catch(_){}
     window.open(`https://wa.me/?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');
     toast('Trip plan copied and WhatsApp opened.');
